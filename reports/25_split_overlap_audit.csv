@@ -1,0 +1,4 @@
+partition_a,partition_b,source_row_id_overlap,timestamp_overlap,chronological_order_valid
+train,validation,0,0,True
+train,test,0,0,True
+validation,test,0,0,True

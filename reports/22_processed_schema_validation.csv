@@ -1,0 +1,13 @@
+column,dtype,missing_rows,role
+source_row_id,int64,0,local provenance/context
+source_sheet,string,0,local provenance/context
+source_excel_row,int64,0,local provenance/context
+invoice_no,string,0,private invoice key
+stock_code,string,0,item key
+description,string,0,historical item metadata
+quantity,float64,0,positive interaction magnitude
+invoice_date,datetime64[us],0,chronological timestamp
+unit_price,float64,0,eligibility/context
+customer_id,string,0,private user key
+country,string,0,local provenance/context
+partition,string,0,frozen split

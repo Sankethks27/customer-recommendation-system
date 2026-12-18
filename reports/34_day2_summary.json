@@ -1,0 +1,481 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "0.2.0",
+    "day": 2,
+    "stage": "Data Cleaning and Preprocessing",
+    "status": "Completed",
+    "generated_at": "2026-12-18T07:27:18.288120+00:00",
+    "raw_source": {
+        "file": "data/raw/online_retail_II.xlsx",
+        "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+        "rows": 1067371,
+        "day1_summary": "reports/16_day1_summary.json",
+        "day1_summary_sha256": "78a5df9eeaedb46d550e2b8e2b4c041184e5c8dad72b667b63d05a50593a4a1f"
+    },
+    "cleaning": {
+        "raw_rows": 1067371,
+        "provisional_candidate_rows": 779425,
+        "cleaned_rows": 776577,
+        "removed_rows": 290794,
+        "decision_counts": {
+            "retained": 776577,
+            "invalid_customer": 234431,
+            "exact_duplicate_extra": 34335,
+            "cancelled_invoice": 19104,
+            "service_or_admin_code": 2829,
+            "invalid_or_nonpositive_unit_price": 70,
+            "unresolved_nonstandard_code": 19,
+            "invalid_invoice": 6
+        },
+        "raw_flag_counts": {
+            "exact_duplicate_extra": 34335,
+            "missing_or_invalid_timestamp": 0,
+            "cancelled_invoice": 19494,
+            "nonstandard_or_missing_invoice": 6,
+            "missing_or_invalid_customer_id": 243007,
+            "missing_stock_code": 0,
+            "stock_code_format_requires_review": 6093,
+            "missing_or_nonfinite_quantity": 0,
+            "nonpositive_quantity": 22950,
+            "missing_or_nonfinite_unit_price": 0,
+            "nonpositive_unit_price": 6207,
+            "missing_description": 4382
+        },
+        "cleaned_flag_counts": {
+            "exact_duplicate_extra": 0,
+            "missing_or_invalid_timestamp": 0,
+            "cancelled_invoice": 0,
+            "nonstandard_or_missing_invoice": 0,
+            "missing_or_invalid_customer_id": 0,
+            "missing_stock_code": 0,
+            "stock_code_format_requires_review": 0,
+            "missing_or_nonfinite_quantity": 0,
+            "nonpositive_quantity": 0,
+            "missing_or_nonfinite_unit_price": 0,
+            "nonpositive_unit_price": 0,
+            "missing_description": 0
+        },
+        "normalized_duplicate_extra_rows_retained": 0,
+        "stock_code_policy": {
+            "version": "1.0.0",
+            "standard_pattern": "[0-9]{5}[A-Z]*",
+            "service_or_admin_codes": [
+                "ADJUST",
+                "ADJUST2",
+                "AMAZONFEE",
+                "B",
+                "BANK CHARGES",
+                "C2",
+                "CRUK",
+                "D",
+                "DOT",
+                "GIFT",
+                "M",
+                "POST",
+                "S",
+                "TEST001",
+                "TEST002"
+            ],
+            "gift_prefix": "GIFT_",
+            "unresolved_policy": "quarantine from primary experiment, not assert non-merchandise",
+            "aggregate_categories": [
+                {
+                    "classification": "standard_code",
+                    "provisional_rows": 776577,
+                    "distinct_stock_codes": 4619,
+                    "decision": "retain"
+                },
+                {
+                    "classification": "service_or_admin_rule",
+                    "provisional_rows": 2829,
+                    "distinct_stock_codes": 10,
+                    "decision": "exclude from primary experiment; retain local review evidence"
+                },
+                {
+                    "classification": "unresolved_nonstandard_code",
+                    "provisional_rows": 19,
+                    "distinct_stock_codes": 2,
+                    "decision": "exclude from primary experiment; retain local review evidence"
+                }
+            ],
+            "review_file": "data/interim/stock_code_review.csv"
+        },
+        "source_module": "src/recommendation_preprocessing.py",
+        "source_module_sha256": "ee0f5ed22686f7890f8accb652a58f006963b678f6ced863aa7179ddb0c9ee3b"
+    },
+    "schema": {
+        "purchase_columns": [
+            "source_row_id",
+            "source_sheet",
+            "source_excel_row",
+            "invoice_no",
+            "stock_code",
+            "description",
+            "quantity",
+            "invoice_date",
+            "unit_price",
+            "customer_id",
+            "country",
+            "partition"
+        ],
+        "interaction_columns": [
+            "customer_id",
+            "stock_code",
+            "line_count",
+            "invoice_count",
+            "total_quantity",
+            "first_purchase_at",
+            "last_purchase_at",
+            "implicit_feedback"
+        ],
+        "catalog_columns": [
+            "stock_code",
+            "description",
+            "description_observed_at",
+            "description_source_row_id",
+            "first_purchase_at",
+            "last_purchase_at",
+            "distinct_customers",
+            "purchase_line_count"
+        ],
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "feedback_column": "implicit_feedback",
+        "feedback_value": 1
+    },
+    "split": {
+        "strategy": "global chronological cutoffs, half-open intervals",
+        "train_end_exclusive": "2011-09-01T00:00:00",
+        "validation_end_exclusive": "2011-11-01T00:00:00",
+        "rows": {
+            "train": 608554,
+            "validation": 88121,
+            "test": 79902
+        },
+        "partition_summary": [
+            {
+                "partition": "train",
+                "purchase_rows": 608554,
+                "share_pct": 78.36363940729638,
+                "distinct_customers": 5224,
+                "distinct_products": 4403,
+                "distinct_invoices": 29534,
+                "missing_description_rows": 0
+            },
+            {
+                "partition": "validation",
+                "purchase_rows": 88121,
+                "share_pct": 11.347361562343464,
+                "distinct_customers": 2133,
+                "distinct_products": 2859,
+                "distinct_invoices": 3642,
+                "missing_description_rows": 0
+            },
+            {
+                "partition": "test",
+                "purchase_rows": 79902,
+                "share_pct": 10.288999030360158,
+                "distinct_customers": 1904,
+                "distinct_products": 2766,
+                "distinct_invoices": 3418,
+                "missing_description_rows": 0
+            }
+        ],
+        "boundaries": [
+            {
+                "partition": "train",
+                "min_timestamp": "2009-12-01T07:45:00",
+                "max_timestamp": "2011-08-31T17:16:00",
+                "start_inclusive": "source start",
+                "end_exclusive": "2011-09-01T00:00:00",
+                "passed": true
+            },
+            {
+                "partition": "validation",
+                "min_timestamp": "2011-09-01T08:25:00",
+                "max_timestamp": "2011-10-31T17:13:00",
+                "start_inclusive": "2011-09-01T00:00:00",
+                "end_exclusive": "2011-11-01T00:00:00",
+                "passed": true
+            },
+            {
+                "partition": "test",
+                "min_timestamp": "2011-11-01T08:16:00",
+                "max_timestamp": "2011-12-09T12:50:00",
+                "start_inclusive": "2011-11-01T00:00:00",
+                "end_exclusive": "source end",
+                "passed": true
+            }
+        ],
+        "overlap_source_row_ids": 0,
+        "overlap_timestamps": 0,
+        "test_reserved_until_day8": true
+    },
+    "interactions": {
+        "rows": {
+            "train": 387122,
+            "validation": 76981,
+            "test": 67524
+        },
+        "partition_summary": [
+            {
+                "partition": "train",
+                "positive_user_item_pairs": 387122,
+                "unique_users": 5224,
+                "unique_items": 4403,
+                "source_purchase_rows": 608554,
+                "possible_matrix_cells": 23001272,
+                "density_pct": 1.683046050670589,
+                "sparsity_pct": 98.31695394932942
+            },
+            {
+                "partition": "validation",
+                "positive_user_item_pairs": 76981,
+                "unique_users": 2133,
+                "unique_items": 2859,
+                "source_purchase_rows": 88121,
+                "possible_matrix_cells": 6098247,
+                "density_pct": 1.2623463759339364,
+                "sparsity_pct": 98.73765362406607
+            },
+            {
+                "partition": "test",
+                "positive_user_item_pairs": 67524,
+                "unique_users": 1904,
+                "unique_items": 2766,
+                "source_purchase_rows": 79902,
+                "possible_matrix_cells": 5266464,
+                "density_pct": 1.2821506042764177,
+                "sparsity_pct": 98.71784939572358
+            }
+        ],
+        "repeat_summary": [
+            {
+                "partition": "train",
+                "pairs_with_multiple_lines": 98585,
+                "pairs_with_multiple_invoices": 94873,
+                "pairs_with_one_line": 288537,
+                "total_pairs": 387122
+            },
+            {
+                "partition": "validation",
+                "pairs_with_multiple_lines": 7481,
+                "pairs_with_multiple_invoices": 6650,
+                "pairs_with_one_line": 69500,
+                "total_pairs": 76981
+            },
+            {
+                "partition": "test",
+                "pairs_with_multiple_lines": 8436,
+                "pairs_with_multiple_invoices": 7229,
+                "pairs_with_one_line": 59088,
+                "total_pairs": 67524
+            }
+        ],
+        "feedback": "binary positive only",
+        "test_targets_created": false
+    },
+    "training_catalog": {
+        "catalog_items": 4403,
+        "items_with_description": 4403,
+        "items_without_description": 0,
+        "source_partition": "train",
+        "latest_possible_timestamp_exclusive": "2011-09-01T00:00:00",
+        "description_selection": "latest nonblank normalized description before cutoff; source row ID breaks timestamp ties"
+    },
+    "modeling_plan": {
+        "task": "top-N implicit-feedback novel-product ranking",
+        "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "content_features": [
+            "description from permitted historical catalog"
+        ],
+        "target": "distinct future eligible in-catalog unseen purchased items",
+        "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+        "split": {
+            "strategy": "global chronological cutoffs, half-open intervals",
+            "train_end_exclusive": "2011-09-01T00:00:00",
+            "validation_end_exclusive": "2011-11-01T00:00:00",
+            "test_start_inclusive": "2011-11-01T00:00:00",
+            "test_reserved_until_day8": true,
+            "same_timestamp_not_split": true
+        },
+        "validation_protocol": {
+            "fit_and_profiles": "train only",
+            "label_window": "validation",
+            "catalog": "train-known products",
+            "candidate_exclusion": "exclude items purchased before cutoff",
+            "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+        },
+        "final_test_protocol": {
+            "selection_locked_before_test": true,
+            "refit_selected_configuration": "train + validation, strictly before test cutoff",
+            "label_window": "test only",
+            "catalog": "train + validation known products",
+            "candidate_exclusion": "exclude items purchased before test cutoff",
+            "same_metrics_and_eligibility_policy": true,
+            "post_test_refit": false
+        },
+        "primary_metric": "ndcg_at_10",
+        "secondary_metrics": [
+            "recall_at_10",
+            "precision_at_10",
+            "hit_rate_at_10",
+            "map_at_10",
+            "catalog_coverage_at_10"
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "averaging": "macro across eligible evaluation users; report denominator and coverage",
+        "tie_break": "score descending, canonical stock code ascending",
+        "seed": 42,
+        "cleaning_policy": {
+            "deduplicate_exact_source_fields": true,
+            "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+            "review_nonmerchandise_service_codes_on_day2": true,
+            "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+        },
+        "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+    },
+    "validation": {
+        "total_checks": 184,
+        "passed_checks": 184,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 18,
+        "charts_generated": 6,
+        "local_files": [
+            {
+                "kind": "local_stock_code_review",
+                "file": "data/interim/stock_code_review.csv",
+                "rows": 12,
+                "columns": 5,
+                "size_bytes": 774,
+                "sha256": "f82763dd9a67c5c2f5df3102a996aba2640429a361bfb3cd457762dff17c69d9",
+                "scope": "local_only"
+            },
+            {
+                "kind": "cleaned_purchase_lines",
+                "file": "data/processed/cleaned_purchases.parquet",
+                "rows": 776577,
+                "columns": 12,
+                "size_bytes": 11819904,
+                "sha256": "49e767b0cfc451378dd2a612ec6e7c0d6145a1bddf4d7024756cf6eb11ef7b23",
+                "scope": "local_only"
+            },
+            {
+                "kind": "train_purchase_lines",
+                "file": "data/processed/train.parquet",
+                "rows": 608554,
+                "columns": 12,
+                "size_bytes": 9394806,
+                "sha256": "e54bb1125924d1d9099e7b0cd2866f14b7cf29437bd89afc2fd9d2e45e8ba705",
+                "scope": "local_only"
+            },
+            {
+                "kind": "validation_purchase_lines",
+                "file": "data/processed/validation.parquet",
+                "rows": 88121,
+                "columns": 12,
+                "size_bytes": 1644689,
+                "sha256": "6fa2714e6f642c84b214535f895795f8ad36c0687ae5ef7a0711467dba87012a",
+                "scope": "local_only"
+            },
+            {
+                "kind": "test_purchase_lines",
+                "file": "data/processed/test.parquet",
+                "rows": 79902,
+                "columns": 12,
+                "size_bytes": 1495180,
+                "sha256": "e74cb5ca50b93cdef39c4135a3261b127ebec8b3dbb7cd380480af26726445c9",
+                "scope": "local_only"
+            },
+            {
+                "kind": "private_split_manifest",
+                "file": "data/processed/split_manifest.parquet",
+                "rows": 776577,
+                "columns": 5,
+                "size_bytes": 7175518,
+                "sha256": "730f6e8861e55029971ba20e7fb8cbefadd5491070255d858a04d59e49e617c5",
+                "scope": "local_only"
+            },
+            {
+                "kind": "private_row_decision_audit",
+                "file": "data/interim/purchase_cleaning_audit.parquet",
+                "rows": 1067371,
+                "columns": 4,
+                "size_bytes": 9253692,
+                "sha256": "f94d074cce25c896c79483aad7f0836b62f6a4b04fef0309e11a8ac3b9ccf276",
+                "scope": "local_only"
+            },
+            {
+                "kind": "train_binary_interactions",
+                "file": "data/processed/train_interactions.parquet",
+                "rows": 387122,
+                "columns": 8,
+                "size_bytes": 2820321,
+                "sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+                "scope": "local_only"
+            },
+            {
+                "kind": "validation_binary_interactions",
+                "file": "data/processed/validation_interactions.parquet",
+                "rows": 76981,
+                "columns": 8,
+                "size_bytes": 371556,
+                "sha256": "021f30a249f02a5ccaecdd0cc6558c28d48d3713d4b6fa2c92fb21be598fd72d",
+                "scope": "local_only"
+            },
+            {
+                "kind": "test_binary_interactions",
+                "file": "data/processed/test_interactions.parquet",
+                "rows": 67524,
+                "columns": 8,
+                "size_bytes": 344969,
+                "sha256": "f0b248e28eb2ab7ad59499505cc8cf369992367ae241c994bf9737b466b09aa5",
+                "scope": "local_only"
+            },
+            {
+                "kind": "training_only_catalog",
+                "file": "data/processed/train_catalog.parquet",
+                "rows": 4403,
+                "columns": 8,
+                "size_bytes": 197701,
+                "sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+                "scope": "local_only"
+            }
+        ],
+        "preprocessing_module": "src/recommendation_preprocessing.py",
+        "documentation": "docs/day2_data_cleaning.md",
+        "day3_handoff": "reports/32_day3_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "python_version": "3.14.3",
+    "raw_data_modified": false,
+    "split_created": true,
+    "features_fitted": false,
+    "model_trained": false,
+    "test_evaluated": false,
+    "next_stage": "Day 3 \u2013 Training-only Exploratory Data Analysis"
+}

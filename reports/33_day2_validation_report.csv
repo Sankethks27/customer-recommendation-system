@@ -1,0 +1,185 @@
+check,status
+Day 1 completed and all recorded validations passed,Passed
+Frozen project plan matches Day 1 summary,Passed
+Original objective and independent test reserve,Passed
+Original chronological dates match specified plan,Passed
+Expected official workbook location,Passed
+Original workbook exists and matches size,Passed
+Original workbook SHA-256 unchanged,Passed
+Original Python version preserved,Passed
+Original numpy version preserved,Passed
+Original pandas version preserved,Passed
+Original scipy version preserved,Passed
+Original matplotlib version preserved,Passed
+Original seaborn version preserved,Passed
+Original plotly version preserved,Passed
+Original scikit-learn version preserved,Passed
+Original joblib version preserved,Passed
+Original pyarrow version preserved,Passed
+Original openpyxl version preserved,Passed
+Original threadpoolctl version preserved,Passed
+Original ipython version preserved,Passed
+Original ipykernel version preserved,Passed
+Root requirements match Day 1 direct package pins,Passed
+Module version and schema match planned source,Passed
+Rule unit test: ID normalization retains meaningful suffixes,Passed
+Rule unit test: Description cleanup preserves missingness,Passed
+"Rule unit test: Standard, service and unresolved categories distinguished",Passed
+Rule unit test: Half-open chronological cutoffs,Passed
+Rule unit test: Repeated rows collapse to binary feedback,Passed
+Rule unit test: Catalog latest nonblank text and missing-description product,Passed
+Rule unit test: Catalog rejects events at or after cutoff,Passed
+"Source sheet order, names and rows match Day 1",Passed
+Source row count unchanged,Passed
+Source provenance IDs are stable and unique,Passed
+All Day 1 missing-value counts reproduced,Passed
+All Day 1 business rule flags reproduced,Passed
+Day 1 exact duplicate count reproduced,Passed
+Source date minimum and maximum match Day 1,Passed
+First eight cleaning decisions reproduce Day 1 exactly,Passed
+Day 1 provisional candidate rows match,Passed
+Disjoint funnel arithmetic: exact_duplicate_extra,Passed
+Disjoint funnel arithmetic: invalid_timestamp,Passed
+Disjoint funnel arithmetic: cancelled_invoice,Passed
+Disjoint funnel arithmetic: invalid_invoice,Passed
+Disjoint funnel arithmetic: invalid_customer,Passed
+Disjoint funnel arithmetic: missing_stock_code,Passed
+Disjoint funnel arithmetic: invalid_or_nonpositive_quantity,Passed
+Disjoint funnel arithmetic: invalid_or_nonpositive_unit_price,Passed
+Disjoint funnel arithmetic: service_or_admin_code,Passed
+Disjoint funnel arithmetic: unresolved_nonstandard_code,Passed
+Every row receives exactly one decision,Passed
+Cleaning decisions and final funnel reconcile,Passed
+Service and unresolved exclusions reconcile,Passed
+Stock policy covers every provisional candidate,Passed
+Local review accounts for every code exclusion,Passed
+Cleaned line count matches retained decisions,Passed
+Every retained source row is unique,Passed
+Row-level audit has every source row,Passed
+No source-duplicate extra rows retained,Passed
+All cleaned dates present and ordered,Passed
+Every cleaned invoice and customer ID valid,Passed
+Every cleaned product satisfies conservative stock-code policy,Passed
+Cleaned quantity finite and positive,Passed
+Cleaned unit_price finite and positive,Passed
+Required recommender fields all present,Passed
+Cleaned quality issue removed: exact_duplicate_extra,Passed
+Cleaned quality issue removed: missing_or_invalid_timestamp,Passed
+Cleaned quality issue removed: cancelled_invoice,Passed
+Cleaned quality issue removed: nonstandard_or_missing_invoice,Passed
+Cleaned quality issue removed: missing_or_invalid_customer_id,Passed
+Cleaned quality issue removed: missing_stock_code,Passed
+Cleaned quality issue removed: stock_code_format_requires_review,Passed
+Cleaned quality issue removed: missing_or_nonfinite_quantity,Passed
+Cleaned quality issue removed: nonpositive_quantity,Passed
+Cleaned quality issue removed: missing_or_nonfinite_unit_price,Passed
+Cleaned quality issue removed: nonpositive_unit_price,Passed
+train partition nonempty and unique,Passed
+train obeys chronological boundaries,Passed
+validation partition nonempty and unique,Passed
+validation obeys chronological boundaries,Passed
+test partition nonempty and unique,Passed
+test obeys chronological boundaries,Passed
+Partitions account for every cleaned line,Passed
+No duplicate source row IDs across train/validation,Passed
+No timestamp split across train/validation,Passed
+Strict chronological ordering train then validation,Passed
+No duplicate source row IDs across train/test,Passed
+No timestamp split across train/test,Passed
+Strict chronological ordering train then test,Passed
+No duplicate source row IDs across validation/test,Passed
+No timestamp split across validation/test,Passed
+Strict chronological ordering validation then test,Passed
+Parquet round trip: data/processed/cleaned_purchases.parquet,Passed
+Parquet round trip: data/processed/train.parquet,Passed
+Parquet round trip: data/processed/validation.parquet,Passed
+Parquet round trip: data/processed/test.parquet,Passed
+Parquet round trip: data/processed/split_manifest.parquet,Passed
+Parquet round trip: data/interim/purchase_cleaning_audit.parquet,Passed
+train pair keys unique,Passed
+train binary positive feedback only,Passed
+train interactions account for source lines,Passed
+train pair users and products preserved,Passed
+train positive valid counts and quantity,Passed
+train interaction timestamps ordered within window,Passed
+Parquet round trip: data/processed/train_interactions.parquet,Passed
+validation pair keys unique,Passed
+validation binary positive feedback only,Passed
+validation interactions account for source lines,Passed
+validation pair users and products preserved,Passed
+validation positive valid counts and quantity,Passed
+validation interaction timestamps ordered within window,Passed
+Parquet round trip: data/processed/validation_interactions.parquet,Passed
+test pair keys unique,Passed
+test binary positive feedback only,Passed
+test interactions account for source lines,Passed
+test pair users and products preserved,Passed
+test positive valid counts and quantity,Passed
+test interaction timestamps ordered within window,Passed
+Parquet round trip: data/processed/test_interactions.parquet,Passed
+Catalog contains exactly training products,Passed
+Catalog first/latest purchase timestamps precede validation cutoff,Passed
+Catalog description provenance present exactly when text exists,Passed
+Every described catalog item uses pre-cutoff text,Passed
+All catalog description source IDs are strictly training rows,Passed
+Catalog line counts reconcile with training,Passed
+Catalog description provenance matches historical source,Passed
+Parquet round trip: data/processed/train_catalog.parquet,Passed
+11 distinct local data artifacts prepared,Passed
+Persisted local artifact unchanged: data/interim/stock_code_review.csv,Passed
+Persisted local artifact unchanged: data/processed/cleaned_purchases.parquet,Passed
+Persisted local artifact unchanged: data/processed/train.parquet,Passed
+Persisted local artifact unchanged: data/processed/validation.parquet,Passed
+Persisted local artifact unchanged: data/processed/test.parquet,Passed
+Persisted local artifact unchanged: data/processed/split_manifest.parquet,Passed
+Persisted local artifact unchanged: data/interim/purchase_cleaning_audit.parquet,Passed
+Persisted local artifact unchanged: data/processed/train_interactions.parquet,Passed
+Persisted local artifact unchanged: data/processed/validation_interactions.parquet,Passed
+Persisted local artifact unchanged: data/processed/test_interactions.parquet,Passed
+Persisted local artifact unchanged: data/processed/train_catalog.parquet,Passed
+Original Git working tree found,Passed
+Local/sensitive path ignored: data/raw/online_retail_II.xlsx,Passed
+Local/sensitive path ignored: data/interim/stock_code_review.csv,Passed
+Local/sensitive path ignored: data/processed/cleaned_purchases.parquet,Passed
+Local/sensitive path ignored: data/processed/train.parquet,Passed
+Local/sensitive path ignored: data/processed/validation.parquet,Passed
+Local/sensitive path ignored: data/processed/test.parquet,Passed
+Local/sensitive path ignored: data/processed/split_manifest.parquet,Passed
+Local/sensitive path ignored: data/interim/purchase_cleaning_audit.parquet,Passed
+Local/sensitive path ignored: data/processed/train_interactions.parquet,Passed
+Local/sensitive path ignored: data/processed/validation_interactions.parquet,Passed
+Local/sensitive path ignored: data/processed/test_interactions.parquet,Passed
+Local/sensitive path ignored: data/processed/train_catalog.parquet,Passed
+Local/sensitive path ignored: .venv/example.py,Passed
+Local/sensitive path ignored: .streamlit/secrets.toml,Passed
+Local/sensitive path ignored: models/example.joblib,Passed
+Local/sensitive path ignored: data/evaluation/example.npz,Passed
+No forbidden local data or model paths tracked,Passed
+No raw workbook changes,Passed
+Day 2 figure created: 06_cleaning_reconciliation.png,Passed
+Day 2 figure created: 07_cleaning_exclusion_reasons.png,Passed
+Day 2 figure created: 08_stock_code_policy.png,Passed
+Day 2 figure created: 09_chronological_split_summary.png,Passed
+Day 2 figure created: 10_interaction_partition_summary.png,Passed
+Day 2 figure created: 11_training_catalog_description_coverage.png,Passed
+Documentation written: docs/day2_data_cleaning.md,Passed
+Documentation written: README.md,Passed
+Documentation written: CHANGELOG.md,Passed
+Day 2 report 17 exists,Passed
+Day 2 report 18 exists,Passed
+Day 2 report 19 exists,Passed
+Day 2 report 20 exists,Passed
+Day 2 report 21 exists,Passed
+Day 2 report 22 exists,Passed
+Day 2 report 23 exists,Passed
+Day 2 report 24 exists,Passed
+Day 2 report 25 exists,Passed
+Day 2 report 26 exists,Passed
+Day 2 report 27 exists,Passed
+Day 2 report 28 exists,Passed
+Day 2 report 29 exists,Passed
+Day 2 report 30 exists,Passed
+Day 2 report 31 exists,Passed
+Day 2 report 32 exists,Passed
+Exactly six new figures generated,Passed
+No failed checks,Passed

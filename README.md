@@ -17,3 +17,14 @@ End-to-end top-N product recommendations from implicit retail purchase feedback.
 
 No customer identifiers or purchase histories are published.
 <!-- /project6-day1 -->
+
+<!-- project6-day2 -->
+## Day 2 – Data Cleaning and Preprocessing
+- Reproduced Day 1 source fingerprint, quality audit and provisional purchase eligibility.
+- Retained 776,577 of 1,067,371 original purchase-source rows under a conservative, documented product-code eligibility policy; ambiguous codes quarantined locally.
+- Created fixed chronological train/validation/test purchase files: 608,554 / 88,121 / 79,902 lines.
+- Distinct binary user-product pairs by window: 387,122 / 76,981 / 67,524.
+- Training-only item catalog: 4,403 products; no future metadata, no test relevance labels or model fitted.
+- Exported 18 aggregate reports, six audit charts and local-only Parquet artifacts.
+- [Cleaning methodology](docs/day2_data_cleaning.md) | [Day 2 notebook](notebooks/02_data_cleaning_preprocessing.ipynb)
+<!-- /project6-day2 -->

@@ -1,0 +1,9 @@
+decision,rows,source_share_pct
+retained,776577,72.75605201940094
+invalid_customer,234431,21.96340354009993
+exact_duplicate_extra,34335,3.2167821685243463
+cancelled_invoice,19104,1.7898181606957655
+service_or_admin_code,2829,0.2650437383065495
+invalid_or_nonpositive_unit_price,70,0.006558169558663295
+unresolved_nonstandard_code,19,0.0017800745944943229
+invalid_invoice,6,0.0005621288193139967

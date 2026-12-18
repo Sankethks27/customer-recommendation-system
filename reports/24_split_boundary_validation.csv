@@ -1,0 +1,4 @@
+partition,min_timestamp,max_timestamp,start_inclusive,end_exclusive,passed
+train,2009-12-01T07:45:00,2011-08-31T17:16:00,source start,2011-09-01T00:00:00,True
+validation,2011-09-01T08:25:00,2011-10-31T17:13:00,2011-09-01T00:00:00,2011-11-01T00:00:00,True
+test,2011-11-01T08:16:00,2011-12-09T12:50:00,2011-11-01T00:00:00,source end,True

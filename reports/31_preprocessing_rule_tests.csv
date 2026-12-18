@@ -1,0 +1,8 @@
+test,status
+ID normalization retains meaningful suffixes,Passed
+Description cleanup preserves missingness,Passed
+"Standard, service and unresolved categories distinguished",Passed
+Half-open chronological cutoffs,Passed
+Repeated rows collapse to binary feedback,Passed
+Catalog latest nonblank text and missing-description product,Passed
+Catalog rejects events at or after cutoff,Passed

@@ -1,0 +1,11 @@
+step,rows_before,removed_at_step,rows_remaining
+exact_duplicate_extra,1067371,34335,1033036
+invalid_timestamp,1033036,0,1033036
+cancelled_invoice,1033036,19104,1013932
+invalid_invoice,1013932,6,1013926
+invalid_customer,1013926,234431,779495
+missing_stock_code,779495,0,779495
+invalid_or_nonpositive_quantity,779495,0,779495
+invalid_or_nonpositive_unit_price,779495,70,779425
+service_or_admin_code,779425,2829,776596
+unresolved_nonstandard_code,776596,19,776577

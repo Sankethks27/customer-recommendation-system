@@ -1,0 +1,14 @@
+rule,raw_flagged_rows,cleaned_flagged_rows
+exact_duplicate_extra,34335,0
+missing_or_invalid_timestamp,0,0
+cancelled_invoice,19494,0
+nonstandard_or_missing_invoice,6,0
+missing_or_invalid_customer_id,243007,0
+missing_stock_code,0,0
+stock_code_format_requires_review,6093,0
+missing_or_nonfinite_quantity,0,0
+nonpositive_quantity,22950,0
+missing_or_nonfinite_unit_price,0,0
+nonpositive_unit_price,6207,0
+missing_description,4382,0
+original_source_line_count,1067371,776577

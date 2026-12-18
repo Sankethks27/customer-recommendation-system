@@ -1,0 +1,2 @@
+catalog_items,items_with_description,items_without_description,source_partition,latest_possible_timestamp_exclusive,description_selection
+4403,4403,0,train,2011-09-01T00:00:00,latest nonblank normalized description before cutoff; source row ID breaks timestamp ties

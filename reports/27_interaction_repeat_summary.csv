@@ -1,0 +1,4 @@
+partition,pairs_with_multiple_lines,pairs_with_multiple_invoices,pairs_with_one_line,total_pairs
+train,98585,94873,288537,387122
+validation,7481,6650,69500,76981
+test,8436,7229,59088,67524

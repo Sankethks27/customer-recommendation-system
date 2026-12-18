@@ -1,0 +1,11 @@
+artifact,purpose,permitted_day3
+reports/34_day2_summary.json,"Verify frozen cleaning, counts, cutoff and data hashes",True
+data/processed/train.parquet,Training-only transaction EDA,True
+data/processed/train_interactions.parquet,Training-only sparse interaction audit,True
+data/processed/train_catalog.parquet,Training-only item text and product support,True
+src/recommendation_preprocessing.py,Shared deterministic preprocessing and catalog reconstruction,True
+data/processed/validation.parquet,Reserved for Days 4–8 evaluation/model-selection windows,False
+data/processed/validation_interactions.parquet,Reserved for validation setup on Day 4,False
+data/processed/test.parquet,Held out until Day 8 after model selection locked,False
+data/processed/test_interactions.parquet,Held out until Day 8 after model selection locked,False
+data/processed/cleaned_purchases.parquet,Contains all time windows; do not load for training EDA,False

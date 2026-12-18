@@ -1,0 +1,17 @@
+path,ignored_by_git,scope
+data/raw/online_retail_II.xlsx,True,local only
+data/interim/stock_code_review.csv,True,local only
+data/processed/cleaned_purchases.parquet,True,local only
+data/processed/train.parquet,True,local only
+data/processed/validation.parquet,True,local only
+data/processed/test.parquet,True,local only
+data/processed/split_manifest.parquet,True,local only
+data/interim/purchase_cleaning_audit.parquet,True,local only
+data/processed/train_interactions.parquet,True,local only
+data/processed/validation_interactions.parquet,True,local only
+data/processed/test_interactions.parquet,True,local only
+data/processed/train_catalog.parquet,True,local only
+.venv/example.py,True,local only
+.streamlit/secrets.toml,True,local only
+models/example.joblib,True,local only
+data/evaluation/example.npz,True,local only

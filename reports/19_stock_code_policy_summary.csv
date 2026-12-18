@@ -1,0 +1,4 @@
+classification,provisional_rows,distinct_stock_codes,decision
+standard_code,776577,4619,retain
+service_or_admin_rule,2829,10,exclude from primary experiment; retain local review evidence
+unresolved_nonstandard_code,19,2,exclude from primary experiment; retain local review evidence

@@ -1,0 +1,4 @@
+partition,purchase_rows,share_pct,distinct_customers,distinct_products,distinct_invoices,missing_description_rows
+train,608554,78.36363940729638,5224,4403,29534,0
+validation,88121,11.347361562343464,2133,2859,3642,0
+test,79902,10.288999030360158,1904,2766,3418,0
