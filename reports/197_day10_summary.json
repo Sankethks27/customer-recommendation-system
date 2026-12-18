@@ -1,0 +1,219 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "1.0.0",
+    "model_version": "1.0.0",
+    "day": 10,
+    "stage": "Project Completion and Portfolio Release",
+    "status": "Completed",
+    "project_progress_pct": 100,
+    "generated_at": "2026-12-18T10:31:19.755605+00:00",
+    "selected_recipe": {
+        "candidate_id": "hybrid_n050_s00_a050",
+        "family": "hybrid",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": 0.5,
+        "content_config": {
+            "lowercase": true,
+            "strip_accents": "unicode",
+            "stop_words": "english",
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 1,
+            "max_df": 1.0,
+            "max_features": 15000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "smooth_idf": true
+        }
+    },
+    "dataset": {
+        "original_rows": 1067371,
+        "eligible_purchase_lines": 776577,
+        "split_rows": {
+            "train": 608554,
+            "validation": 88121,
+            "test": 79902
+        },
+        "source_doi": "https://doi.org/10.24432/C5CG6D",
+        "license": "CC BY 4.0"
+    },
+    "historical_model": {
+        "train_purchase_lines": 608554,
+        "validation_purchase_lines": 88121,
+        "historical_purchase_lines": 696675,
+        "historical_customers": 5633,
+        "historical_catalog_items": 4593,
+        "distinct_historical_pairs": 439607,
+        "overlapping_train_validation_pairs": 24496,
+        "historical_first_timestamp": "2009-12-01T07:45:00",
+        "historical_last_timestamp": "2011-10-31T17:13:00",
+        "test_cutoff_exclusive": "2011-11-01T00:00:00",
+        "new_historical_customers_vs_train": 409,
+        "new_historical_items_vs_train": 190
+    },
+    "independent_test_coverage": {
+        "test_customers": 1904,
+        "eligible_customers": 1556,
+        "excluded_customers": 348,
+        "eligible_customer_pct": 81.72268907563026,
+        "cold_customers": 219,
+        "known_customers": 1685,
+        "test_positive_pairs": 67524,
+        "novel_relevant_pairs": 33894,
+        "novel_relevant_pair_pct": 50.19548604940466,
+        "test_distinct_products": 2766,
+        "test_products_in_historical_catalog": 2740,
+        "pairs_with_cold_item_any_user": 700,
+        "cold_user_pairs": 6815,
+        "repeat_known_user_pairs": 26160,
+        "cold_item_known_user_pairs": 655
+    },
+    "evaluation": {
+        "primary_metric": "NDCG@10",
+        "validation_baseline_ndcg_at_10": 0.037090386136126204,
+        "validation_selected_ndcg_at_10": 0.0746184360696634,
+        "validation_relative_improvement_pct": 101.1799925614274,
+        "independent_test_ndcg_at_10": 0.06774049623494267,
+        "independent_test_hit_rate_at_10": 0.34511568123393316,
+        "independent_test_catalog_coverage_at_10": 0.3069888961463096,
+        "test_metrics_at_k": [
+            {
+                "model": "hybrid_n050_s00_a050",
+                "partition": "test",
+                "k": 5,
+                "evaluated_users": 1556,
+                "precision": 0.061311053984576,
+                "recall": 0.026807979387643,
+                "hit_rate": 0.223007712082262,
+                "map": 0.040075871179663,
+                "ndcg": 0.067641017581203,
+                "catalog_coverage": 0.205965599825822,
+                "unique_recommended_items": 946,
+                "catalog_items": 4593,
+                "total_hits": 477,
+                "total_recommendations": 7780,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "hybrid_n050_s00_a050",
+                "partition": "test",
+                "k": 10,
+                "evaluated_users": 1556,
+                "precision": 0.055848329048843,
+                "recall": 0.043833045904373,
+                "hit_rate": 0.345115681233933,
+                "map": 0.031361187356738,
+                "ndcg": 0.067740496234943,
+                "catalog_coverage": 0.30698889614631,
+                "unique_recommended_items": 1410,
+                "catalog_items": 4593,
+                "total_hits": 869,
+                "total_recommendations": 15560,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "hybrid_n050_s00_a050",
+                "partition": "test",
+                "k": 20,
+                "evaluated_users": 1556,
+                "precision": 0.04810411311054,
+                "recall": 0.073742879653304,
+                "hit_rate": 0.484575835475578,
+                "map": 0.027539990945098,
+                "ndcg": 0.072305916707694,
+                "catalog_coverage": 0.436969301110385,
+                "unique_recommended_items": 2007,
+                "catalog_items": 4593,
+                "total_hits": 1497,
+                "total_recommendations": 31120,
+                "list_fill_rate": 1.0
+            }
+        ]
+    },
+    "deployment": {
+        "status": "CLOUD_VERIFIED_MANUALLY",
+        "cloud_deployed": true,
+        "publication_approved": true,
+        "external_hosting_approved": true,
+        "route": "public",
+        "application_url": "https://sanketh-customer-recommendation-system.streamlit.app/",
+        "verified_at": "2026-12-18T09:55:56.057036+00:00",
+        "manual_cloud_verification": true
+    },
+    "model_refitted": false,
+    "test_records_reopened": false,
+    "day1_to_day9_checks_passed": 1741,
+    "validation": {
+        "total_checks": 228,
+        "passed_checks": 228,
+        "failed_checks": 0
+    },
+    "cumulative_checks_passed": 1969,
+    "artifacts": {
+        "new_reports": 14,
+        "new_charts": 4,
+        "cumulative_numbered_reports": 197,
+        "cumulative_numbered_charts": 72,
+        "notebooks": 10,
+        "documents": [
+            "README.md",
+            "CHANGELOG.md",
+            "DEVELOPMENT_LOG.md",
+            "docs/executive_summary.md",
+            "docs/model_card.md",
+            "docs/model_card_history.md",
+            "docs/project_completion.md",
+            "docs/portfolio_case_study.md",
+            "docs/reproducibility.md",
+            "docs/release_notes.md"
+        ]
+    },
+    "input_summary_sha256": {
+        "1": "78a5df9eeaedb46d550e2b8e2b4c041184e5c8dad72b667b63d05a50593a4a1f",
+        "2": "8fced8b3d36ad265588a252ebcc5d6e9621f9e531422332dd70ee6440ec561f5",
+        "3": "0786829c0b019d26c57c5408912597e20278b3951893637c16baa5fe6baeabc1",
+        "4": "b702fae42c1bf2ed42dc5f323198b709f3274db72b51f6d868d70c56e4d2b3a6",
+        "5": "2741dfb764cf1765ff6d0e54325718c1e8e68e75670f14888f937da1a7a2ed1e",
+        "6": "19b74b848c2baee2645830aaa2e7dac17c53cd2c1d75d2f03dc83a85f25e334a",
+        "7": "43f38f3781e1b1d106e421dee68c3f080bea5c6459a7e33c9ca49d84eb1a2e35",
+        "8": "621c387fb6ac03f15cbf287ea5186f2973b4c24b9eb5db6c388c3821bef52507",
+        "9": "ded556ba6741ae98a627be77f3a7f4c53eb88f697211fec5cd0ccd875ec02475"
+    },
+    "day9_cloud_record_sha256": "b69b5f4ac96fa9691d9c481055a4a45cd4b546714ffaa4b7c4cad1623fd81d3c",
+    "python_version": "3.14.3",
+    "runtime_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0",
+        "streamlit": "1.68.0"
+    },
+    "release": {
+        "prepared_version": "v1.0.0",
+        "github_tag_created_by_notebook": false,
+        "github_release_published_by_notebook": false,
+        "manual_steps": [
+            "Recheck live app",
+            "Review Git diff",
+            "Commit/push Day 10",
+            "Set GitHub About",
+            "Publish v1.0.0 release"
+        ]
+    }
+}

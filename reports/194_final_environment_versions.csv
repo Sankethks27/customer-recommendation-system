@@ -1,0 +1,16 @@
+package,recorded_version,installed_version,status
+python,3.14.3,3.14.3,Passed
+numpy,2.5.5,2.5.5,Passed
+pandas,3.1.2,3.1.2,Passed
+scipy,1.18.1,1.18.1,Passed
+matplotlib,3.11.2,3.11.2,Passed
+seaborn,0.13.2,0.13.2,Passed
+plotly,7.2.0,7.2.0,Passed
+scikit-learn,1.10.0,1.10.0,Passed
+joblib,1.6.0,1.6.0,Passed
+pyarrow,26.0.1,26.0.1,Passed
+openpyxl,3.1.5,3.1.5,Passed
+threadpoolctl,3.8.0,3.8.0,Passed
+ipython,9.19.1,9.19.1,Passed
+ipykernel,7.4.0,7.4.0,Passed
+streamlit,1.68.0,1.68.0,Passed

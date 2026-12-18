@@ -1,0 +1,14 @@
+measure,value,scope
+Original transaction lines,1067371,source
+Retained eligible purchase lines,776577,cleaned
+Excluded purchase-source lines,290794,cleaning
+Train purchase lines,608554,train
+Validation purchase lines,88121,validation
+Test purchase lines,79902,test
+Historical fit purchase lines,696675,train + validation
+Historical customers,5633,train + validation
+Historical products,4593,train + validation
+Historical distinct customer-product pairs,439607,train + validation
+Independent test customers,1904,test
+Eligible test customers,1556,test
+Novel relevant pairs,33894,test

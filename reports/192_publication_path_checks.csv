@@ -1,0 +1,9 @@
+check,result,scope
+Raw and processed data payloads excluded,Passed,tracked paths
+Local model files excluded,Passed,tracked and ignore rules
+Audit bundles excluded,Passed,ignore rules
+Secrets excluded by ignore rule,Passed,ignore rules
+Numbered prior reports 1–183,Passed,file presence
+Numbered prior charts 1–68,Passed,file presence
+All ten notebooks present,Passed,file presence
+Independent privacy/security audit,Not performed,file-path and fingerprint checks only

@@ -1,0 +1,229 @@
+check,status
+Required file: reports/16_day1_summary.json,Passed
+Committed input: reports/16_day1_summary.json,Passed
+Required file: reports/34_day2_summary.json,Passed
+Committed input: reports/34_day2_summary.json,Passed
+Required file: reports/58_day3_summary.json,Passed
+Committed input: reports/58_day3_summary.json,Passed
+Required file: reports/76_day4_summary.json,Passed
+Committed input: reports/76_day4_summary.json,Passed
+Required file: reports/96_day5_summary.json,Passed
+Committed input: reports/96_day5_summary.json,Passed
+Required file: reports/118_day6_summary.json,Passed
+Committed input: reports/118_day6_summary.json,Passed
+Required file: reports/142_day7_summary.json,Passed
+Committed input: reports/142_day7_summary.json,Passed
+Required file: reports/166_day8_summary.json,Passed
+Committed input: reports/166_day8_summary.json,Passed
+Required file: reports/182_day9_summary.json,Passed
+Committed input: reports/182_day9_summary.json,Passed
+Required file: reports/141_day7_selection_lock.json,Passed
+Committed input: reports/141_day7_selection_lock.json,Passed
+Required file: reports/149_final_refit_manifest.json,Passed
+Committed input: reports/149_final_refit_manifest.json,Passed
+Required file: reports/126_validation_leaderboard.csv,Passed
+Committed input: reports/126_validation_leaderboard.csv,Passed
+Required file: reports/153_final_test_metrics_at_k.csv,Passed
+Committed input: reports/153_final_test_metrics_at_k.csv,Passed
+Required file: reports/173_day9_streamlit_ui_tests.csv,Passed
+Committed input: reports/173_day9_streamlit_ui_tests.csv,Passed
+Required file: reports/181_day9_validation_report.csv,Passed
+Committed input: reports/181_day9_validation_report.csv,Passed
+Required file: reports/183_day9_cloud_deployment.json,Passed
+Committed input: reports/183_day9_cloud_deployment.json,Passed
+Required file: app/assets/dashboard.json,Passed
+Committed input: app/assets/dashboard.json,Passed
+Required file: app/app.py,Passed
+Committed input: app/app.py,Passed
+Required file: app/requirements.txt,Passed
+Committed input: app/requirements.txt,Passed
+Required file: .streamlit/config.toml,Passed
+Committed input: .streamlit/config.toml,Passed
+Required file: src/final_recommender.py,Passed
+Committed input: src/final_recommender.py,Passed
+Required file: src/content_recommender.py,Passed
+Committed input: src/content_recommender.py,Passed
+Required file: src/collaborative_recommender.py,Passed
+Committed input: src/collaborative_recommender.py,Passed
+Required file: src/hybrid_recommender.py,Passed
+Committed input: src/hybrid_recommender.py,Passed
+Required file: requirements.txt,Passed
+Committed input: requirements.txt,Passed
+Required file: .gitignore,Passed
+Committed input: .gitignore,Passed
+Prior committed analytical inputs unchanged,Passed
+Day 1 completed,Passed
+Day 1 validation passed,Passed
+Day 2 completed,Passed
+Day 2 validation passed,Passed
+Day 3 completed,Passed
+Day 3 validation passed,Passed
+Day 4 completed,Passed
+Day 4 validation passed,Passed
+Day 5 completed,Passed
+Day 5 validation passed,Passed
+Day 6 completed,Passed
+Day 6 validation passed,Passed
+Day 7 completed,Passed
+Day 7 validation passed,Passed
+Day 8 completed,Passed
+Day 8 validation passed,Passed
+Day 9 completed,Passed
+Day 9 validation passed,Passed
+Cloud report equals recorded deployment,Passed
+Day 9 local app validated,Passed
+Public deployment manually verified,Passed
+Valid public HTTPS Streamlit URL,Passed
+Recorded cloud verification timestamp,Passed
+Existing five page and two interaction tests passed,Passed
+Day 9 report checks agree with summary,Passed
+Source row count agrees across days,Passed
+Cleaning accounting,Passed
+All three chronological partitions reconcile,Passed
+Training EDA on training only,Passed
+Frozen historical fitting excludes test,Passed
+Independent test cutoff matches validation cutoff,Passed
+Time split no overlaps,Passed
+Day 8 test protocol unchanged,Passed
+Day 9 no refit or test reopen,Passed
+Selection remains locked,Passed
+Test cohort reconciles,Passed
+Novel test relevance is a subset of all test pairs,Passed
+All predefined candidates present,Passed
+Selection leader is locked recipe,Passed
+Validation NDCG@10 agrees with locked score,Passed
+Unique candidate in leaderboard: popularity,Passed
+Unique candidate in leaderboard: content_tfidf,Passed
+Unique candidate in leaderboard: cf_n100_s10,Passed
+Unique candidate in leaderboard: cf_n050_s00,Passed
+Unique candidate in leaderboard: hybrid_n050_s00_a050,Passed
+Comparable validation cohort,Passed
+Independent results contain only locked model,Passed
+Test metrics exactly reconcile with stored summary (tolerance for CSV),Passed
+Test metric bounds,Passed
+All test K rows use eligible cohort,Passed
+Correct test catalog denominator,Passed
+All lists filled,Passed
+Catalog coverage agrees with unique item counts,Passed
+Total recommendation count agrees with K,Passed
+Day 8 and Day 9 actual NDCG@10 match,Passed
+Day 9 hit rate and catalog coverage match,Passed
+App serves the exact locked recipe,Passed
+Dashboard historical counts match,Passed
+Dashboard aggregate test metrics match,Passed
+Day 7 summary frozen,Passed
+Selection lock unchanged,Passed
+Day 8 pre-test fit manifest unchanged,Passed
+Day 8 summary matches Day 9 frozen record,Passed
+Frozen metadata agrees across Day 8 and Day 9,Passed
+All model files represented in approved release,Passed
+Release allowlist excludes raw/customer/test records,Passed
+Frozen/approved release file exists: app/app.py,Passed
+Exact file fingerprint: app/app.py,Passed
+Frozen/approved release file exists: app/requirements.txt,Passed
+Exact file fingerprint: app/requirements.txt,Passed
+Frozen/approved release file exists: app/assets/dashboard.json,Passed
+Exact file fingerprint: app/assets/dashboard.json,Passed
+Frozen/approved release file exists: .streamlit/config.toml,Passed
+Exact file fingerprint: .streamlit/config.toml,Passed
+Frozen/approved release file exists: src/final_recommender.py,Passed
+Exact file fingerprint: src/final_recommender.py,Passed
+Frozen/approved release file exists: src/content_recommender.py,Passed
+Exact file fingerprint: src/content_recommender.py,Passed
+Frozen/approved release file exists: src/collaborative_recommender.py,Passed
+Exact file fingerprint: src/collaborative_recommender.py,Passed
+Frozen/approved release file exists: src/hybrid_recommender.py,Passed
+Exact file fingerprint: src/hybrid_recommender.py,Passed
+Frozen/approved release file exists: models/final/final_catalog.parquet,Passed
+Exact file fingerprint: models/final/final_catalog.parquet,Passed
+Local model excluded from portfolio repository: models/final/final_catalog.parquet,Passed
+Frozen/approved release file exists: models/final/final_popularity_ranking.parquet,Passed
+Exact file fingerprint: models/final/final_popularity_ranking.parquet,Passed
+Local model excluded from portfolio repository: models/final/final_popularity_ranking.parquet,Passed
+Frozen/approved release file exists: models/final/final_tfidf_vectorizer.joblib,Passed
+Exact file fingerprint: models/final/final_tfidf_vectorizer.joblib,Passed
+Local model excluded from portfolio repository: models/final/final_tfidf_vectorizer.joblib,Passed
+Frozen/approved release file exists: models/final/final_item_tfidf_matrix.npz,Passed
+Exact file fingerprint: models/final/final_item_tfidf_matrix.npz,Passed
+Local model excluded from portfolio repository: models/final/final_item_tfidf_matrix.npz,Passed
+Frozen/approved release file exists: models/final/final_item_neighbor_graph.npz,Passed
+Exact file fingerprint: models/final/final_item_neighbor_graph.npz,Passed
+Local model excluded from portfolio repository: models/final/final_item_neighbor_graph.npz,Passed
+Frozen/approved release file exists: models/final/final_model_metadata.json,Passed
+Exact file fingerprint: models/final/final_model_metadata.json,Passed
+Local model excluded from portfolio repository: models/final/final_model_metadata.json,Passed
+Required notebook: 01_data_understanding.ipynb,Passed
+Required notebook: 02_data_cleaning_preprocessing.ipynb,Passed
+Required notebook: 03_exploratory_data_analysis.ipynb,Passed
+Required notebook: 04_popularity_based_recommendation.ipynb,Passed
+Required notebook: 05_content_based_filtering.ipynb,Passed
+Required notebook: 06_collaborative_filtering.ipynb,Passed
+Required notebook: 07_hybrid_recommendation_tuning.ipynb,Passed
+Required notebook: 08_final_model_evaluation.ipynb,Passed
+Required notebook: 09_application_deployment.ipynb,Passed
+Required notebook: 10_project_completion.ipynb,Passed
+Reports 01–183 all present with no duplicate numbered files,Passed
+Charts 01–68 all present with no duplicate numbered files,Passed
+Git tracked paths readable,Passed
+Original portfolio tracks no data or model payloads,Passed
+Deployment audit directory ignored,Passed
+Private evaluation files ignored,Passed
+Secrets ignored,Passed
+No untracked non-ignored data/model paths,Passed
+Python major/minor matches Day 9,Passed
+Pinned environment version: numpy,Passed
+Pinned environment version: pandas,Passed
+Pinned environment version: scipy,Passed
+Pinned environment version: matplotlib,Passed
+Pinned environment version: seaborn,Passed
+Pinned environment version: plotly,Passed
+Pinned environment version: scikit-learn,Passed
+Pinned environment version: joblib,Passed
+Pinned environment version: pyarrow,Passed
+Pinned environment version: openpyxl,Passed
+Pinned environment version: threadpoolctl,Passed
+Pinned environment version: ipython,Passed
+Pinned environment version: ipykernel,Passed
+Pinned environment version: streamlit,Passed
+Serving version preserved: numpy,Passed
+Serving version preserved: pandas,Passed
+Serving version preserved: scipy,Passed
+Serving version preserved: scikit-learn,Passed
+Serving version preserved: pyarrow,Passed
+Serving version preserved: joblib,Passed
+Serving version preserved: threadpoolctl,Passed
+Serving version preserved: streamlit,Passed
+Dependency consistency,Passed
+All four final charts created,Passed
+Preserve documentation source: README.md,Passed
+Prior documentation archive exists: DEVELOPMENT_LOG.md,Passed
+Preserve documentation source: docs/model_card.md,Passed
+Prior documentation archive exists: docs/model_card_history.md,Passed
+Final document generated: README.md,Passed
+Final document generated: CHANGELOG.md,Passed
+Final document generated: DEVELOPMENT_LOG.md,Passed
+Final document generated: docs/executive_summary.md,Passed
+Final document generated: docs/model_card.md,Passed
+Final document generated: docs/model_card_history.md,Passed
+Final document generated: docs/project_completion.md,Passed
+Final document generated: docs/portfolio_case_study.md,Passed
+Final document generated: docs/reproducibility.md,Passed
+Final document generated: docs/release_notes.md,Passed
+README includes actual recorded live URL,Passed
+Final model card includes actual score,Passed
+Day 10 report 184 created,Passed
+Day 10 report 185 created,Passed
+Day 10 report 186 created,Passed
+Day 10 report 187 created,Passed
+Day 10 report 188 created,Passed
+Day 10 report 189 created,Passed
+Day 10 report 190 created,Passed
+Day 10 report 191 created,Passed
+Day 10 report 192 created,Passed
+Day 10 report 193 created,Passed
+Day 10 report 194 created,Passed
+Day 10 report 195 created,Passed
+Original frozen Day 8 model and Day 9 release still intact,Passed
+Original Day 1–9 analytical inputs unchanged,Passed
+Numbered images 01–72 complete,Passed
+All final checks passed,Passed

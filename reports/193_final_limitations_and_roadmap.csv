@@ -1,0 +1,8 @@
+risk,limitation,next_step
+Cold-start items,Products absent from the historical catalog cannot be ranked,Add current catalog and content-based cold-item support
+Cold-start customers,Offline evaluation excludes users without usable history,Evaluate separate cold-start cohort and preference-based onboarding
+Popularity and exposure bias,Frequently observed items may dominate,"Monitor diversity, novelty, coverage and exposure"
+Historical distribution shift,2009–2011 retail history is not current stock or demand,Refresh data and evaluate temporal drift
+Offline evaluation,"Relevance is not live conversion, revenue or causal lift",Controlled online evaluation with appropriate consent and monitoring
+Privacy and release,Item-level aggregate models do not guarantee anonymity,"Reassess disclosures, rare support and hosting terms before changes"
+Reliability,Manual cloud verification is not ongoing monitoring,"Monitor uptime, latency and dependencies"

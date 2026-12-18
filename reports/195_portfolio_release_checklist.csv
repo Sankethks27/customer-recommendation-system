@@ -1,0 +1,10 @@
+task,status
+Day 1–9 history and checks verified,Passed
+Independent evaluation and model unchanged,Passed
+Local Streamlit app tests recorded,Passed
+Public deployment manually verified on Day 9,Passed
+Current live app browser recheck,Manual review
+"Review final README, model card, attribution and Git diff",Manual review
+Commit and push Day 10,Pending manual step
+Set GitHub About information,Pending manual step
+Publish v1.0.0 portfolio release,Pending manual step

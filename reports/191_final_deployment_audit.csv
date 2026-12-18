@@ -1,0 +1,8 @@
+check,result,evidence
+Local app tests,True,reports/173_day9_streamlit_ui_tests.csv
+Cloud deployment manually verified,True,reports/183_day9_cloud_deployment.json
+Recorded route,public,reports/183_day9_cloud_deployment.json
+Public release approval recorded,True,reports/182_day9_summary.json
+Application URL,https://sanketh-customer-recommendation-system.streamlit.app/,recorded manual verification
+Verification timestamp UTC,2026-12-18T09:55:56.057036+00:00,reports/183_day9_cloud_deployment.json
+Independent live uptime/security audit,Not performed,manual browser recheck and future monitoring required

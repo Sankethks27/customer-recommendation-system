@@ -64,3 +64,11 @@
 <!-- DAY9-CLOUD -->
 - Cloud deployment manually verified. [Open the live app](https://sanketh-customer-recommendation-system.streamlit.app/)
 <!-- /DAY9-CLOUD -->
+
+<!-- DAY10-COMPLETE -->
+## Day 10 — v1.0.0
+- Audited the complete Day 1–9 workflow, locked model, independent test results and recorded public deployment.
+- Added final executive summary, portfolio case study, reproducibility, release notes and updated model card.
+- Added 14 aggregate reports and four charts. No model refit, test reopen or automatic GitHub release.
+- Live demo recorded: https://sanketh-customer-recommendation-system.streamlit.app/
+<!-- /DAY10-COMPLETE -->
