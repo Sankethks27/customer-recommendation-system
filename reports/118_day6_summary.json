@@ -1,0 +1,792 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "0.6.0",
+    "day": 6,
+    "stage": "Item-Based Collaborative Filtering",
+    "status": "Completed",
+    "generated_at": "2026-12-18T08:30:21.106193+00:00",
+    "input_fingerprints": {
+        "day5_summary_sha256": "2741dfb764cf1765ff6d0e54325718c1e8e68e75670f14888f937da1a7a2ed1e",
+        "day4_summary_sha256": "b702fae42c1bf2ed42dc5f323198b709f3274db72b51f6d868d70c56e4d2b3a6",
+        "source_files": [
+            {
+                "role": "train_interactions",
+                "file": "data/processed/train_interactions.parquet",
+                "rows": 387122,
+                "sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+                "use": "historical fit/profile"
+            },
+            {
+                "role": "catalog",
+                "file": "data/processed/train_catalog.parquet",
+                "rows": 4403,
+                "sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+                "use": "historical fit/profile"
+            },
+            {
+                "role": "baseline_ranking",
+                "file": "models/baseline/popularity_ranking.parquet",
+                "rows": 4403,
+                "sha256": "4ae7cf6c581b520c0e9126eca9488447791d4ed80f8ec342dc25e8bea27b68d5",
+                "use": "historical fit/profile"
+            },
+            {
+                "role": "validation_interactions",
+                "file": "data/processed/validation_interactions.parquet",
+                "rows": 76981,
+                "sha256": "021f30a249f02a5ccaecdd0cc6558c28d48d3713d4b6fa2c92fb21be598fd72d",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "frozen_cohort",
+                "file": "data/evaluation/day4/validation_user_cohort.parquet",
+                "rows": 2133,
+                "sha256": "3cbe07b74a44ec118dd40577179b314efeb8cd0d2139719872569bd12dc3b1f4",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "frozen_relevance",
+                "file": "data/evaluation/day4/validation_relevant_pairs.parquet",
+                "rows": 33725,
+                "sha256": "b0c664716fd45eb4e8a663b88ee9fba2232dfc4bcadf2bf819c52e2ae8275599",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "baseline_predictions",
+                "file": "data/evaluation/day4/popularity_top20_predictions.parquet",
+                "rows": 32480,
+                "sha256": "27ed82d5275262e9d0d6b9dfdbd85a81746370998977ecad05d689e16e0fad54",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "baseline_user_metrics",
+                "file": "data/evaluation/day4/popularity_user_metrics.parquet",
+                "rows": 4872,
+                "sha256": "5b405c3e95751ffcc21f61413c616290e46a45ebb1012487d3240e8433b9d79f",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "content_predictions",
+                "file": "data/evaluation/day5/content_top20_predictions.parquet",
+                "rows": 32480,
+                "sha256": "6abf1027e1f6aecd17b077496e168f5c425279e61a738bfbc7d246b399b2ebc9",
+                "use": "validation/reconciliation only"
+            },
+            {
+                "role": "content_user_metrics",
+                "file": "data/evaluation/day5/content_user_metrics.parquet",
+                "rows": 4872,
+                "sha256": "291e158b77f7d482496d74dd3267009f8cb5309ca99ccf00287975f02e67e3e2",
+                "use": "validation/reconciliation only"
+            }
+        ],
+        "evaluation_module_sha256": "2abd8d9a97342b3fb89451ea09af0bb1c556f2f849228a96fa5060b8a4fc207c",
+        "content_module_sha256": "780f62e816187e5a9a18b154b1a91766f1c8c1672ce0ef9a375be2a418568bb2",
+        "collaborative_module_sha256": "afa2c34c462710725818f90f94a633980fe19ce6595b7d5d5f6c2f1360e48375"
+    },
+    "scope": {
+        "fit_partition": "train",
+        "label_partition": "validation",
+        "training_cutoff_exclusive": "2011-09-01T00:00:00",
+        "validation_cutoff_exclusive": "2011-11-01T00:00:00",
+        "loaded_files": [
+            "data/processed/train_interactions.parquet",
+            "data/processed/train_catalog.parquet",
+            "models/baseline/popularity_ranking.parquet",
+            "data/processed/validation_interactions.parquet",
+            "data/evaluation/day4/validation_user_cohort.parquet",
+            "data/evaluation/day4/validation_relevant_pairs.parquet",
+            "data/evaluation/day4/popularity_top20_predictions.parquet",
+            "data/evaluation/day4/popularity_user_metrics.parquet",
+            "data/evaluation/day5/content_top20_predictions.parquet",
+            "data/evaluation/day5/content_user_metrics.parquet"
+        ],
+        "test_loaded": false,
+        "test_reserved_until_day8": true
+    },
+    "model": {
+        "model": "Item-based collaborative",
+        "fit_partition": "train",
+        "config": {
+            "max_neighbors": 100,
+            "min_common_buyers": 2,
+            "shrinkage": 10.0,
+            "block_size": 128
+        },
+        "similarity": "shared buyers / sqrt(item buyer counts) times shared/(shared+shrinkage)",
+        "profile": "mean outgoing neighbor similarity over distinct known selected products",
+        "tie_break": "score descending, stock code ascending",
+        "zero_score_fallback": "training popularity descending, stock code ascending",
+        "graph": "directed after top-neighbor pruning"
+    },
+    "interaction_matrix": {
+        "historical_users": 5224,
+        "historical_items": 4403,
+        "positive_pairs": 387122,
+        "possible_cells": 23001272,
+        "density_pct": 1.683046050670589,
+        "sparsity_pct": 98.31695394932942,
+        "csr_bytes": 3117876,
+        "matrix_exported": false
+    },
+    "neighbor_graph": {
+        "items": 4403,
+        "directed_edges": 410755,
+        "items_with_neighbors": 4248,
+        "isolated_items": 155,
+        "median_neighbors": 100.0,
+        "mean_neighbors": 93.28980240744947,
+        "max_neighbors_observed": 100,
+        "graph_density_pct": 2.11877816051441,
+        "graph_csr_bytes": 4946676
+    },
+    "profile_summary": {
+        "eligible_users": 1624,
+        "users_with_positive_unseen_candidates": 1624,
+        "users_without_positive_unseen_candidates": 0,
+        "median_history_size": 81.0,
+        "median_history_items_with_neighbors": 81.0,
+        "median_positive_unseen_candidates": 1071.0
+    },
+    "fallback_at_k": [
+        {
+            "k": 5,
+            "returned_slots": 8120,
+            "collaborative_slots": 8120,
+            "fallback_slots": 0,
+            "fallback_slot_pct": 0.0,
+            "users_with_fallback": 0,
+            "users_with_fallback_pct": 0.0
+        },
+        {
+            "k": 10,
+            "returned_slots": 16240,
+            "collaborative_slots": 16240,
+            "fallback_slots": 0,
+            "fallback_slot_pct": 0.0,
+            "users_with_fallback": 0,
+            "users_with_fallback_pct": 0.0
+        },
+        {
+            "k": 20,
+            "returned_slots": 32480,
+            "collaborative_slots": 32480,
+            "fallback_slots": 0,
+            "fallback_slot_pct": 0.0,
+            "users_with_fallback": 0,
+            "users_with_fallback_pct": 0.0
+        }
+    ],
+    "validation_coverage": {
+        "validation_customers": 2133,
+        "eligible_customers": 1624,
+        "excluded_customers": 509,
+        "eligible_customer_pct": 76.13689639006094,
+        "cold_customers": 409,
+        "known_customers": 1724,
+        "validation_positive_pairs": 76981,
+        "novel_relevant_pairs": 33725,
+        "novel_relevant_pair_pct": 43.809511437887274,
+        "validation_distinct_products": 2859,
+        "validation_products_in_train_catalog": 2669,
+        "pairs_with_cold_item_any_user": 6218,
+        "cold_user_pairs": 13500,
+        "repeat_known_user_pairs": 24496,
+        "cold_item_known_user_pairs": 5260
+    },
+    "evaluation": {
+        "primary_metric": "ndcg_at_10",
+        "primary_score": 0.054037722366558995,
+        "popularity_primary_score": 0.037090386136126204,
+        "content_primary_score": 0.0652706325884902,
+        "change_vs_popularity": 0.01694733623043279,
+        "change_vs_content": -0.011232910221931201,
+        "metrics_at_k": [
+            {
+                "model": "Item-based collaborative",
+                "k": 5,
+                "evaluated_users": 1624,
+                "precision": 0.050985221674877,
+                "recall": 0.018217284646888,
+                "hit_rate": 0.199507389162562,
+                "map": 0.031349377394636,
+                "ndcg": 0.0558167582658,
+                "catalog_coverage": 0.065182829888712,
+                "unique_recommended_items": 287,
+                "catalog_items": 4403,
+                "total_hits": 414,
+                "total_recommendations": 8120,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Item-based collaborative",
+                "k": 10,
+                "evaluated_users": 1624,
+                "precision": 0.045751231527094,
+                "recall": 0.030318778461206,
+                "hit_rate": 0.309113300492611,
+                "map": 0.022764262182934,
+                "ndcg": 0.054037722366559,
+                "catalog_coverage": 0.09493527140586,
+                "unique_recommended_items": 418,
+                "catalog_items": 4403,
+                "total_hits": 743,
+                "total_recommendations": 16240,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Item-based collaborative",
+                "k": 20,
+                "evaluated_users": 1624,
+                "precision": 0.041564039408867,
+                "recall": 0.050558414957876,
+                "hit_rate": 0.443349753694581,
+                "map": 0.019376419474851,
+                "ndcg": 0.057410884491152,
+                "catalog_coverage": 0.140358846241199,
+                "unique_recommended_items": 618,
+                "catalog_items": 4403,
+                "total_hits": 1350,
+                "total_recommendations": 32480,
+                "list_fill_rate": 1.0
+            }
+        ],
+        "popularity_metrics_at_k": [
+            {
+                "model": "Popularity baseline",
+                "k": 5,
+                "evaluated_users": 1624,
+                "precision": 0.038793103448276,
+                "recall": 0.011427061915931,
+                "hit_rate": 0.16871921182266,
+                "map": 0.018932676518883,
+                "ndcg": 0.038096228511396,
+                "catalog_coverage": 0.010220304337951,
+                "unique_recommended_items": 45,
+                "catalog_items": 4403,
+                "total_hits": 315,
+                "total_recommendations": 8120,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Popularity baseline",
+                "k": 10,
+                "evaluated_users": 1624,
+                "precision": 0.034605911330049,
+                "recall": 0.018864247519275,
+                "hit_rate": 0.255541871921182,
+                "map": 0.01391826885037,
+                "ndcg": 0.037090386136126,
+                "catalog_coverage": 0.017488076311606,
+                "unique_recommended_items": 77,
+                "catalog_items": 4403,
+                "total_hits": 562,
+                "total_recommendations": 16240,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Popularity baseline",
+                "k": 20,
+                "evaluated_users": 1624,
+                "precision": 0.029802955665025,
+                "recall": 0.030835613485175,
+                "hit_rate": 0.359605911330049,
+                "map": 0.011162510202078,
+                "ndcg": 0.037651076453544,
+                "catalog_coverage": 0.033159209629798,
+                "unique_recommended_items": 146,
+                "catalog_items": 4403,
+                "total_hits": 968,
+                "total_recommendations": 32480,
+                "list_fill_rate": 1.0
+            }
+        ],
+        "content_metrics_at_k": [
+            {
+                "model": "Content-based TF-IDF",
+                "k": 5,
+                "evaluated_users": 1624,
+                "precision": 0.059113300492611,
+                "recall": 0.027453242311833,
+                "hit_rate": 0.213054187192118,
+                "map": 0.040258107553366,
+                "ndcg": 0.066566397974356,
+                "catalog_coverage": 0.29298205768794,
+                "unique_recommended_items": 1290,
+                "catalog_items": 4403,
+                "total_hits": 480,
+                "total_recommendations": 8120,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Content-based TF-IDF",
+                "k": 10,
+                "evaluated_users": 1624,
+                "precision": 0.051785714285714,
+                "recall": 0.043241786151698,
+                "hit_rate": 0.320197044334975,
+                "map": 0.031128907786888,
+                "ndcg": 0.06527063258849,
+                "catalog_coverage": 0.404496933908699,
+                "unique_recommended_items": 1781,
+                "catalog_items": 4403,
+                "total_hits": 841,
+                "total_recommendations": 16240,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Content-based TF-IDF",
+                "k": 20,
+                "evaluated_users": 1624,
+                "precision": 0.041564039408867,
+                "recall": 0.065418339114282,
+                "hit_rate": 0.431650246305419,
+                "map": 0.026687820213901,
+                "ndcg": 0.06642997937896,
+                "catalog_coverage": 0.540086304792187,
+                "unique_recommended_items": 2378,
+                "catalog_items": 4403,
+                "total_hits": 1350,
+                "total_recommendations": 32480,
+                "list_fill_rate": 1.0
+            }
+        ],
+        "comparison": [
+            {
+                "k": 5,
+                "metric": "precision",
+                "popularity": 0.038793103448276,
+                "content": 0.059113300492611,
+                "collaborative": 0.050985221674877,
+                "change_vs_popularity": 0.012192118226601,
+                "relative_vs_popularity_pct": 31.428571428571438,
+                "change_vs_content": -0.008128078817734,
+                "relative_vs_content_pct": -13.749999999999986
+            },
+            {
+                "k": 5,
+                "metric": "recall",
+                "popularity": 0.011427061915931,
+                "content": 0.027453242311833,
+                "collaborative": 0.018217284646888,
+                "change_vs_popularity": 0.006790222730957,
+                "relative_vs_popularity_pct": 59.42229753293366,
+                "change_vs_content": -0.009235957664945,
+                "relative_vs_content_pct": -33.642502259064315
+            },
+            {
+                "k": 5,
+                "metric": "hit_rate",
+                "popularity": 0.16871921182266,
+                "content": 0.213054187192118,
+                "collaborative": 0.199507389162562,
+                "change_vs_popularity": 0.030788177339901,
+                "relative_vs_popularity_pct": 18.248175182481763,
+                "change_vs_content": -0.013546798029557,
+                "relative_vs_content_pct": -6.358381502890166
+            },
+            {
+                "k": 5,
+                "metric": "map",
+                "popularity": 0.018932676518883,
+                "content": 0.040258107553366,
+                "collaborative": 0.031349377394636,
+                "change_vs_popularity": 0.012416700875753,
+                "relative_vs_popularity_pct": 65.58344174616943,
+                "change_vs_content": -0.00890873015873,
+                "relative_vs_content_pct": -22.12903362861938
+            },
+            {
+                "k": 5,
+                "metric": "ndcg",
+                "popularity": 0.038096228511396,
+                "content": 0.066566397974356,
+                "collaborative": 0.0558167582658,
+                "change_vs_popularity": 0.017720529754404,
+                "relative_vs_popularity_pct": 46.51518128389785,
+                "change_vs_content": -0.010749639708556,
+                "relative_vs_content_pct": -16.148747770154994
+            },
+            {
+                "k": 5,
+                "metric": "catalog_coverage",
+                "popularity": 0.010220304337951,
+                "content": 0.29298205768794,
+                "collaborative": 0.065182829888712,
+                "change_vs_popularity": 0.054962525550761,
+                "relative_vs_popularity_pct": 537.7777777777778,
+                "change_vs_content": -0.227799227799228,
+                "relative_vs_content_pct": -77.75193798449612
+            },
+            {
+                "k": 5,
+                "metric": "list_fill_rate",
+                "popularity": 1.0,
+                "content": 1.0,
+                "collaborative": 1.0,
+                "change_vs_popularity": 0.0,
+                "relative_vs_popularity_pct": 0.0,
+                "change_vs_content": 0.0,
+                "relative_vs_content_pct": 0.0
+            },
+            {
+                "k": 10,
+                "metric": "precision",
+                "popularity": 0.034605911330049,
+                "content": 0.051785714285714,
+                "collaborative": 0.045751231527094,
+                "change_vs_popularity": 0.011145320197044,
+                "relative_vs_popularity_pct": 32.20640569395019,
+                "change_vs_content": -0.006034482758621,
+                "relative_vs_content_pct": -11.6527942925089
+            },
+            {
+                "k": 10,
+                "metric": "recall",
+                "popularity": 0.018864247519275,
+                "content": 0.043241786151698,
+                "collaborative": 0.030318778461206,
+                "change_vs_popularity": 0.01145453094193,
+                "relative_vs_popularity_pct": 60.7208473607361,
+                "change_vs_content": -0.012923007690492,
+                "relative_vs_content_pct": -29.885462282146584
+            },
+            {
+                "k": 10,
+                "metric": "hit_rate",
+                "popularity": 0.255541871921182,
+                "content": 0.320197044334975,
+                "collaborative": 0.309113300492611,
+                "change_vs_popularity": 0.053571428571429,
+                "relative_vs_popularity_pct": 20.963855421686738,
+                "change_vs_content": -0.011083743842365,
+                "relative_vs_content_pct": -3.461538461538466
+            },
+            {
+                "k": 10,
+                "metric": "map",
+                "popularity": 0.01391826885037,
+                "content": 0.031128907786888,
+                "collaborative": 0.022764262182934,
+                "change_vs_popularity": 0.008845993332564,
+                "relative_vs_popularity_pct": 63.55670685531207,
+                "change_vs_content": -0.008364645603954,
+                "relative_vs_content_pct": -26.87098969619944
+            },
+            {
+                "k": 10,
+                "metric": "ndcg",
+                "popularity": 0.037090386136126,
+                "content": 0.06527063258849,
+                "collaborative": 0.054037722366559,
+                "change_vs_popularity": 0.016947336230433,
+                "relative_vs_popularity_pct": 45.691991903869685,
+                "change_vs_content": -0.011232910221931,
+                "relative_vs_content_pct": -17.209746215807336
+            },
+            {
+                "k": 10,
+                "metric": "catalog_coverage",
+                "popularity": 0.017488076311606,
+                "content": 0.404496933908699,
+                "collaborative": 0.09493527140586,
+                "change_vs_popularity": 0.077447195094254,
+                "relative_vs_popularity_pct": 442.85714285714295,
+                "change_vs_content": -0.309561662502839,
+                "relative_vs_content_pct": -76.53003930376194
+            },
+            {
+                "k": 10,
+                "metric": "list_fill_rate",
+                "popularity": 1.0,
+                "content": 1.0,
+                "collaborative": 1.0,
+                "change_vs_popularity": 0.0,
+                "relative_vs_popularity_pct": 0.0,
+                "change_vs_content": 0.0,
+                "relative_vs_content_pct": 0.0
+            },
+            {
+                "k": 20,
+                "metric": "precision",
+                "popularity": 0.029802955665025,
+                "content": 0.041564039408867,
+                "collaborative": 0.041564039408867,
+                "change_vs_popularity": 0.011761083743842,
+                "relative_vs_popularity_pct": 39.462809917355344,
+                "change_vs_content": 0.0,
+                "relative_vs_content_pct": 0.0
+            },
+            {
+                "k": 20,
+                "metric": "recall",
+                "popularity": 0.030835613485175,
+                "content": 0.065418339114282,
+                "collaborative": 0.050558414957876,
+                "change_vs_popularity": 0.019722801472701,
+                "relative_vs_popularity_pct": 63.96111263420517,
+                "change_vs_content": -0.014859924156406,
+                "relative_vs_content_pct": -22.71522688835986
+            },
+            {
+                "k": 20,
+                "metric": "hit_rate",
+                "popularity": 0.359605911330049,
+                "content": 0.431650246305419,
+                "collaborative": 0.443349753694581,
+                "change_vs_popularity": 0.083743842364532,
+                "relative_vs_popularity_pct": 23.287671232876715,
+                "change_vs_content": 0.011699507389163,
+                "relative_vs_content_pct": 2.710413694721832
+            },
+            {
+                "k": 20,
+                "metric": "map",
+                "popularity": 0.011162510202078,
+                "content": 0.026687820213901,
+                "collaborative": 0.019376419474851,
+                "change_vs_popularity": 0.008213909272773,
+                "relative_vs_popularity_pct": 73.5847862539418,
+                "change_vs_content": -0.00731140073905,
+                "relative_vs_content_pct": -27.396020658298188
+            },
+            {
+                "k": 20,
+                "metric": "ndcg",
+                "popularity": 0.037651076453544,
+                "content": 0.06642997937896,
+                "collaborative": 0.057410884491152,
+                "change_vs_popularity": 0.019759808037608,
+                "relative_vs_popularity_pct": 52.481389375384566,
+                "change_vs_content": -0.009019094887808,
+                "relative_vs_content_pct": -13.576844328607697
+            },
+            {
+                "k": 20,
+                "metric": "catalog_coverage",
+                "popularity": 0.033159209629798,
+                "content": 0.540086304792187,
+                "collaborative": 0.140358846241199,
+                "change_vs_popularity": 0.107199636611401,
+                "relative_vs_popularity_pct": 323.2876712328768,
+                "change_vs_content": -0.399727458550988,
+                "relative_vs_content_pct": -74.01177460050462
+            },
+            {
+                "k": 20,
+                "metric": "list_fill_rate",
+                "popularity": 1.0,
+                "content": 1.0,
+                "collaborative": 1.0,
+                "change_vs_popularity": 0.0,
+                "relative_vs_popularity_pct": 0.0,
+                "change_vs_content": 0.0,
+                "relative_vs_content_pct": 0.0
+            }
+        ],
+        "paired_ndcg_at_10": [
+            {
+                "comparison_model": "Popularity",
+                "evaluated_users": 1624,
+                "collaborative_wins": 363,
+                "ties": 1033,
+                "collaborative_losses": 228,
+                "mean_ndcg_delta": 0.01694733623043279,
+                "median_ndcg_delta": 0.0
+            },
+            {
+                "comparison_model": "Content",
+                "evaluated_users": 1624,
+                "collaborative_wins": 358,
+                "ties": 880,
+                "collaborative_losses": 386,
+                "mean_ndcg_delta": -0.0112329102219312,
+                "median_ndcg_delta": 0.0
+            }
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "evaluated_users": 1624,
+        "relevant_pairs": 33725,
+        "precision_denominator": "K",
+        "ap_denominator": "min(K,relevant_count)",
+        "coverage_denominator": "historical catalog",
+        "averaging": "macro across frozen eligible users"
+    },
+    "modeling_plan": {
+        "task": "top-N implicit-feedback novel-product ranking",
+        "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "content_features": [
+            "description from permitted historical catalog"
+        ],
+        "target": "distinct future eligible in-catalog unseen purchased items",
+        "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+        "split": {
+            "strategy": "global chronological cutoffs, half-open intervals",
+            "train_end_exclusive": "2011-09-01T00:00:00",
+            "validation_end_exclusive": "2011-11-01T00:00:00",
+            "test_start_inclusive": "2011-11-01T00:00:00",
+            "test_reserved_until_day8": true,
+            "same_timestamp_not_split": true
+        },
+        "validation_protocol": {
+            "fit_and_profiles": "train only",
+            "label_window": "validation",
+            "catalog": "train-known products",
+            "candidate_exclusion": "exclude items purchased before cutoff",
+            "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+        },
+        "final_test_protocol": {
+            "selection_locked_before_test": true,
+            "refit_selected_configuration": "train + validation, strictly before test cutoff",
+            "label_window": "test only",
+            "catalog": "train + validation known products",
+            "candidate_exclusion": "exclude items purchased before test cutoff",
+            "same_metrics_and_eligibility_policy": true,
+            "post_test_refit": false
+        },
+        "primary_metric": "ndcg_at_10",
+        "secondary_metrics": [
+            "recall_at_10",
+            "precision_at_10",
+            "hit_rate_at_10",
+            "map_at_10",
+            "catalog_coverage_at_10"
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "averaging": "macro across eligible evaluation users; report denominator and coverage",
+        "tie_break": "score descending, canonical stock code ascending",
+        "seed": 42,
+        "cleaning_policy": {
+            "deduplicate_exact_source_fields": true,
+            "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+            "review_nonmerchandise_service_codes_on_day2": true,
+            "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+        },
+        "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+    },
+    "schema": {
+        "purchase_columns": [
+            "source_row_id",
+            "source_sheet",
+            "source_excel_row",
+            "invoice_no",
+            "stock_code",
+            "description",
+            "quantity",
+            "invoice_date",
+            "unit_price",
+            "customer_id",
+            "country",
+            "partition"
+        ],
+        "interaction_columns": [
+            "customer_id",
+            "stock_code",
+            "line_count",
+            "invoice_count",
+            "total_quantity",
+            "first_purchase_at",
+            "last_purchase_at",
+            "implicit_feedback"
+        ],
+        "catalog_columns": [
+            "stock_code",
+            "description",
+            "description_observed_at",
+            "description_source_row_id",
+            "first_purchase_at",
+            "last_purchase_at",
+            "distinct_customers",
+            "purchase_line_count"
+        ],
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "feedback_column": "implicit_feedback",
+        "feedback_value": 1
+    },
+    "validation": {
+        "total_checks": 213,
+        "passed_checks": 213,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 22,
+        "charts_generated": 9,
+        "local_files": [
+            {
+                "file": "models/collaborative/item_neighbor_graph.npz",
+                "kind": "train_only_item_neighbor_graph",
+                "size_bytes": 3148406,
+                "sha256": "8f2f7fb99f0ed1e3f8d30f81859571728dc8532305ac2bd00d959b4aa825d38c",
+                "scope": "local_only",
+                "rows": 4403,
+                "columns": 4403,
+                "nnz": 410755
+            },
+            {
+                "file": "models/collaborative/collaborative_catalog_index.parquet",
+                "kind": "private_collaborative_catalog_index",
+                "rows": 4403,
+                "columns": 3,
+                "size_bytes": 61485,
+                "sha256": "b4467b33b8fabc54c17a79fbf8ee36821442e70aa24028c7c0f23224ca327859",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day6/collaborative_top20_predictions.parquet",
+                "kind": "private_collaborative_recommendations",
+                "rows": 32480,
+                "columns": 6,
+                "size_bytes": 382298,
+                "sha256": "6d3a37f47cfdd6c3a5c8e880f14efc6d94593978deccf9c599b2e2a381874ccf",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day6/collaborative_user_metrics.parquet",
+                "kind": "private_collaborative_user_metrics",
+                "rows": 4872,
+                "columns": 11,
+                "size_bytes": 56013,
+                "sha256": "96a51be3dce63cfa52f4307ed576a430ae1138602db9e6ad653732ece63926fa",
+                "scope": "local_only"
+            }
+        ],
+        "collaborative_module": "src/collaborative_recommender.py",
+        "evaluation_module": "src/recommendation_evaluation.py",
+        "documentation": "docs/day6_collaborative_filtering.md",
+        "day7_handoff": "reports/116_day7_modeling_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "python_version": "3.14.3",
+    "features_fitted": true,
+    "model_trained": true,
+    "validation_evaluated": true,
+    "test_evaluated": false,
+    "next_stage": "Day 7 \u2013 Hybrid Recommendation and Hyperparameter Tuning"
+}

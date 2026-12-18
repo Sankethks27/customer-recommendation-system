@@ -34,3 +34,10 @@
 - Reproduced Day 4 cohort and baseline; reported paired comparison.
 - Added 20 aggregate reports and 8 charts; individual artifacts private.
 <!-- /project6-day5 -->
+
+<!-- project6-day6 -->
+## Day 6 – Item-based collaborative filtering (v0.6.0)
+- Added sparse buyer cosine graph with minimum support, shrinkage, top-neighbor pruning and popularity fallback.
+- Reconciled Day 4/5 predictions and compared models on identical validation cohort.
+- Added 22 aggregate reports and 9 charts; private item graph and individual outputs remain local.
+<!-- /project6-day6 -->

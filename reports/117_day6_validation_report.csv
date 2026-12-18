@@ -1,0 +1,214 @@
+check,status
+Day 1 completed and checks passed,Passed
+Day 2 completed and checks passed,Passed
+Day 3 completed and checks passed,Passed
+Day 4 completed and checks passed,Passed
+Day 5 completed and checks passed,Passed
+Identical frozen modeling plan,Passed
+Day 1 hash unchanged,Passed
+Day 2 summary fingerprint matches Day 5,Passed
+Day 3 summary fingerprint matches Day 5,Passed
+Day 4 summary fingerprint matches Day 5,Passed
+"Day 5 trained and validation evaluated, no test",Passed
+Original cutoffs and metric contract,Passed
+Original Python version,Passed
+numpy unchanged,Passed
+pandas unchanged,Passed
+scipy unchanged,Passed
+matplotlib unchanged,Passed
+seaborn unchanged,Passed
+plotly unchanged,Passed
+scikit-learn unchanged,Passed
+joblib unchanged,Passed
+pyarrow unchanged,Passed
+openpyxl unchanged,Passed
+threadpoolctl unchanged,Passed
+ipython unchanged,Passed
+ipykernel unchanged,Passed
+Shared evaluator hash,Passed
+Day 5 content module hash,Passed
+Input exists: train_interactions,Passed
+Input hash: train_interactions,Passed
+Input ignored: train_interactions,Passed
+Input row count: train_interactions,Passed
+Input exists: catalog,Passed
+Input hash: catalog,Passed
+Input ignored: catalog,Passed
+Input row count: catalog,Passed
+Input exists: baseline_ranking,Passed
+Input hash: baseline_ranking,Passed
+Input ignored: baseline_ranking,Passed
+Input row count: baseline_ranking,Passed
+Training schema matches,Passed
+Binary unique training pairs,Passed
+Training pair chronology,Passed
+Historical catalog chronology,Passed
+Descriptions have historical observation timestamps,Passed
+Historical totals unchanged,Passed
+Canonical catalog unique and matches observed items,Passed
+Frozen popularity rank exactly reconstructed,Passed
+Popularity artifact hash matches Day 4 model,Passed
+Only historical inputs loaded before graph fit,Passed
+"Collaborative module exposes matrix, fit, score, rank",Passed
+Toy binary matrix exact shape and entries,Passed
+Toy item supports,Passed
+Toy shrinkage arithmetic,Passed
+Toy low common-buyer support pruned,Passed
+Toy no self edges,Passed
+Toy score mean includes known isolated item,Passed
+Toy repeated selections counted once,Passed
+Toy positive neighbor then zero fallback,Passed
+Toy empty profile popularity,Passed
+Toy isolated profile filtered popularity,Passed
+Toy all seen returns empty,Passed
+Toy exact tie chooses canonical code B,Passed
+Toy block size does not alter graph,Passed
+Duplicate binary pairs rejected,Passed
+CSR interaction matrix matches historical cohort and catalog,Passed
+One stored positive per historical pair,Passed
+Temporary user ordering matches historical profiles,Passed
+Public report 99 excludes direct identifier columns,Passed
+Historical item supports match popularity counts,Passed
+Graph CSR aligned,Passed
+No self edges,Passed
+Weights finite and strictly positive at most 1,Passed
+Neighbor limits respected,Passed
+All retained edge weights independently reconciled,Passed
+Only historical data read before fitting,Passed
+Private graph destination ignored,Passed
+Private file ignored: models/collaborative/item_neighbor_graph.npz,Passed
+Private file nonempty: item_neighbor_graph.npz,Passed
+Ignored private path: models/collaborative/collaborative_catalog_index.parquet,Passed
+Local artifact round trip: collaborative_catalog_index.parquet,Passed
+Graph round trip exact,Passed
+Public report 98 excludes direct identifier columns,Passed
+Binned count reconciles 1,Passed
+Public report 100 excludes direct identifier columns,Passed
+Public report 101 excludes direct identifier columns,Passed
+Binned count reconciles 0,Passed
+Public report 102 excludes direct identifier columns,Passed
+Public report 103 excludes direct identifier columns,Passed
+Input exists: validation_interactions,Passed
+Input hash: validation_interactions,Passed
+Input ignored: validation_interactions,Passed
+Input row count: validation_interactions,Passed
+Input exists: frozen_cohort,Passed
+Input hash: frozen_cohort,Passed
+Input ignored: frozen_cohort,Passed
+Input row count: frozen_cohort,Passed
+Input exists: frozen_relevance,Passed
+Input hash: frozen_relevance,Passed
+Input ignored: frozen_relevance,Passed
+Input row count: frozen_relevance,Passed
+Input exists: baseline_predictions,Passed
+Input hash: baseline_predictions,Passed
+Input ignored: baseline_predictions,Passed
+Input row count: baseline_predictions,Passed
+Input exists: baseline_user_metrics,Passed
+Input hash: baseline_user_metrics,Passed
+Input ignored: baseline_user_metrics,Passed
+Input row count: baseline_user_metrics,Passed
+Input exists: content_predictions,Passed
+Input hash: content_predictions,Passed
+Input ignored: content_predictions,Passed
+Input row count: content_predictions,Passed
+Input exists: content_user_metrics,Passed
+Input hash: content_user_metrics,Passed
+Input ignored: content_user_metrics,Passed
+Input row count: content_user_metrics,Passed
+Public report 97 excludes direct identifier columns,Passed
+Validation schema and binary pairs unchanged,Passed
+Validation within frozen dates,Passed
+Frozen validation cohort identical,Passed
+Frozen relevance identical,Passed
+Prior eligibility and relevant pair counts unchanged,Passed
+All eligible profiles historical only,Passed
+Graph artifact fingerprint unchanged,Passed
+Only explicitly allowed inputs opened,Passed
+Popularity: unique recommendation ranks,Passed
+Popularity: relevance flags exact,Passed
+Popularity: saved per-user metrics reproduced,Passed
+Popularity: aggregate JSON and CSV match,Passed
+Popularity lists reconstructed from historical ranking,Passed
+Content: unique recommendation ranks,Passed
+Content: relevance flags exact,Passed
+Content: saved per-user metrics reproduced,Passed
+Content: aggregate JSON and CSV match,Passed
+Candidate counts nonnegative,Passed
+Every list full available unseen prefix,Passed
+"No seen, unknown, or duplicate recommended items",Passed
+Scores finite and bounded,Passed
+Positive collaborative slots and zero fallback,Passed
+Deterministic lists verified for up to ten users,Passed
+Ignored private path: data/evaluation/day6/collaborative_top20_predictions.parquet,Passed
+Local artifact round trip: collaborative_top20_predictions.parquet,Passed
+Public report 104 excludes direct identifier columns,Passed
+Public report 105 excludes direct identifier columns,Passed
+Public report 106 excludes direct identifier columns,Passed
+Finite metrics within bounds,Passed
+Shared K and eligible denominator,Passed
+"Recall, hit rate and catalog coverage nondecreasing",Passed
+Hits independently reconcile,Passed
+Public report 107 excludes direct identifier columns,Passed
+Ignored private path: data/evaluation/day6/collaborative_user_metrics.parquet,Passed
+Local artifact round trip: collaborative_user_metrics.parquet,Passed
+Public report 108 excludes direct identifier columns,Passed
+Paired Popularity counts and delta reconcile,Passed
+Paired Content counts and delta reconcile,Passed
+Public report 109 excludes direct identifier columns,Passed
+Public report 110 excludes direct identifier columns,Passed
+History segments reconcile,Passed
+Public report 111 excludes direct identifier columns,Passed
+Public report 112 excludes direct identifier columns,Passed
+Exposure totals reconcile,Passed
+Public report 113 excludes direct identifier columns,Passed
+Rank position hits reconcile across models,Passed
+Synthetic seen exclusion: Synthetic empty profile,Passed
+Synthetic seen exclusion: Synthetic most popular item,Passed
+Synthetic seen exclusion: Synthetic first three popular items,Passed
+Synthetic seen exclusion: Synthetic full catalog selected,Passed
+Public report 114 excludes direct identifier columns,Passed
+Public report 115 excludes direct identifier columns,Passed
+Chart exists: 39_collaborative_item_support.png,Passed
+Chart exists: 40_collaborative_neighbor_degree.png,Passed
+Chart exists: 41_collaborative_neighbor_similarity.png,Passed
+Chart exists: 42_collaborative_profile_coverage.png,Passed
+Chart exists: 43_three_model_metrics_at_10.png,Passed
+Chart exists: 44_three_model_ndcg.png,Passed
+Chart exists: 45_three_model_catalog_coverage.png,Passed
+Chart exists: 46_collaborative_fallback_usage.png,Passed
+Chart exists: 47_three_model_hit_positions.png,Passed
+Graph and catalog index unchanged since fit,Passed
+Four private artifacts created,Passed
+All private artifacts ignored,Passed
+No private artifact tracked by Git,Passed
+No test or combined data files opened,Passed
+Public report 116 excludes direct identifier columns,Passed
+Documentation or module exists: docs/day6_collaborative_filtering.md,Passed
+Documentation or module exists: README.md,Passed
+Documentation or module exists: CHANGELOG.md,Passed
+Documentation or module exists: src/collaborative_recommender.py,Passed
+Day 6 report 97 exists,Passed
+Day 6 report 98 exists,Passed
+Day 6 report 99 exists,Passed
+Day 6 report 100 exists,Passed
+Day 6 report 101 exists,Passed
+Day 6 report 102 exists,Passed
+Day 6 report 103 exists,Passed
+Day 6 report 104 exists,Passed
+Day 6 report 105 exists,Passed
+Day 6 report 106 exists,Passed
+Day 6 report 107 exists,Passed
+Day 6 report 108 exists,Passed
+Day 6 report 109 exists,Passed
+Day 6 report 110 exists,Passed
+Day 6 report 111 exists,Passed
+Day 6 report 112 exists,Passed
+Day 6 report 113 exists,Passed
+Day 6 report 114 exists,Passed
+Day 6 report 115 exists,Passed
+Day 6 report 116 exists,Passed
+Twenty distinct aggregate CSVs before final reports,Passed
+Nine distinct aggregate charts,Passed
+Graph artifacts unchanged,Passed
+All checks passed before summary,Passed

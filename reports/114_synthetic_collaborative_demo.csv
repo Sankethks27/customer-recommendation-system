@@ -1,0 +1,5 @@
+scenario,profile_items,returned_items,collaborative_slots,fallback_slots,highest_score
+Synthetic empty profile,0,10,0,10,0.0
+Synthetic most popular item,1,10,10,0,0.5808086927029299
+Synthetic first three popular items,3,10,10,0,0.40232175598684145
+Synthetic full catalog selected,4403,0,0,0,

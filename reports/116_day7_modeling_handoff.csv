@@ -1,0 +1,10 @@
+decision,value,artifact
+Same evaluation protocol,"Frozen cohort/relevance, historical catalog, K=5,10,20",src/recommendation_evaluation.py
+Content model,Use historical TF-IDF and cosine score functions,src/content_recommender.py
+Collaborative model,Use sparse graph and mean neighbor score,src/collaborative_recommender.py
+Collaborative graph,"Historical item-level graph, local only",models/collaborative/item_neighbor_graph.npz
+Popularity NDCG@10,0.037090386136126204,reports/66_popularity_metrics_at_k.csv
+Content NDCG@10,0.0652706325884902,reports/84_content_metrics_at_k.csv
+Collaborative NDCG@10,0.054037722366558995,reports/107_collaborative_metrics_at_k.csv
+Next stage,Tune on validation and compare blended content/collaborative ranking; lock configuration before test,docs/recommendation_plan.json
+Test,Do not access before Day 8 selection lock,docs/recommendation_plan.json

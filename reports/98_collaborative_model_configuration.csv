@@ -1,0 +1,9 @@
+parameter,value
+model,Item-based collaborative
+fit_partition,train
+config,"{""max_neighbors"": 100, ""min_common_buyers"": 2, ""shrinkage"": 10.0, ""block_size"": 128}"
+similarity,shared buyers / sqrt(item buyer counts) times shared/(shared+shrinkage)
+profile,mean outgoing neighbor similarity over distinct known selected products
+tie_break,"score descending, stock code ascending"
+zero_score_fallback,"training popularity descending, stock code ascending"
+graph,directed after top-neighbor pruning

@@ -1,0 +1,2 @@
+items,directed_edges,items_with_neighbors,isolated_items,median_neighbors,mean_neighbors,max_neighbors_observed,graph_density_pct,graph_csr_bytes
+4403,410755,4248,155,100.0,93.28980240744947,100,2.11877816051441,4946676

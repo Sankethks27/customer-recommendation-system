@@ -1,0 +1,3 @@
+comparison_model,evaluated_users,collaborative_wins,ties,collaborative_losses,mean_ndcg_delta,median_ndcg_delta
+Popularity,1624,363,1033,228,0.01694733623043279,0.0
+Content,1624,358,880,386,-0.0112329102219312,0.0

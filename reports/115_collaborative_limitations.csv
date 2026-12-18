@@ -1,0 +1,7 @@
+limitation,mitigation
+Sparse and rare buyer associations,"Minimum shared buyer support, cosine normalization and shrinkage"
+Neighbor truncation,Directed sparse graph retains top neighbors; tune later on validation
+Bulk or repeat purchases,Unique binary feedback only; no quantities or repeat ratings used
+Cold users and new items,Historical popularity fallback; account for exclusions
+Privacy,Training matrix transient; item graph remains local until authorization and privacy review
+Offline validity,Same eligibility and full catalog; no online causal claims; final test reserved
