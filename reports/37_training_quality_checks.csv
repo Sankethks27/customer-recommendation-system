@@ -1,0 +1,7 @@
+check,result,status
+Source rows unique,608554,Passed
+Missing required customer/item/invoice/date/quantity/price values,0,Passed
+"Unusable quantity/price, cancellation, or excluded stock code",0,Passed
+Latest purchase strictly before cutoff,2011-08-31T17:16:00,Passed
+Duplicate customer-product pairs,0,Passed
+Catalog matches historical train-only reconstruction,4403,Passed

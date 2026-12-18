@@ -1,0 +1,2 @@
+purchase_lines,positive_user_item_pairs,unique_customers,unique_products,distinct_invoice_codes,first_timestamp,last_timestamp,description_missing_lines,customer_invoice_baskets
+608554,387122,5224,4403,29534,2009-12-01T07:45:00,2011-08-31T17:16:00,0,29534

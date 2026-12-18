@@ -1,0 +1,150 @@
+check,status
+Day 1 status and checks complete,Passed
+Day 2 status and checks complete,Passed
+Day 1 summary fingerprint unchanged,Passed
+Frozen recommendation plan unchanged,Passed
+Day 2 chronology and holdout reserve valid,Passed
+"Cutoff remains September 1, 2011",Passed
+Original Python interpreter version,Passed
+Original numpy version unchanged,Passed
+Original pandas version unchanged,Passed
+Original scipy version unchanged,Passed
+Original matplotlib version unchanged,Passed
+Original seaborn version unchanged,Passed
+Original plotly version unchanged,Passed
+Original scikit-learn version unchanged,Passed
+Original joblib version unchanged,Passed
+Original pyarrow version unchanged,Passed
+Original openpyxl version unchanged,Passed
+Original threadpoolctl version unchanged,Passed
+Original ipython version unchanged,Passed
+Original ipykernel version unchanged,Passed
+Day 2 shared preprocessing code unchanged,Passed
+purchase_lines frozen size and SHA-256,Passed
+binary_interactions frozen size and SHA-256,Passed
+catalog frozen size and SHA-256,Passed
+Aggregate-only public report 35,Passed
+Allowlisted training input: purchase_lines,Passed
+purchase_lines rows and columns match manifest,Passed
+Allowlisted training input: binary_interactions,Passed
+binary_interactions rows and columns match manifest,Passed
+Allowlisted training input: catalog,Passed
+catalog rows and columns match manifest,Passed
+Purchase schema matches Day 2,Passed
+Interaction schema matches Day 2,Passed
+Catalog schema matches Day 2,Passed
+Only original training partition and pre-cutoff timestamps,Passed
+Source IDs unique and chronology ordered,Passed
+Required train values nonmissing,Passed
+All quantity and price values positive and finite,Passed
+No retained cancellation or invalid customer,Passed
+All training products follow stored eligibility policy,Passed
+All interaction rows are unique positive pairs,Passed
+Catalog stock codes unique and historical,Passed
+Frozen binary interactions reconstruct from training only,Passed
+Frozen catalog and description provenance reconstruct from training only,Passed
+User-item pairs and purchase line counts reconcile,Passed
+Training cardinalities match Day 2,Passed
+Training entity sets agree,Passed
+Aggregate-only public report 37,Passed
+Aggregate-only public report 36,Passed
+Matrix cell and support counts valid,Passed
+Exact training cardinalities and sparsity reproduce Day 2,Passed
+Aggregate-only public report 38,Passed
+All customers reconciled across local profiles,Passed
+Customer counts positive and bounded,Passed
+Aggregate-only public report 39,Passed
+customer distinct-product distribution histogram reconciles,Passed
+Aggregate-only public report 40,Passed
+Local EDA round trip: day3_customer_activity.parquet,Passed
+Product support reconciles with frozen pairs and lines,Passed
+Catalog customer support equals interaction counts,Passed
+Popularity order is deterministic,Passed
+Aggregate-only public report 41,Passed
+product customer-support distribution histogram reconciles,Passed
+Aggregate-only public report 42,Passed
+Local EDA round trip: day3_product_popularity.parquet,Passed
+Aggregate-only public report 43,Passed
+Entire catalog cumulative support equals all pairs,Passed
+Popularity rank bands reconcile products and pairs,Passed
+Aggregate-only public report 44,Passed
+Repeat purchase metrics reconcile with Day 2,Passed
+Multi-invoice pairs subset of multi-line pairs,Passed
+Aggregate-only public report 45,Passed
+customer-product invoice frequency histogram reconciles,Passed
+Aggregate-only public report 46,Passed
+Every basket key is unique,Passed
+Basket purchase lines sum to training count,Passed
+Basket distinct product counts bounded by lines,Passed
+Aggregate-only public report 47,Passed
+distinct products per basket histogram reconciles,Passed
+Aggregate-only public report 48,Passed
+Local EDA round trip: day3_basket_activity.parquet,Passed
+Aggregate-only public report 36,Passed
+Monthly counts reconcile and precede cutoff,Passed
+Aggregate-only public report 49,Passed
+Weekday and hour counts reconcile,Passed
+Aggregate-only public report 50,Passed
+Aggregate-only public report 51,Passed
+Country aggregation covers training lines,Passed
+Named countries meet minimum historical support,Passed
+Aggregate-only public report 52,Passed
+Positive line-value proxy is finite,Passed
+Aggregate-only public report 53,Passed
+Catalog text coverage reconciles with Day 2,Passed
+Catalog text collisions bounded,Passed
+Aggregate-only public report 54,Passed
+described catalog word-length distribution histogram reconciles,Passed
+Text length distribution covers catalog,Passed
+Aggregate-only public report 55,Passed
+Chart saved: 12_training_matrix_sparsity.png,Passed
+Chart saved: 13_customer_activity_distribution.png,Passed
+Chart saved: 14_product_support_distribution.png,Passed
+Chart saved: 15_popularity_concentration_curve.png,Passed
+Chart saved: 16_popularity_rank_bands.png,Passed
+Chart saved: 17_repeat_purchase_frequency.png,Passed
+Chart saved: 18_basket_size_distribution.png,Passed
+Chart saved: 19_monthly_training_activity.png,Passed
+Chart saved: 20_weekday_training_activity.png,Passed
+Chart saved: 21_hourly_training_activity.png,Passed
+Chart saved: 22_country_training_activity.png,Passed
+Chart saved: 23_catalog_description_length.png,Passed
+Aggregate-only public report 56,Passed
+Original Git repo present,Passed
+Three distinct local EDA tables created,Passed
+Local EDA artifact hash: data/eda/day3_customer_activity.parquet,Passed
+Local EDA table ignored: data/eda/day3_customer_activity.parquet,Passed
+Local EDA artifact hash: data/eda/day3_product_popularity.parquet,Passed
+Local EDA table ignored: data/eda/day3_product_popularity.parquet,Passed
+Local EDA artifact hash: data/eda/day3_basket_activity.parquet,Passed
+Local EDA table ignored: data/eda/day3_basket_activity.parquet,Passed
+No private data or model files tracked,Passed
+Only the three frozen training input files loaded,Passed
+Training fingerprints unchanged after EDA,Passed
+Documentation created: docs/day3_eda_findings.md,Passed
+Documentation created: README.md,Passed
+Documentation created: CHANGELOG.md,Passed
+Day 3 report 35 exists,Passed
+Day 3 report 36 exists,Passed
+Day 3 report 37 exists,Passed
+Day 3 report 38 exists,Passed
+Day 3 report 39 exists,Passed
+Day 3 report 40 exists,Passed
+Day 3 report 41 exists,Passed
+Day 3 report 42 exists,Passed
+Day 3 report 43 exists,Passed
+Day 3 report 44 exists,Passed
+Day 3 report 45 exists,Passed
+Day 3 report 46 exists,Passed
+Day 3 report 47 exists,Passed
+Day 3 report 48 exists,Passed
+Day 3 report 49 exists,Passed
+Day 3 report 50 exists,Passed
+Day 3 report 51 exists,Passed
+Day 3 report 52 exists,Passed
+Day 3 report 53 exists,Passed
+Day 3 report 54 exists,Passed
+Day 3 report 55 exists,Passed
+Day 3 report 56 exists,Passed
+Twelve new aggregate charts generated,Passed
+No failed validations,Passed

@@ -1,0 +1,4 @@
+kind,file,rows,size_bytes,sha256,scope,status
+purchase_lines,data/processed/train.parquet,608554,9394806,e54bb1125924d1d9099e7b0cd2866f14b7cf29437bd89afc2fd9d2e45e8ba705,train only,Verified
+binary_interactions,data/processed/train_interactions.parquet,387122,2820321,33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018,train only,Verified
+catalog,data/processed/train_catalog.parquet,4403,197701,d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7,train only,Verified

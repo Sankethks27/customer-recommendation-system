@@ -1,0 +1,2 @@
+catalog_items,items_with_description,items_without_description,description_coverage_pct,unique_normalized_descriptions,description_collision_groups,items_in_description_collision_groups,described_items_with_no_word_tokens,median_word_count,median_character_count,exploratory_word_tokens,source
+4403,4403,0,100.0,4362,35,76,0,4.0,28.0,19775,train catalog only; no vocabulary fitted

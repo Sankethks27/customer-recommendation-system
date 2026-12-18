@@ -1,0 +1,5 @@
+measure,pairs,share_pct
+Distinct pairs with multiple purchase lines,98585,25.46613212372327
+Distinct pairs across multiple invoices,94873,24.507261276806794
+Distinct pairs with a single purchase line,288537,74.53386787627673
+Distinct pairs with a single invoice,292249,75.4927387231932

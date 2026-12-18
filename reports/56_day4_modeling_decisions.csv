@@ -1,0 +1,11 @@
+topic,decision,reason
+Objective,Rank previously unpurchased in-catalog products; implicit positive purchases only,Do not fabricate dislike labels or explicit ratings
+Day 4 popularity baseline,"Train-only distinct customer support, deterministic code tie-break, filter previously purchased items",Simple interpretable benchmark; popularity concentration may bias exposure
+Sparse representation,Use SciPy CSR user-item matrix later; do not materialize dense all-pairs surveys,98.32% training user-item cells unobserved
+Cold start,Popularity fallback and visitor-selected product profiles; report warm-start and excluded-user/item coverage,Sparse/one-product profiles and new users/items require a separate policy
+Content-based features,"Train-only historical descriptions, fit text representation only on permitted data, missing text fallback","4,403/4,403 historical products have description text"
+Collaborative filtering,"Binary user-item interactions, shrinkage/support and item-level scoring later",Distinct pairs avoid counting repeat lines as distinct feedback
+Novel discovery vs replenishment,Exclude historically purchased items in primary benchmark; repeat purchase recommender is a separate task,24.51% positive training pairs repeat across multiple invoices
+Validation and test,Use only validation for selection; reserve test for Day 8; selected configuration refit train+validation before test,Preserve frozen global timeline and avoid leakage
+Ranking metrics,"NDCG@10 primary; recall, precision, hit rate, MAP and catalog coverage; common eligibility and tie-break","Top-N discovery is ranking, not row accuracy"
+Deployment privacy,"Public aggregate product-level or synthetic-input artifacts only after authorized review; no customer IDs, histories or user-specific factors",Pseudonymous data still need privacy protection

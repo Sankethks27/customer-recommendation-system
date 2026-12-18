@@ -1,0 +1,466 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "0.3.0",
+    "day": 3,
+    "stage": "Training-only Exploratory Data Analysis",
+    "status": "Completed",
+    "generated_at": "2026-12-18T07:39:46.455704+00:00",
+    "scope": {
+        "partition": "train",
+        "training_cutoff_exclusive": "2011-09-01T00:00:00",
+        "source_files": {
+            "purchase_lines": {
+                "file": "data/processed/train.parquet",
+                "sha256": "e54bb1125924d1d9099e7b0cd2866f14b7cf29437bd89afc2fd9d2e45e8ba705",
+                "rows": 608554
+            },
+            "binary_interactions": {
+                "file": "data/processed/train_interactions.parquet",
+                "sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+                "rows": 387122
+            },
+            "catalog": {
+                "file": "data/processed/train_catalog.parquet",
+                "sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+                "rows": 4403
+            }
+        },
+        "loaded_files": [
+            "data/processed/train.parquet",
+            "data/processed/train_interactions.parquet",
+            "data/processed/train_catalog.parquet"
+        ],
+        "training_rows": 608554,
+        "validation_loaded": false,
+        "test_loaded": false,
+        "test_reserved_until_day8": true
+    },
+    "overview": {
+        "purchase_lines": 608554,
+        "positive_user_item_pairs": 387122,
+        "unique_customers": 5224,
+        "unique_products": 4403,
+        "distinct_invoice_codes": 29534,
+        "first_timestamp": "2009-12-01T07:45:00",
+        "last_timestamp": "2011-08-31T17:16:00",
+        "description_missing_lines": 0,
+        "customer_invoice_baskets": 29534
+    },
+    "interaction_matrix": {
+        "users": 5224,
+        "items": 4403,
+        "possible_cells": 23001272,
+        "observed_positive_pairs": 387122,
+        "unobserved_cells": 22614150,
+        "density_pct": 1.683046050670589,
+        "sparsity_pct": 98.31695394932942,
+        "unobserved_meaning": "unknown feedback, not explicit dislike"
+    },
+    "customer_activity": {
+        "summary": [
+            {
+                "measure": "distinct_products",
+                "n": 5224,
+                "minimum": 1.0,
+                "p10": 8.0,
+                "p25": 18.0,
+                "median": 41.0,
+                "mean": 74.10451761102604,
+                "p75": 91.0,
+                "p90": 177.0,
+                "p95": 255.84999999999945,
+                "p99": 456.5499999999929,
+                "maximum": 2164.0
+            },
+            {
+                "measure": "purchase_lines",
+                "n": 5224,
+                "minimum": 1.0,
+                "p10": 8.0,
+                "p25": 19.0,
+                "median": 48.0,
+                "mean": 116.49196018376723,
+                "p75": 119.0,
+                "p90": 271.0,
+                "p95": 417.84999999999945,
+                "p99": 940.7699999999995,
+                "maximum": 8915.0
+            },
+            {
+                "measure": "distinct_invoices",
+                "n": 5224,
+                "minimum": 1.0,
+                "p10": 1.0,
+                "p25": 1.0,
+                "median": 3.0,
+                "mean": 5.653522205206738,
+                "p75": 6.0,
+                "p90": 12.0,
+                "p95": 18.849999999999454,
+                "p99": 41.76999999999953,
+                "maximum": 278.0
+            },
+            {
+                "measure": "total_quantity",
+                "n": 5224,
+                "minimum": 1.0,
+                "p10": 74.0,
+                "p25": 168.0,
+                "median": 440.0,
+                "mean": 1611.477603369066,
+                "p75": 1190.25,
+                "p90": 2859.5999999999985,
+                "p95": 4844.399999999998,
+                "p99": 15737.389999999854,
+                "maximum": 296921.0
+            }
+        ],
+        "single_product_customers": 115,
+        "single_product_customer_pct": 2.2013782542113325,
+        "median_distinct_products": 41.0
+    },
+    "product_popularity": {
+        "summary": [
+            {
+                "measure": "distinct_customers",
+                "n": 4403,
+                "minimum": 1.0,
+                "p10": 4.0,
+                "p25": 13.0,
+                "median": 42.0,
+                "mean": 87.92232568703157,
+                "p75": 115.0,
+                "p90": 236.0,
+                "p95": 331.0,
+                "p99": 530.0,
+                "maximum": 1383.0
+            },
+            {
+                "measure": "purchase_lines",
+                "n": 4403,
+                "minimum": 1.0,
+                "p10": 5.0,
+                "p25": 15.0,
+                "median": 52.0,
+                "mean": 138.2134908017261,
+                "p75": 154.0,
+                "p90": 375.8000000000002,
+                "p95": 569.0,
+                "p99": 1118.7799999999952,
+                "maximum": 4424.0
+            },
+            {
+                "measure": "total_quantity",
+                "n": 4403,
+                "minimum": 1.0,
+                "p10": 17.0,
+                "p25": 94.0,
+                "median": 498.0,
+                "mean": 1911.9598001362708,
+                "p75": 1682.5,
+                "p90": 4642.000000000001,
+                "p95": 8150.699999999999,
+                "p99": 21799.419999999856,
+                "maximum": 87782.0
+            }
+        ],
+        "single_customer_products": 148,
+        "support_gini": 0.6085567287140161,
+        "top_20pct_pair_share_pct": 62.81921461451429,
+        "concentration": [
+            {
+                "scope": "Top 10 products",
+                "products": 10,
+                "catalog_share_pct": 0.2271178741766977,
+                "positive_pairs": 9258,
+                "positive_pair_share_pct": 2.391494154297612
+            },
+            {
+                "scope": "Top 50 products",
+                "products": 50,
+                "catalog_share_pct": 1.1355893708834885,
+                "positive_pairs": 33414,
+                "positive_pair_share_pct": 8.631387521246532
+            },
+            {
+                "scope": "Top 100 products",
+                "products": 100,
+                "catalog_share_pct": 2.271178741766977,
+                "positive_pairs": 56982,
+                "positive_pair_share_pct": 14.719390786367088
+            },
+            {
+                "scope": "Top 500 products",
+                "products": 500,
+                "catalog_share_pct": 11.355893708834886,
+                "positive_pairs": 176380,
+                "positive_pair_share_pct": 45.56186421851509
+            },
+            {
+                "scope": "Top 1% of catalog",
+                "products": 45,
+                "catalog_share_pct": 1.0220304337951396,
+                "positive_pairs": 30783,
+                "positive_pair_share_pct": 7.951756810514515
+            },
+            {
+                "scope": "Top 5% of catalog",
+                "products": 221,
+                "catalog_share_pct": 5.019305019305019,
+                "positive_pairs": 101775,
+                "positive_pair_share_pct": 26.290161757792117
+            },
+            {
+                "scope": "Top 10% of catalog",
+                "products": 441,
+                "catalog_share_pct": 10.015898251192368,
+                "positive_pairs": 162978,
+                "positive_pair_share_pct": 42.099906489427106
+            },
+            {
+                "scope": "Top 20% of catalog",
+                "products": 881,
+                "catalog_share_pct": 20.009084714967067,
+                "positive_pairs": 243187,
+                "positive_pair_share_pct": 62.81921461451429
+            },
+            {
+                "scope": "Entire catalog",
+                "products": 4403,
+                "catalog_share_pct": 100.0,
+                "positive_pairs": 387122,
+                "positive_pair_share_pct": 100.0
+            }
+        ],
+        "ranking_tie_break": "distinct customers descending, canonical stock code ascending"
+    },
+    "repeat_purchase": {
+        "pairs_with_multiple_lines": 98585,
+        "pairs_with_multiple_invoices": 94873,
+        "multiple_invoice_pair_share_pct": 24.507261276806794,
+        "single_line_pairs": 288537
+    },
+    "basket": {
+        "composite_customer_invoice_baskets": 29534,
+        "median_distinct_products": 15.0,
+        "summary": [
+            {
+                "measure": "distinct_products",
+                "n": 29534,
+                "minimum": 1.0,
+                "p10": 2.0,
+                "p25": 6.0,
+                "median": 15.0,
+                "mean": 20.343603981851427,
+                "p75": 27.0,
+                "p90": 45.0,
+                "p95": 59.0,
+                "p99": 97.0,
+                "maximum": 271.0
+            },
+            {
+                "measure": "purchase_lines",
+                "n": 29534,
+                "minimum": 1.0,
+                "p10": 2.0,
+                "p25": 6.0,
+                "median": 15.0,
+                "mean": 20.605200785535317,
+                "p75": 27.0,
+                "p90": 46.0,
+                "p95": 60.0,
+                "p99": 100.0,
+                "maximum": 281.0
+            },
+            {
+                "measure": "total_quantity",
+                "n": 29534,
+                "minimum": 1.0,
+                "p10": 30.0,
+                "p25": 72.0,
+                "median": 149.0,
+                "mean": 285.03958149928894,
+                "p75": 284.0,
+                "p90": 506.0,
+                "p95": 768.0,
+                "p99": 2275.3399999999965,
+                "maximum": 87167.0
+            }
+        ]
+    },
+    "catalog_text": {
+        "catalog_items": 4403,
+        "items_with_description": 4403,
+        "items_without_description": 0,
+        "description_coverage_pct": 100.0,
+        "unique_normalized_descriptions": 4362,
+        "description_collision_groups": 35,
+        "items_in_description_collision_groups": 76,
+        "described_items_with_no_word_tokens": 0,
+        "median_word_count": 4.0,
+        "median_character_count": 28.0,
+        "exploratory_word_tokens": 19775,
+        "source": "train catalog only; no vocabulary fitted"
+    },
+    "modeling_plan": {
+        "task": "top-N implicit-feedback novel-product ranking",
+        "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "content_features": [
+            "description from permitted historical catalog"
+        ],
+        "target": "distinct future eligible in-catalog unseen purchased items",
+        "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+        "split": {
+            "strategy": "global chronological cutoffs, half-open intervals",
+            "train_end_exclusive": "2011-09-01T00:00:00",
+            "validation_end_exclusive": "2011-11-01T00:00:00",
+            "test_start_inclusive": "2011-11-01T00:00:00",
+            "test_reserved_until_day8": true,
+            "same_timestamp_not_split": true
+        },
+        "validation_protocol": {
+            "fit_and_profiles": "train only",
+            "label_window": "validation",
+            "catalog": "train-known products",
+            "candidate_exclusion": "exclude items purchased before cutoff",
+            "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+        },
+        "final_test_protocol": {
+            "selection_locked_before_test": true,
+            "refit_selected_configuration": "train + validation, strictly before test cutoff",
+            "label_window": "test only",
+            "catalog": "train + validation known products",
+            "candidate_exclusion": "exclude items purchased before test cutoff",
+            "same_metrics_and_eligibility_policy": true,
+            "post_test_refit": false
+        },
+        "primary_metric": "ndcg_at_10",
+        "secondary_metrics": [
+            "recall_at_10",
+            "precision_at_10",
+            "hit_rate_at_10",
+            "map_at_10",
+            "catalog_coverage_at_10"
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "averaging": "macro across eligible evaluation users; report denominator and coverage",
+        "tie_break": "score descending, canonical stock code ascending",
+        "seed": 42,
+        "cleaning_policy": {
+            "deduplicate_exact_source_fields": true,
+            "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+            "review_nonmerchandise_service_codes_on_day2": true,
+            "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+        },
+        "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+    },
+    "schema": {
+        "purchase_columns": [
+            "source_row_id",
+            "source_sheet",
+            "source_excel_row",
+            "invoice_no",
+            "stock_code",
+            "description",
+            "quantity",
+            "invoice_date",
+            "unit_price",
+            "customer_id",
+            "country",
+            "partition"
+        ],
+        "interaction_columns": [
+            "customer_id",
+            "stock_code",
+            "line_count",
+            "invoice_count",
+            "total_quantity",
+            "first_purchase_at",
+            "last_purchase_at",
+            "implicit_feedback"
+        ],
+        "catalog_columns": [
+            "stock_code",
+            "description",
+            "description_observed_at",
+            "description_source_row_id",
+            "first_purchase_at",
+            "last_purchase_at",
+            "distinct_customers",
+            "purchase_line_count"
+        ],
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "feedback_column": "implicit_feedback",
+        "feedback_value": 1
+    },
+    "validation": {
+        "total_checks": 149,
+        "passed_checks": 149,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 24,
+        "charts_generated": 12,
+        "local_files": [
+            {
+                "file": "data/eda/day3_customer_activity.parquet",
+                "kind": "private_customer_activity",
+                "rows": 5224,
+                "columns": 5,
+                "size_bytes": 75988,
+                "sha256": "804f9a65b5dadd8f489b4f57d887a5c3a0c24464b000eddb356cc8fbc9854840",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/eda/day3_product_popularity.parquet",
+                "kind": "private_product_popularity_audit",
+                "rows": 4403,
+                "columns": 6,
+                "size_bytes": 158092,
+                "sha256": "6dd12201659745cb3e0c0d438fc5b2f514a076ed6a5d9161b33a2af16ad84333",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/eda/day3_basket_activity.parquet",
+                "kind": "private_basket_activity",
+                "rows": 29534,
+                "columns": 5,
+                "size_bytes": 369958,
+                "sha256": "044b00fed574568dd0658fac2f22c433c497f26d7f308da2bee7aa5e08034bc4",
+                "scope": "local_only"
+            }
+        ],
+        "documentation": "docs/day3_eda_findings.md",
+        "day4_handoff": "reports/56_day4_modeling_decisions.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "python_version": "3.14.3",
+    "features_fitted": false,
+    "model_trained": false,
+    "validation_evaluated": false,
+    "test_evaluated": false,
+    "next_stage": "Day 4 \u2013 Popularity-Based Recommendation System"
+}
