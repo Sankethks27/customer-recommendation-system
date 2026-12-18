@@ -1,0 +1,6 @@
+scenario,behaviour,evaluation
+Known customer with history,Global popularity scores; exclude all historically purchased products,Eligible only if future novel in-catalog relevance exists
+New customer / empty profile,Return global most popular products,Cold users excluded from primary metric and counted separately
+New product outside training catalog,Unavailable until next authorized catalog refresh,"Count as cold item, exclude from relevant set"
+All candidates consumed,Return an empty list; never repeat previously purchased products,Known user with no possible novel relevance is excluded
+Fewer than K available products,Return only available unseen products,Precision denominator K; report fill rate

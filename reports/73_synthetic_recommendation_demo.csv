@@ -1,0 +1,4 @@
+scenario,profile_items,returned_items,best_global_rank,worst_global_rank
+Synthetic empty profile,0,10,1.0,10.0
+Synthetic top-3 products already seen,3,10,4.0,13.0
+Synthetic all items seen,4403,0,,

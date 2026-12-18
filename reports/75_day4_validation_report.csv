@@ -1,0 +1,175 @@
+check,status
+Day 1 completed,Passed
+Day 2 completed,Passed
+Day 3 completed,Passed
+Day 1 report fingerprint,Passed
+Identical frozen plan,Passed
+Day 3 train-only with no model or validation fit,Passed
+Holdout reserved and prior split disjoint,Passed
+Fixed dates and evaluation cutoffs,Passed
+Same Python environment,Passed
+numpy version unchanged,Passed
+pandas version unchanged,Passed
+scipy version unchanged,Passed
+matplotlib version unchanged,Passed
+seaborn version unchanged,Passed
+plotly version unchanged,Passed
+scikit-learn version unchanged,Passed
+joblib version unchanged,Passed
+pyarrow version unchanged,Passed
+openpyxl version unchanged,Passed
+threadpoolctl version unchanged,Passed
+ipython version unchanged,Passed
+ipykernel version unchanged,Passed
+Allowed file exists: train,Passed
+Frozen file hash: train,Passed
+Local file ignored: train,Passed
+Day 3 source matches Day 2: train,Passed
+Allowed file exists: train_interactions,Passed
+Frozen file hash: train_interactions,Passed
+Local file ignored: train_interactions,Passed
+Day 3 source matches Day 2: train_interactions,Passed
+Allowed file exists: catalog,Passed
+Frozen file hash: catalog,Passed
+Local file ignored: catalog,Passed
+Day 3 source matches Day 2: catalog,Passed
+Allowed file exists: validation,Passed
+Frozen file hash: validation,Passed
+Local file ignored: validation,Passed
+Allowed file exists: validation_interactions,Passed
+Frozen file hash: validation_interactions,Passed
+Local file ignored: validation_interactions,Passed
+Public report 59 excludes direct identifier columns,Passed
+Original preprocessing module hash,Passed
+Expected row count: train,Passed
+Expected row count: train_interactions,Passed
+Expected row count: catalog,Passed
+Training schema purchase_columns,Passed
+Training schema interaction_columns,Passed
+Training schema catalog_columns,Passed
+All train times before cutoff,Passed
+Training source row IDs unique,Passed
+Training binary pairs valid,Passed
+Recomputed training interactions equal frozen artifact,Passed
+Recomputed historical catalog equals frozen artifact,Passed
+Day 3 training totals reconcile,Passed
+Catalog product codes unique,Passed
+Shared evaluator available,Passed
+Toy eligible cohort exactly U1,Passed
+Toy relevance exactly novel C,Passed
+Toy mutually exclusive pair categories,Passed
+Toy customer exclusions,Passed
+Toy popularity uses distinct buyers,Passed
+Toy alphabetical tie-break,Passed
+Toy seen filter and short list,Passed
+Toy cold-start ranking,Passed
+Toy precision and recall,Passed
+Toy AP at 3,Passed
+Toy binary NDCG,Passed
+Toy hit rate,Passed
+Toy no-hit scores all zero,Passed
+Toy short-list denominator K,Passed
+Toy coverage denominator whole catalog,Passed
+Toy list fill at K,Passed
+Toy rejects invalid list ['A'],Passed
+Toy rejects invalid list ['Z'],Passed
+"Toy rejects invalid list ['C', 'C']",Passed
+Toy rejects invalid list [],Passed
+Ranking fitted from distinct training buyers,Passed
+Ranking agrees with historical catalog counts,Passed
+Stable popularity rank,Passed
+No validation data loaded at fit,Passed
+Ignored private path: models/baseline/popularity_ranking.parquet,Passed
+Local artifact round trip: popularity_ranking.parquet,Passed
+Public report 60 excludes direct identifier columns,Passed
+Public report 61 excludes direct identifier columns,Passed
+Expected row count: validation,Passed
+Expected row count: validation_interactions,Passed
+Validation schemas unchanged,Passed
+Validation within allowed window,Passed
+Validation row IDs unique and disjoint,Passed
+Validation timestamps strictly after training,Passed
+Validation binary pairs valid,Passed
+Validation interactions reconstructed exactly,Passed
+Validation totals match Day 2,Passed
+All validation users accounted for,Passed
+All validation pairs accounted for,Passed
+Nonempty eligible cohort,Passed
+All eligible users known with relevant items,Passed
+Relevance pair count reconciles,Passed
+No test or combined dataset read,Passed
+Ignored private path: data/evaluation/day4/validation_user_cohort.parquet,Passed
+Local artifact round trip: validation_user_cohort.parquet,Passed
+Ignored private path: data/evaluation/day4/validation_relevant_pairs.parquet,Passed
+Local artifact round trip: validation_relevant_pairs.parquet,Passed
+Public report 62 excludes direct identifier columns,Passed
+Public report 63 excludes direct identifier columns,Passed
+Pair dispositions sum to validation pairs,Passed
+User dispositions sum to validation users,Passed
+Public report 64 excludes direct identifier columns,Passed
+Public report 65 excludes direct identifier columns,Passed
+Ranking unchanged after validation opened,Passed
+All validation rankings deterministic,Passed
+All recommendations unseen and in catalog,Passed
+Full list prefix for every eligible customer,Passed
+Ignored private path: data/evaluation/day4/popularity_top20_predictions.parquet,Passed
+Local artifact round trip: popularity_top20_predictions.parquet,Passed
+Metrics exactly three cutoffs,Passed
+"All metrics finite and in [0,1]",Passed
+Same eligible denominator at every K,Passed
+"Recall, hit rate, coverage nondecreasing",Passed
+Total hits equal independently counted relevant ranks,Passed
+Each metric computed with all users,Passed
+Public report 66 excludes direct identifier columns,Passed
+Ignored private path: data/evaluation/day4/popularity_user_metrics.parquet,Passed
+Local artifact round trip: popularity_user_metrics.parquet,Passed
+Public report 67 excludes direct identifier columns,Passed
+Public report 68 excludes direct identifier columns,Passed
+History bands reconcile to eligible cohort,Passed
+Public report 69 excludes direct identifier columns,Passed
+Public report 70 excludes direct identifier columns,Passed
+Exposure slots reconcile at every K,Passed
+Public report 71 excludes direct identifier columns,Passed
+Rank hit totals reconcile,Passed
+Public report 72 excludes direct identifier columns,Passed
+Synthetic example excludes selected seen items: Synthetic empty profile,Passed
+Synthetic example excludes selected seen items: Synthetic top-3 products already seen,Passed
+Synthetic example excludes selected seen items: Synthetic all items seen,Passed
+Public report 73 excludes direct identifier columns,Passed
+Chart exists: 24_popularity_rank_bands.png,Passed
+Chart exists: 25_validation_user_eligibility.png,Passed
+Chart exists: 26_validation_pair_disposition.png,Passed
+Chart exists: 27_popularity_ranking_metrics.png,Passed
+Chart exists: 28_popularity_catalog_coverage.png,Passed
+Chart exists: 29_popularity_exposure_concentration.png,Passed
+Chart exists: 30_popularity_hit_positions.png,Passed
+Public report 74 excludes direct identifier columns,Passed
+All private artifact paths ignored,Passed
+Expected five private artifacts,Passed
+No private file tracked,Passed
+Popularity ranking integrity still unchanged,Passed
+Allowed input reads only,Passed
+Documentation or module written: docs/day4_popularity_recommendation.md,Passed
+Documentation or module written: README.md,Passed
+Documentation or module written: CHANGELOG.md,Passed
+Documentation or module written: src/recommendation_evaluation.py,Passed
+Day 4 report 59 exists,Passed
+Day 4 report 60 exists,Passed
+Day 4 report 61 exists,Passed
+Day 4 report 62 exists,Passed
+Day 4 report 63 exists,Passed
+Day 4 report 64 exists,Passed
+Day 4 report 65 exists,Passed
+Day 4 report 66 exists,Passed
+Day 4 report 67 exists,Passed
+Day 4 report 68 exists,Passed
+Day 4 report 69 exists,Passed
+Day 4 report 70 exists,Passed
+Day 4 report 71 exists,Passed
+Day 4 report 72 exists,Passed
+Day 4 report 73 exists,Passed
+Day 4 report 74 exists,Passed
+Sixteen distinct aggregate CSV artifacts before final reports,Passed
+Seven aggregate chart artifacts,Passed
+Baseline ranking hash reconciles,Passed
+All checks passed before summary,Passed

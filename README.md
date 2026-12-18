@@ -38,3 +38,17 @@ No customer identifiers or purchase histories are published.
 - Exported 24 aggregate reports and 12 visualizations, retaining customer/item/basket EDA tables privately.
 - [EDA findings](docs/day3_eda_findings.md) | [Day 3 notebook](notebooks/03_exploratory_data_analysis.ipynb)
 <!-- /project6-day3 -->
+
+<!-- project6-day4 -->
+## Day 4 – Popularity-Based Recommendation System
+- Fit global product ranking using distinct historical customers; exclude previously purchased items; stable product-code tie-break.
+- Validation: 1,624/2,133 eligible users, 33,725 novel in-catalog relevant pairs.
+- Primary validation NDCG@10: **0.037090**; Recall@10: 0.018864; catalog coverage@10: 0.017488.
+| K | Precision | Recall | Hit rate | MAP | NDCG | Catalog coverage |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 0.038793 | 0.011427 | 0.168719 | 0.018933 | 0.038096 | 0.010220 |
+| 10 | 0.034606 | 0.018864 | 0.255542 | 0.013918 | 0.037090 | 0.017488 |
+| 20 | 0.029803 | 0.030836 | 0.359606 | 0.011163 | 0.037651 | 0.033159 |
+
+- [Evaluation protocol and findings](docs/day4_popularity_recommendation.md) | [Notebook](notebooks/04_popularity_based_recommendation.ipynb). Test remains untouched.
+<!-- /project6-day4 -->

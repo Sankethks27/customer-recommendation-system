@@ -1,0 +1,4 @@
+measure,n,min,p25,median,mean,p75,max
+available_candidates,1624,2239.0,4242.75,4322.0,4280.74815270936,4366.0,4402.0
+historical_products,1624,1.0,37.0,81.0,122.2518472906404,160.25,2164.0
+future_relevant_products,1624,1.0,7.0,14.0,20.766625615763548,27.0,909.0

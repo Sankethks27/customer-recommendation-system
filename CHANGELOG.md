@@ -20,3 +20,10 @@
 - Analyzed sparsity, activity, popularity concentration, repeat purchasing, baskets, time and catalog coverage.
 - Added aggregate charts, privacy checks and Day 4 modeling handoff; no validation/test load or model fitting.
 <!-- /project6-day3 -->
+
+<!-- project6-day4 -->
+## Day 4 – Popularity benchmark (v0.4.0)
+- Added train-only baseline, shared chronological evaluation module, frozen validation cohort and ranking metrics.
+- Generated 18 aggregate reports and 7 charts; kept customer-level predictions private.
+- Test holdout remains reserved for Day 8.
+<!-- /project6-day4 -->

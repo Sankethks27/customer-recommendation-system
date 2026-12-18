@@ -1,0 +1,2 @@
+model,fit_partition,training_customers,catalog_items,training_positive_pairs,score,tie_break,max_distinct_buyers,median_distinct_buyers,model_sha256
+Popularity baseline,train,5224,4403,387122,distinct historical customers,"score descending, stock code ascending",1383,42.0,4ae7cf6c581b520c0e9126eca9488447791d4ed80f8ec342dc25e8bea27b68d5

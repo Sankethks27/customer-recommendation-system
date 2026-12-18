@@ -1,0 +1,10 @@
+decision,value,artifact
+Evaluation cohort,Known historical users with at least one distinct novel in-catalog future purchase,data/evaluation/day4/validation_user_cohort.parquet
+Ground truth,Frozen eligible validation relevance; no test data,data/evaluation/day4/validation_relevant_pairs.parquet
+Historical fit and profile source,Train binary interactions and train catalog only,data/processed/train_interactions.parquet
+Baseline,"Distinct training buyers, stable code tie-break, remove seen products",models/baseline/popularity_ranking.parquet
+Metric contract,"Macro precision/recall/hit rate/MAP/NDCG plus global catalog coverage, K=5,10,20",src/recommendation_evaluation.py
+Primary validation score,0.037090386136126204,reports/66_popularity_metrics_at_k.csv
+Day 5 model,"Train-only TF-IDF content features with historical profile, popularity fallback, common evaluation",docs/recommendation_plan.json
+Test holdout,Do not open before Day 8 selection lock,docs/recommendation_plan.json
+Privacy,All customer-level labels/predictions/profiles and item-level artifacts local only; public aggregate metrics,.gitignore

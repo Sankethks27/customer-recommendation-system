@@ -1,0 +1,383 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "0.4.0",
+    "day": 4,
+    "stage": "Popularity-Based Recommendation System",
+    "status": "Completed",
+    "generated_at": "2026-12-18T07:55:28.164363+00:00",
+    "input_fingerprints": {
+        "day2_summary_sha256": "8fced8b3d36ad265588a252ebcc5d6e9621f9e531422332dd70ee6440ec561f5",
+        "day3_summary_sha256": "0786829c0b019d26c57c5408912597e20278b3951893637c16baa5fe6baeabc1",
+        "source_files": [
+            {
+                "role": "train",
+                "file": "data/processed/train.parquet",
+                "sha256": "e54bb1125924d1d9099e7b0cd2866f14b7cf29437bd89afc2fd9d2e45e8ba705",
+                "rows": 608554,
+                "use": "fit/history"
+            },
+            {
+                "role": "train_interactions",
+                "file": "data/processed/train_interactions.parquet",
+                "sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+                "rows": 387122,
+                "use": "fit/history"
+            },
+            {
+                "role": "catalog",
+                "file": "data/processed/train_catalog.parquet",
+                "sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+                "rows": 4403,
+                "use": "fit/history"
+            },
+            {
+                "role": "validation",
+                "file": "data/processed/validation.parquet",
+                "sha256": "6fa2714e6f642c84b214535f895795f8ad36c0687ae5ef7a0711467dba87012a",
+                "rows": 88121,
+                "use": "labels only"
+            },
+            {
+                "role": "validation_interactions",
+                "file": "data/processed/validation_interactions.parquet",
+                "sha256": "021f30a249f02a5ccaecdd0cc6558c28d48d3713d4b6fa2c92fb21be598fd72d",
+                "rows": 76981,
+                "use": "labels only"
+            }
+        ],
+        "evaluation_module_sha256": "2abd8d9a97342b3fb89451ea09af0bb1c556f2f849228a96fa5060b8a4fc207c"
+    },
+    "scope": {
+        "fit_partition": "train",
+        "label_partition": "validation",
+        "training_cutoff_exclusive": "2011-09-01T00:00:00",
+        "validation_cutoff_exclusive": "2011-11-01T00:00:00",
+        "loaded_files": [
+            "data/processed/train.parquet",
+            "data/processed/train_interactions.parquet",
+            "data/processed/train_catalog.parquet",
+            "data/processed/validation.parquet",
+            "data/processed/validation_interactions.parquet"
+        ],
+        "test_loaded": false,
+        "test_reserved_until_day8": true
+    },
+    "model": {
+        "model": "Popularity baseline",
+        "fit_partition": "train",
+        "training_customers": 5224,
+        "catalog_items": 4403,
+        "training_positive_pairs": 387122,
+        "score": "distinct historical customers",
+        "tie_break": "score descending, stock code ascending",
+        "max_distinct_buyers": 1383,
+        "median_distinct_buyers": 42.0,
+        "model_sha256": "4ae7cf6c581b520c0e9126eca9488447791d4ed80f8ec342dc25e8bea27b68d5"
+    },
+    "validation_coverage": {
+        "validation_customers": 2133,
+        "eligible_customers": 1624,
+        "excluded_customers": 509,
+        "eligible_customer_pct": 76.13689639006094,
+        "cold_customers": 409,
+        "known_customers": 1724,
+        "validation_positive_pairs": 76981,
+        "novel_relevant_pairs": 33725,
+        "novel_relevant_pair_pct": 43.809511437887274,
+        "validation_distinct_products": 2859,
+        "validation_products_in_train_catalog": 2669,
+        "pairs_with_cold_item_any_user": 6218,
+        "cold_user_pairs": 13500,
+        "repeat_known_user_pairs": 24496,
+        "cold_item_known_user_pairs": 5260
+    },
+    "pair_dispositions": {
+        "cold_user": 13500,
+        "repeat_purchase": 24496,
+        "cold_item_known_user": 5260,
+        "relevant_novel_in_catalog": 33725
+    },
+    "user_dispositions": {
+        "cold_user": 409,
+        "repeat_only": 90,
+        "no_novel_in_catalog": 10,
+        "eligible": 1624
+    },
+    "candidate_summary": [
+        {
+            "measure": "available_candidates",
+            "n": 1624,
+            "min": 2239.0,
+            "p25": 4242.75,
+            "median": 4322.0,
+            "mean": 4280.74815270936,
+            "p75": 4366.0,
+            "max": 4402.0
+        },
+        {
+            "measure": "historical_products",
+            "n": 1624,
+            "min": 1.0,
+            "p25": 37.0,
+            "median": 81.0,
+            "mean": 122.2518472906404,
+            "p75": 160.25,
+            "max": 2164.0
+        },
+        {
+            "measure": "future_relevant_products",
+            "n": 1624,
+            "min": 1.0,
+            "p25": 7.0,
+            "median": 14.0,
+            "mean": 20.766625615763548,
+            "p75": 27.0,
+            "max": 909.0
+        }
+    ],
+    "evaluation": {
+        "primary_metric": "ndcg_at_10",
+        "primary_score": 0.037090386136126204,
+        "metrics_at_k": [
+            {
+                "model": "Popularity baseline",
+                "k": 5,
+                "evaluated_users": 1624,
+                "precision": 0.038793103448276,
+                "recall": 0.011427061915931,
+                "hit_rate": 0.16871921182266,
+                "map": 0.018932676518883,
+                "ndcg": 0.038096228511396,
+                "catalog_coverage": 0.010220304337951,
+                "unique_recommended_items": 45,
+                "catalog_items": 4403,
+                "total_hits": 315,
+                "total_recommendations": 8120,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Popularity baseline",
+                "k": 10,
+                "evaluated_users": 1624,
+                "precision": 0.034605911330049,
+                "recall": 0.018864247519275,
+                "hit_rate": 0.255541871921182,
+                "map": 0.01391826885037,
+                "ndcg": 0.037090386136126,
+                "catalog_coverage": 0.017488076311606,
+                "unique_recommended_items": 77,
+                "catalog_items": 4403,
+                "total_hits": 562,
+                "total_recommendations": 16240,
+                "list_fill_rate": 1.0
+            },
+            {
+                "model": "Popularity baseline",
+                "k": 20,
+                "evaluated_users": 1624,
+                "precision": 0.029802955665025,
+                "recall": 0.030835613485175,
+                "hit_rate": 0.359605911330049,
+                "map": 0.011162510202078,
+                "ndcg": 0.037651076453544,
+                "catalog_coverage": 0.033159209629798,
+                "unique_recommended_items": 146,
+                "catalog_items": 4403,
+                "total_hits": 968,
+                "total_recommendations": 32480,
+                "list_fill_rate": 1.0
+            }
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "evaluated_users": 1624,
+        "precision_denominator": "K",
+        "ap_denominator": "min(K,relevant_count)",
+        "coverage_denominator": "historical catalog",
+        "averaging": "macro across frozen eligible users",
+        "unknown_feedback": "not explicit negatives"
+    },
+    "modeling_plan": {
+        "task": "top-N implicit-feedback novel-product ranking",
+        "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "content_features": [
+            "description from permitted historical catalog"
+        ],
+        "target": "distinct future eligible in-catalog unseen purchased items",
+        "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+        "split": {
+            "strategy": "global chronological cutoffs, half-open intervals",
+            "train_end_exclusive": "2011-09-01T00:00:00",
+            "validation_end_exclusive": "2011-11-01T00:00:00",
+            "test_start_inclusive": "2011-11-01T00:00:00",
+            "test_reserved_until_day8": true,
+            "same_timestamp_not_split": true
+        },
+        "validation_protocol": {
+            "fit_and_profiles": "train only",
+            "label_window": "validation",
+            "catalog": "train-known products",
+            "candidate_exclusion": "exclude items purchased before cutoff",
+            "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+        },
+        "final_test_protocol": {
+            "selection_locked_before_test": true,
+            "refit_selected_configuration": "train + validation, strictly before test cutoff",
+            "label_window": "test only",
+            "catalog": "train + validation known products",
+            "candidate_exclusion": "exclude items purchased before test cutoff",
+            "same_metrics_and_eligibility_policy": true,
+            "post_test_refit": false
+        },
+        "primary_metric": "ndcg_at_10",
+        "secondary_metrics": [
+            "recall_at_10",
+            "precision_at_10",
+            "hit_rate_at_10",
+            "map_at_10",
+            "catalog_coverage_at_10"
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "averaging": "macro across eligible evaluation users; report denominator and coverage",
+        "tie_break": "score descending, canonical stock code ascending",
+        "seed": 42,
+        "cleaning_policy": {
+            "deduplicate_exact_source_fields": true,
+            "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+            "review_nonmerchandise_service_codes_on_day2": true,
+            "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+        },
+        "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+    },
+    "schema": {
+        "purchase_columns": [
+            "source_row_id",
+            "source_sheet",
+            "source_excel_row",
+            "invoice_no",
+            "stock_code",
+            "description",
+            "quantity",
+            "invoice_date",
+            "unit_price",
+            "customer_id",
+            "country",
+            "partition"
+        ],
+        "interaction_columns": [
+            "customer_id",
+            "stock_code",
+            "line_count",
+            "invoice_count",
+            "total_quantity",
+            "first_purchase_at",
+            "last_purchase_at",
+            "implicit_feedback"
+        ],
+        "catalog_columns": [
+            "stock_code",
+            "description",
+            "description_observed_at",
+            "description_source_row_id",
+            "first_purchase_at",
+            "last_purchase_at",
+            "distinct_customers",
+            "purchase_line_count"
+        ],
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "feedback_column": "implicit_feedback",
+        "feedback_value": 1
+    },
+    "validation": {
+        "total_checks": 174,
+        "passed_checks": 174,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 18,
+        "charts_generated": 7,
+        "local_files": [
+            {
+                "file": "models/baseline/popularity_ranking.parquet",
+                "kind": "train_only_popularity_model",
+                "rows": 4403,
+                "columns": 4,
+                "size_bytes": 64653,
+                "sha256": "4ae7cf6c581b520c0e9126eca9488447791d4ed80f8ec342dc25e8bea27b68d5",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day4/validation_user_cohort.parquet",
+                "kind": "private_validation_user_cohort",
+                "rows": 2133,
+                "columns": 6,
+                "size_bytes": 31144,
+                "sha256": "3cbe07b74a44ec118dd40577179b314efeb8cd0d2139719872569bd12dc3b1f4",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day4/validation_relevant_pairs.parquet",
+                "kind": "private_validation_relevant_pairs",
+                "rows": 33725,
+                "columns": 2,
+                "size_bytes": 80983,
+                "sha256": "b0c664716fd45eb4e8a663b88ee9fba2232dfc4bcadf2bf819c52e2ae8275599",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day4/popularity_top20_predictions.parquet",
+                "kind": "private_customer_recommendations",
+                "rows": 32480,
+                "columns": 4,
+                "size_bytes": 33993,
+                "sha256": "27ed82d5275262e9d0d6b9dfdbd85a81746370998977ecad05d689e16e0fad54",
+                "scope": "local_only"
+            },
+            {
+                "file": "data/evaluation/day4/popularity_user_metrics.parquet",
+                "kind": "private_per_user_ranking_metrics",
+                "rows": 4872,
+                "columns": 11,
+                "size_bytes": 51865,
+                "sha256": "5b405c3e95751ffcc21f61413c616290e46a45ebb1012487d3240e8433b9d79f",
+                "scope": "local_only"
+            }
+        ],
+        "evaluation_module": "src/recommendation_evaluation.py",
+        "documentation": "docs/day4_popularity_recommendation.md",
+        "day5_handoff": "reports/74_day5_modeling_handoff.csv"
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "python_version": "3.14.3",
+    "features_fitted": false,
+    "model_trained": true,
+    "validation_evaluated": true,
+    "test_evaluated": false,
+    "next_stage": "Day 5 \u2013 Content-Based Filtering"
+}
