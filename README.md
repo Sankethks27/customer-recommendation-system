@@ -28,3 +28,13 @@ No customer identifiers or purchase histories are published.
 - Exported 18 aggregate reports, six audit charts and local-only Parquet artifacts.
 - [Cleaning methodology](docs/day2_data_cleaning.md) | [Day 2 notebook](notebooks/02_data_cleaning_preprocessing.ipynb)
 <!-- /project6-day2 -->
+
+<!-- project6-day3 -->
+## Day 3 – Training-only Exploratory Data Analysis
+- Analyzed 608,554 pre-cutoff training purchase lines, 5,224 customers, 4,403 products and 387,122 distinct positive interactions; validation and test were not opened.
+- Binary interaction sparsity: 98.32%; median products per customer: 41.0.
+- Top 20% of historical products account for 62.82% of distinct buyer-product interactions; 24.51% of pairs purchase across multiple invoices.
+- Historical catalog descriptions available for 4,403/4,403 items; analyzed basket sizes, temporal activity and text coverage without fitting a model.
+- Exported 24 aggregate reports and 12 visualizations, retaining customer/item/basket EDA tables privately.
+- [EDA findings](docs/day3_eda_findings.md) | [Day 3 notebook](notebooks/03_exploratory_data_analysis.ipynb)
+<!-- /project6-day3 -->

@@ -13,3 +13,10 @@
 - Froze chronological splits, binary interaction files, training catalog and artifact fingerprints.
 - Exported aggregate reports, privacy checks and handoff; no model or test evaluation.
 <!-- /project6-day2 -->
+
+<!-- project6-day3 -->
+## Day 3 – Training-only EDA (v0.3.0)
+- Reconciled frozen training purchase, binary interaction and catalog files.
+- Analyzed sparsity, activity, popularity concentration, repeat purchasing, baskets, time and catalog coverage.
+- Added aggregate charts, privacy checks and Day 4 modeling handoff; no validation/test load or model fitting.
+<!-- /project6-day3 -->
