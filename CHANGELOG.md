@@ -41,3 +41,10 @@
 - Reconciled Day 4/5 predictions and compared models on identical validation cohort.
 - Added 22 aggregate reports and 9 charts; private item graph and individual outputs remain local.
 <!-- /project6-day6 -->
+
+<!-- project6-day7 -->
+## Day 7 – Hybrid recommendation and validation-only tuning (v0.7.0)
+- Added reusable hybrid scorer, compared 26 candidates on frozen validation.
+- Locked winning recipe before independent test; retained historical model artifacts privately.
+- Generated 24 aggregate reports and 9 charts.
+<!-- /project6-day7 -->

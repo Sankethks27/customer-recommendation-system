@@ -1,0 +1,6 @@
+reference_model,reference_candidate,evaluated_users,selected_wins,ties,selected_losses,mean_ndcg_delta,median_ndcg_delta
+Popularity,popularity,1624,505,876,243,0.0375280499335372,0.0
+Content,content_tfidf,1624,403,934,287,0.009347803481173202,0.0
+Default collaborative,cf_n100_s10,1624,428,934,262,0.0205807137031044,0.0
+Best tuned collaborative,cf_n050_s00,1624,384,951,289,0.010109013905589598,0.0
+Best hybrid,hybrid_n050_s00_a050,1624,0,1624,0,0.0,0.0

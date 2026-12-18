@@ -1,0 +1,8 @@
+decision,value,artifact
+Selected candidate,hybrid_n050_s00_a050,reports/141_day7_selection_lock.json
+Selected recipe,"{""candidate_id"": ""hybrid_n050_s00_a050"", ""cf_config"": {""block_size"": 128, ""max_neighbors"": 50, ""min_common_buyers"": 2, ""shrinkage"": 0.0}, ""content_config"": {""lowercase"": true, ""max_df"": 1.0, ""max_features"": 15000, ""min_df"": 1, ""ngram_range"": [1, 2], ""norm"": ""l2"", ""smooth_idf"": true, ""stop_words"": ""english"", ""strip_accents"": ""unicode"", ""sublinear_tf"": true}, ""content_weight"": 0.5, ""family"": ""hybrid""}",reports/141_day7_selection_lock.json
+Selected validation NDCG@10,0.0746184360696634,reports/129_selected_model_metrics_at_k.csv
+Independent refit,Train + validation before 2011-11-01 only; selected config locked,reports/141_day7_selection_lock.json
+Test evaluation,"Read test only after lock verification and historical refit; no model reselection, no post-test refit",docs/recommendation_plan.json
+Shared ranking module,"Same metrics, eligibility, seen exclusion and K",src/recommendation_evaluation.py
+Hybrid module,Reuse exact positive-unseen normalization and score combination,src/hybrid_recommender.py

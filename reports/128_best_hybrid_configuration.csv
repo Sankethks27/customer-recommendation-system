@@ -1,0 +1,2 @@
+selection_rank,candidate_id,family,max_neighbors,min_common_buyers,shrinkage,block_size,content_weight,k,evaluated_users,precision,recall,hit_rate,map,ndcg,catalog_coverage,unique_recommended_items,catalog_items,total_hits,total_recommendations,list_fill_rate
+1,hybrid_n050_s00_a050,hybrid,50.0,2.0,0.0,128.0,0.5,10,1624,0.062130541871921185,0.04786947779311945,0.36761083743842365,0.03470724343263122,0.0746184360696634,0.3277310924369748,1443,4403,1009,16240,1.0

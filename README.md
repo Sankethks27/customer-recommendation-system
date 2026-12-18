@@ -87,3 +87,19 @@ No customer identifiers or purchase histories are published.
 
 - [Evaluation findings](docs/day6_collaborative_filtering.md) | [Notebook](notebooks/06_collaborative_filtering.ipynb). Test remains reserved.
 <!-- /project6-day6 -->
+
+<!-- project6-day7 -->
+## Day 7 – Hybrid Recommendation and Hyperparameter Tuning
+- Compared 26 predefined candidates on the same 1,624 eligible validation users; tuned graph settings and weighted content/collaborative blends.
+- Selected **hybrid_n050_s00_a050** using NDCG@10 = 0.074618 on validation only.
+| Model | Candidate | Precision@10 | Recall@10 | Hit Rate@10 | MAP@10 | NDCG@10 | Coverage@10 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Popularity | popularity | 0.034606 | 0.018864 | 0.255542 | 0.013918 | 0.037090 | 0.017488 |
+| Content | content_tfidf | 0.051786 | 0.043242 | 0.320197 | 0.031129 | 0.065271 | 0.404497 |
+| Default collaborative | cf_n100_s10 | 0.045751 | 0.030319 | 0.309113 | 0.022764 | 0.054038 | 0.094935 |
+| Best tuned collaborative | cf_n050_s00 | 0.053571 | 0.038732 | 0.333744 | 0.028919 | 0.064509 | 0.159891 |
+| Best hybrid | hybrid_n050_s00_a050 | 0.062131 | 0.047869 | 0.367611 | 0.034707 | 0.074618 | 0.327731 |
+| Selected model | hybrid_n050_s00_a050 | 0.062131 | 0.047869 | 0.367611 | 0.034707 | 0.074618 | 0.327731 |
+
+- [Tuning report](docs/day7_hybrid_tuning.md) | [Selection lock](reports/141_day7_selection_lock.json). Independent test remains reserved.
+<!-- /project6-day7 -->

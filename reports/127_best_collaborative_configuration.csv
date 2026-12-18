@@ -1,0 +1,2 @@
+selection_rank,candidate_id,family,max_neighbors,min_common_buyers,shrinkage,block_size,content_weight,k,evaluated_users,precision,recall,hit_rate,map,ndcg,catalog_coverage,unique_recommended_items,catalog_items,total_hits,total_recommendations,list_fill_rate
+19,cf_n050_s00,collaborative,50.0,2.0,0.0,128.0,,10,1624,0.05357142857142857,0.03873164883562401,0.33374384236453203,0.028918860140069527,0.06450942216407379,0.15989098342039518,704,4403,870,16240,1.0

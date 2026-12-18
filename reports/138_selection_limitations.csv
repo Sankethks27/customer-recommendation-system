@@ -1,0 +1,8 @@
+limitation,mitigation
+Validation reuse,"26 choices on same validation window; report selection estimate, not unbiased final performance"
+Fixed small parameter grid,Not exhaustive; freeze grid before choices and report all candidates
+Score calibration,Per-profile unseen-max normalization; blend scores are not purchase probabilities
+Cold start and rare products,Popularity fallback and prior eligibility reporting
+Historical catalogue shift,Refit selected recipe on train + validation before test cutoff
+Privacy and deployment,Keep item graphs and predictions local pending review; synthetic/visitor-selected profiles only
+Independent test,Commit aggregate selection lock before Day 8; never tune/reselect/post-test refit

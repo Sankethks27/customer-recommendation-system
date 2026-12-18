@@ -1,0 +1,2 @@
+training_users,catalog_items,positive_training_pairs,tfidf_features,tfidf_nonzero_weights,default_graph_directed_edges
+5224,4403,387122,9688,31890,410755

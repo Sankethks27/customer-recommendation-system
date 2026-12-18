@@ -1,0 +1,188 @@
+{
+    "project": "Customer Recommendation System",
+    "day": 7,
+    "version": "0.7.0",
+    "selection_locked": true,
+    "selection_partition": "validation",
+    "test_opened": false,
+    "test_evaluated": false,
+    "candidate_count": 26,
+    "selection_rule": [
+        "ndcg_at_10 descending",
+        "recall_at_10 descending",
+        "precision_at_10 descending",
+        "family priority popularity < content < collaborative < hybrid",
+        "candidate_id ascending"
+    ],
+    "selected_recipe": {
+        "candidate_id": "hybrid_n050_s00_a050",
+        "family": "hybrid",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": 0.5,
+        "content_config": {
+            "lowercase": true,
+            "strip_accents": "unicode",
+            "stop_words": "english",
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 1,
+            "max_df": 1.0,
+            "max_features": 15000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "smooth_idf": true
+        }
+    },
+    "best_collaborative_recipe": {
+        "candidate_id": "cf_n050_s00",
+        "family": "collaborative",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": null,
+        "content_config": null
+    },
+    "best_hybrid_recipe": {
+        "candidate_id": "hybrid_n050_s00_a050",
+        "family": "hybrid",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": 0.5,
+        "content_config": {
+            "lowercase": true,
+            "strip_accents": "unicode",
+            "stop_words": "english",
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 1,
+            "max_df": 1.0,
+            "max_features": 15000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "smooth_idf": true
+        }
+    },
+    "primary_metric": "ndcg_at_10",
+    "validation_primary_score": 0.0746184360696634,
+    "validation_metrics_at_k": [
+        {
+            "k": 5,
+            "evaluated_users": 1624,
+            "precision": 0.069088669950739,
+            "recall": 0.027660303849291,
+            "hit_rate": 0.251231527093596,
+            "map": 0.044290503557745,
+            "ndcg": 0.075097107748198,
+            "catalog_coverage": 0.216897569838746,
+            "unique_recommended_items": 955,
+            "catalog_items": 4403,
+            "total_hits": 561,
+            "total_recommendations": 8120,
+            "list_fill_rate": 1.0
+        },
+        {
+            "k": 10,
+            "evaluated_users": 1624,
+            "precision": 0.062130541871921,
+            "recall": 0.047869477793119,
+            "hit_rate": 0.367610837438424,
+            "map": 0.034707243432631,
+            "ndcg": 0.074618436069663,
+            "catalog_coverage": 0.327731092436975,
+            "unique_recommended_items": 1443,
+            "catalog_items": 4403,
+            "total_hits": 1009,
+            "total_recommendations": 16240,
+            "list_fill_rate": 1.0
+        },
+        {
+            "k": 20,
+            "evaluated_users": 1624,
+            "precision": 0.052586206896552,
+            "recall": 0.07686972247278,
+            "hit_rate": 0.492610837438424,
+            "map": 0.030365663045539,
+            "ndcg": 0.078376842721608,
+            "catalog_coverage": 0.447422212128094,
+            "unique_recommended_items": 1970,
+            "catalog_items": 4403,
+            "total_hits": 1708,
+            "total_recommendations": 32480,
+            "list_fill_rate": 1.0
+        }
+    ],
+    "eligible_validation_users": 1624,
+    "novel_relevant_validation_pairs": 33725,
+    "k_values": [
+        5,
+        10,
+        20
+    ],
+    "scoring_contract": {
+        "positive_rank": "score descending, canonical stock code ascending",
+        "hybrid_normalization": "per-component maximum positive unseen score; zero vector if none",
+        "hybrid_blend": "alpha * normalized content + (1-alpha) * normalized collaborative",
+        "zero_score_fallback": "historical distinct buyer popularity descending, stock code ascending",
+        "candidate_exclusion": "remove all products previously purchased before cutoff",
+        "feedback": "distinct positive binary pairs"
+    },
+    "input_fingerprints": {
+        "day6_summary_sha256": "19b74b848c2baee2645830aaa2e7dac17c53cd2c1d75d2f03dc83a85f25e334a",
+        "day5_summary_sha256": "2741dfb764cf1765ff6d0e54325718c1e8e68e75670f14888f937da1a7a2ed1e",
+        "day4_summary_sha256": "b702fae42c1bf2ed42dc5f323198b709f3274db72b51f6d868d70c56e4d2b3a6",
+        "candidate_metrics_sha256": "e7cfdfedbb47736a4bd86192de77cf2e626ab4767911abfa90597bfba1111099",
+        "leaderboard_sha256": "db9e3b3dcdde38125e279ae137ff41f8198aa2262cc5bf3c0b2971b9116e28fb",
+        "train_interactions_sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+        "train_catalog_sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+        "validation_cohort_sha256": "3cbe07b74a44ec118dd40577179b314efeb8cd0d2139719872569bd12dc3b1f4",
+        "validation_relevance_sha256": "b0c664716fd45eb4e8a663b88ee9fba2232dfc4bcadf2bf819c52e2ae8275599",
+        "preprocessing_module_sha256": "ee0f5ed22686f7890f8accb652a58f006963b678f6ced863aa7179ddb0c9ee3b",
+        "evaluation_module_sha256": "2abd8d9a97342b3fb89451ea09af0bb1c556f2f849228a96fa5060b8a4fc207c",
+        "content_module_sha256": "780f62e816187e5a9a18b154b1a91766f1c8c1672ce0ef9a375be2a418568bb2",
+        "collaborative_module_sha256": "afa2c34c462710725818f90f94a633980fe19ce6595b7d5d5f6c2f1360e48375",
+        "hybrid_module_sha256": "6c42a86aea82bf97c26f33d7ba0679b51b6f2f2c38c783cc2cdfb40956d3b25b"
+    },
+    "final_test_protocol": {
+        "refit_selected_configuration": "train + validation strictly before 2011-11-01",
+        "history_cutoff_exclusive": "2011-11-01T00:00:00",
+        "test_start_inclusive": "2011-11-01T00:00:00",
+        "catalog": "train + validation observed items only",
+        "test_labels": "known historical user with >=1 novel in-catalog future purchase",
+        "metrics": "same K, binary ranking metrics, macro averages and catalog coverage",
+        "selection_changes_after_test": false,
+        "post_test_refit": false
+    },
+    "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "python_version": "3.14.3",
+    "locked_at": "2026-12-18T09:04:29.768329+00:00"
+}

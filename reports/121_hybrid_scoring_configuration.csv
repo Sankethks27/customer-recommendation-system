@@ -1,0 +1,6 @@
+setting,value
+normalization,positive unseen max per component; zero vector if no positive candidates
+blend,alpha * normalized content + (1-alpha) * normalized collaborative
+ties and fallback,"positive score desc, canonical item code asc; zero slots popularity desc/code asc"
+objective,ndcg_at_10 descending; recall_at_10 descending; precision_at_10 descending; family priority popularity < content < collaborative < hybrid; candidate_id ascending
+grid,6 CF and 18 hybrids + popularity/content; validation only
