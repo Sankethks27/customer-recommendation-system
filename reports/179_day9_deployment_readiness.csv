@@ -1,0 +1,5 @@
+check,status
+Frozen bundle integrity,Passed
+Streamlit AppTest,Passed
+Release approval,Pending manual review
+Cloud deployment,Not performed

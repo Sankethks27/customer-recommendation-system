@@ -1,0 +1,6 @@
+item,status,action
+Customer identifiers and transaction histories,Excluded from release allowlist,Keep private
+"Catalog descriptions, support counts, TF-IDF and graph",Manual review pending,Review disclosure and low-support relationships before external hosting
+Online Retail II attribution,"App includes dataset creator, DOI and license",Confirm attribution and intended external use
+Public or restricted hosting,Not approved by notebook,Manually confirm permissions; otherwise local only
+Application logs,No app-level visitor logging implemented,Review hosting/provider logging practices

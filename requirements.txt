@@ -11,3 +11,4 @@ openpyxl==3.1.5
 threadpoolctl==3.8.0
 ipython==9.19.1
 ipykernel==7.4.0
+streamlit==1.68.0

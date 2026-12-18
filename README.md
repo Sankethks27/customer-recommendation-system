@@ -119,3 +119,16 @@ No customer identifiers or purchase histories are published.
 - [Final evaluation](docs/day8_final_model_evaluation.md) | [Model card](docs/model_card.md) | [Independent test report](reports/153_final_test_metrics_at_k.csv).
 - Local deployment bundle ready for Day 9 review; cloud deployment pending.
 <!-- /project6-day8 -->
+
+<!-- DAY9-APP -->
+## Streamlit application
+Five pages; item-only recommendations from the locked model.
+- Independent test NDCG@10: 0.067740
+- Historical catalog: 4,593 products
+- Local run: `python -m streamlit run app/app.py`
+- Deployment: local app validated; cloud not yet verified. See [Day 9 documentation](docs/day9_application_deployment.md).
+<!-- /DAY9-APP -->
+
+<!-- DAY9-CLOUD -->
+Cloud deployment manually verified. [Open the live app](https://sanketh-customer-recommendation-system.streamlit.app/)
+<!-- /DAY9-CLOUD -->

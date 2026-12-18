@@ -28,3 +28,8 @@ Implicit feedback, cold-start exclusions, historical retail distribution shift, 
 ## Artifact and deployment
 Local model bundle in models/final; item-only runtime src/final_recommender.py. Freeze model hashes. Deployment status: LOCAL_ONLY_PENDING_REVIEW.
 <!-- /project6-day8 -->
+
+<!-- DAY9-APP -->
+## Serving interface
+Visitor-selected historical products only. Local Streamlit app validated; external hosting and disclosure require review. The Day 8 model and metrics remain unchanged.
+<!-- /DAY9-APP -->

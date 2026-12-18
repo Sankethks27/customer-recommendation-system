@@ -55,3 +55,12 @@
 - Evaluated locked model once on independent test; no post-test model changes.
 - Added final item-only inference module, model card, 24 aggregate reports and 9 charts. Cloud release pending privacy review.
 <!-- /project6-day8 -->
+
+<!-- DAY9-APP -->
+## Day 9 — v0.9.0
+- Added and validated five-page Streamlit application, frozen inference, aggregate performance dashboard, release review and deployment recorder.
+<!-- /DAY9-APP -->
+
+<!-- DAY9-CLOUD -->
+- Cloud deployment manually verified. [Open the live app](https://sanketh-customer-recommendation-system.streamlit.app/)
+<!-- /DAY9-CLOUD -->

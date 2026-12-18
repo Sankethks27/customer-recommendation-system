@@ -1,0 +1,6 @@
+limitation,impact
+Historical retail data,Not current availability
+Cold products,Cannot recommend unseen catalog products
+Popularity bias,Frequent products may dominate
+Offline evaluation,Not live conversion lift
+Privacy,Item-level aggregates are not formal anonymity guarantees

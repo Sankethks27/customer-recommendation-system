@@ -1,0 +1,6 @@
+artifact,purpose
+reports/166_day8_summary.json,Actual final offline evaluation
+reports/182_day9_summary.json,Local app validation and deployment state
+reports/183_day9_cloud_deployment.json,Optional manually verified cloud record
+app/app.py,Final Streamlit entrypoint
+docs/day9_application_deployment.md,Local use and release procedure

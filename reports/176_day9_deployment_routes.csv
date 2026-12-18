@@ -1,0 +1,4 @@
+route,condition,status
+local,External permission or review uncertain,Available
+public,Public distribution authorized and privacy review complete,Not approved
+restricted,Restricted cloud hosting authorized and privacy review complete,Not approved

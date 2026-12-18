@@ -1,0 +1,10 @@
+{
+    "status": "CLOUD_VERIFIED_MANUALLY",
+    "cloud_deployed": true,
+    "publication_approved": true,
+    "external_hosting_approved": true,
+    "route": "public",
+    "application_url": "https://sanketh-customer-recommendation-system.streamlit.app/",
+    "verified_at": "2026-12-18T09:55:56.057036+00:00",
+    "manual_cloud_verification": true
+}

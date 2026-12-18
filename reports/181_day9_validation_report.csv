@@ -1,0 +1,173 @@
+check,status
+Day 8 completed,Passed
+Day 8 checks passed,Passed
+Independent evaluation completed,Passed
+No test fitting or post-test refitting,Passed
+Required file reports/166_day8_summary.json,Passed
+Committed reports/166_day8_summary.json,Passed
+Required file reports/141_day7_selection_lock.json,Passed
+Committed reports/141_day7_selection_lock.json,Passed
+Required file reports/149_final_refit_manifest.json,Passed
+Committed reports/149_final_refit_manifest.json,Passed
+Required file reports/153_final_test_metrics_at_k.csv,Passed
+Committed reports/153_final_test_metrics_at_k.csv,Passed
+Required file src/final_recommender.py,Passed
+Committed src/final_recommender.py,Passed
+Required file src/content_recommender.py,Passed
+Committed src/content_recommender.py,Passed
+Required file src/collaborative_recommender.py,Passed
+Committed src/collaborative_recommender.py,Passed
+Required file src/hybrid_recommender.py,Passed
+Committed src/hybrid_recommender.py,Passed
+Committed input files unmodified,Passed
+Runtime frozen,Passed
+Selection lock frozen,Passed
+Refit manifest frozen,Passed
+Model metadata frozen,Passed
+Frozen artifact models/final/final_catalog.parquet,Passed
+Model stays ignored models/final/final_catalog.parquet,Passed
+Frozen artifact models/final/final_popularity_ranking.parquet,Passed
+Model stays ignored models/final/final_popularity_ranking.parquet,Passed
+Frozen artifact models/final/final_tfidf_vectorizer.joblib,Passed
+Model stays ignored models/final/final_tfidf_vectorizer.joblib,Passed
+Frozen artifact models/final/final_item_tfidf_matrix.npz,Passed
+Model stays ignored models/final/final_item_tfidf_matrix.npz,Passed
+Frozen artifact models/final/final_item_neighbor_graph.npz,Passed
+Model stays ignored models/final/final_item_neighbor_graph.npz,Passed
+Frozen artifact models/final/final_model_metadata.json,Passed
+Model stays ignored models/final/final_model_metadata.json,Passed
+Release bundles ignored,Passed
+Private evaluations ignored,Passed
+Python major/minor matches Day 8,Passed
+Training runtime version preserved: numpy,Passed
+Training runtime version preserved: pandas,Passed
+Training runtime version preserved: scipy,Passed
+Training runtime version preserved: scikit-learn,Passed
+Training runtime version preserved: pyarrow,Passed
+Training runtime version preserved: joblib,Passed
+Training runtime version preserved: threadpoolctl,Passed
+pip check passed,Passed
+Locked recipe matches model,Passed
+Catalog matches historical fit,Passed
+Test K values,Passed
+Validation K values,Passed
+Finite bounded metrics at K=5,Passed
+Finite bounded metrics at K=10,Passed
+Finite bounded metrics at K=20,Passed
+Finite bounded metrics at K=5,Passed
+Finite bounded metrics at K=10,Passed
+Finite bounded metrics at K=20,Passed
+Primary score matches test metrics,Passed
+Aggregate performance report matches summary,Passed
+Code compiles app/app.py,Passed
+Code compiles scripts/prepare_model_release.py,Passed
+Code compiles scripts/record_deployment.py,Passed
+empty K=5 deterministic,Passed
+empty K=5 correct length,Passed
+empty K=5 unique known unseen items,Passed
+empty K=5 finite nonnegative scores,Passed
+empty K=5 method valid,Passed
+Empty profile K=5 popularity fallback,Passed
+empty K=10 deterministic,Passed
+empty K=10 correct length,Passed
+empty K=10 unique known unseen items,Passed
+empty K=10 finite nonnegative scores,Passed
+empty K=10 method valid,Passed
+Empty profile K=10 popularity fallback,Passed
+empty K=20 deterministic,Passed
+empty K=20 correct length,Passed
+empty K=20 unique known unseen items,Passed
+empty K=20 finite nonnegative scores,Passed
+empty K=20 method valid,Passed
+Empty profile K=20 popularity fallback,Passed
+one_item K=5 deterministic,Passed
+one_item K=5 correct length,Passed
+one_item K=5 unique known unseen items,Passed
+one_item K=5 finite nonnegative scores,Passed
+one_item K=5 method valid,Passed
+one_item K=10 deterministic,Passed
+one_item K=10 correct length,Passed
+one_item K=10 unique known unseen items,Passed
+one_item K=10 finite nonnegative scores,Passed
+one_item K=10 method valid,Passed
+one_item K=20 deterministic,Passed
+one_item K=20 correct length,Passed
+one_item K=20 unique known unseen items,Passed
+one_item K=20 finite nonnegative scores,Passed
+one_item K=20 method valid,Passed
+three_items K=5 deterministic,Passed
+three_items K=5 correct length,Passed
+three_items K=5 unique known unseen items,Passed
+three_items K=5 finite nonnegative scores,Passed
+three_items K=5 method valid,Passed
+three_items K=10 deterministic,Passed
+three_items K=10 correct length,Passed
+three_items K=10 unique known unseen items,Passed
+three_items K=10 finite nonnegative scores,Passed
+three_items K=10 method valid,Passed
+three_items K=20 deterministic,Passed
+three_items K=20 correct length,Passed
+three_items K=20 unique known unseen items,Passed
+three_items K=20 finite nonnegative scores,Passed
+three_items K=20 method valid,Passed
+duplicates K=5 deterministic,Passed
+duplicates K=5 correct length,Passed
+duplicates K=5 unique known unseen items,Passed
+duplicates K=5 finite nonnegative scores,Passed
+duplicates K=5 method valid,Passed
+duplicates K=10 deterministic,Passed
+duplicates K=10 correct length,Passed
+duplicates K=10 unique known unseen items,Passed
+duplicates K=10 finite nonnegative scores,Passed
+duplicates K=10 method valid,Passed
+duplicates K=20 deterministic,Passed
+duplicates K=20 correct length,Passed
+duplicates K=20 unique known unseen items,Passed
+duplicates K=20 finite nonnegative scores,Passed
+duplicates K=20 method valid,Passed
+Reject unknown_item,Passed
+Reject invalid_k,Passed
+UI no exception/error: Overview,Passed
+UI title: Overview,Passed
+UI no exception/error: Recommendations,Passed
+UI title: Recommendations,Passed
+UI no exception/error: Popular Products,Passed
+UI title: Popular Products,Passed
+UI no exception/error: Model Performance,Passed
+UI title: Model Performance,Passed
+UI no exception/error: About & Limitations,Passed
+UI title: About & Limitations,Passed
+Empty recommendation page fallback visible,Passed
+Selected-item UI works,Passed
+Selected product excluded in UI,Passed
+Selected-item UI row count,Passed
+Three charts created,Passed
+Release allowlist contains unique files,Passed
+No data or customer-level report in allowlist,Passed
+Model/source unchanged models/final/final_catalog.parquet,Passed
+Model/source unchanged models/final/final_popularity_ranking.parquet,Passed
+Model/source unchanged models/final/final_tfidf_vectorizer.joblib,Passed
+Model/source unchanged models/final/final_item_tfidf_matrix.npz,Passed
+Model/source unchanged models/final/final_item_neighbor_graph.npz,Passed
+Model/source unchanged models/final/final_model_metadata.json,Passed
+Model/source unchanged src/final_recommender.py,Passed
+Model/source unchanged src/content_recommender.py,Passed
+Model/source unchanged src/collaborative_recommender.py,Passed
+Model/source unchanged src/hybrid_recommender.py,Passed
+Report 167 generated,Passed
+Report 168 generated,Passed
+Report 169 generated,Passed
+Report 170 generated,Passed
+Report 171 generated,Passed
+Report 172 generated,Passed
+Report 173 generated,Passed
+Report 174 generated,Passed
+Report 175 generated,Passed
+Report 176 generated,Passed
+Report 177 generated,Passed
+Report 178 generated,Passed
+Report 179 generated,Passed
+Report 180 generated,Passed
+All model file fingerprints still match,Passed
+All release file fingerprints still match,Passed
+All checks passed,Passed

@@ -1,0 +1,6 @@
+page,purpose
+Overview,Historical system summary
+Recommendations,Selected-item recommendations and popularity fallback
+Popular Products,Historical popularity ranking
+Model Performance,Offline holdout metrics
+About & Limitations,Model scope and dataset attribution

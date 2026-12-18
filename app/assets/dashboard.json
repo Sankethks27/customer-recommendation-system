@@ -1,0 +1,96 @@
+{
+    "project": "Customer Recommendation System",
+    "model_version": "1.0.0",
+    "metadata_sha256": "f810f6a5e439c74e3b63cb4fe7b84de7ffe397cbc5e59f50c659167fcc099eeb",
+    "selected_recipe": {
+        "candidate_id": "hybrid_n050_s00_a050",
+        "family": "hybrid",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": 0.5,
+        "content_config": {
+            "lowercase": true,
+            "strip_accents": "unicode",
+            "stop_words": "english",
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 1,
+            "max_df": 1.0,
+            "max_features": 15000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "smooth_idf": true
+        }
+    },
+    "historical_catalog_items": 4593,
+    "historical_purchase_lines": 696675,
+    "test_ndcg_at_10": 0.067740496234943,
+    "test_hit_rate_at_10": 0.345115681233933,
+    "eligible_customers": 1556,
+    "test_customers": 1904,
+    "novel_relevant_pairs": 33894,
+    "test_metrics_at_k": [
+        {
+            "k": 5,
+            "precision": 0.061311053984576,
+            "recall": 0.026807979387643,
+            "hit_rate": 0.223007712082262,
+            "map": 0.040075871179663,
+            "ndcg": 0.067641017581203,
+            "catalog_coverage": 0.205965599825822
+        },
+        {
+            "k": 10,
+            "precision": 0.055848329048843,
+            "recall": 0.043833045904373,
+            "hit_rate": 0.345115681233933,
+            "map": 0.031361187356738,
+            "ndcg": 0.067740496234943,
+            "catalog_coverage": 0.30698889614631
+        },
+        {
+            "k": 20,
+            "precision": 0.04810411311054,
+            "recall": 0.073742879653304,
+            "hit_rate": 0.484575835475578,
+            "map": 0.027539990945098,
+            "ndcg": 0.072305916707694,
+            "catalog_coverage": 0.436969301110385
+        }
+    ],
+    "validation_metrics_at_k": [
+        {
+            "k": 5,
+            "precision": 0.069088669950739,
+            "recall": 0.027660303849291,
+            "hit_rate": 0.251231527093596,
+            "map": 0.044290503557745,
+            "ndcg": 0.075097107748198,
+            "catalog_coverage": 0.216897569838746
+        },
+        {
+            "k": 10,
+            "precision": 0.062130541871921,
+            "recall": 0.047869477793119,
+            "hit_rate": 0.367610837438424,
+            "map": 0.034707243432631,
+            "ndcg": 0.074618436069663,
+            "catalog_coverage": 0.327731092436975
+        },
+        {
+            "k": 20,
+            "precision": 0.052586206896552,
+            "recall": 0.07686972247278,
+            "hit_rate": 0.492610837438424,
+            "map": 0.030365663045539,
+            "ndcg": 0.078376842721608,
+            "catalog_coverage": 0.447422212128094
+        }
+    ]
+}

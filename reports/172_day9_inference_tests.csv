@@ -1,0 +1,15 @@
+scenario,k,selected_count,returned_count,fallback_count,status
+empty,5,0,5,5,Passed
+empty,10,0,10,10,Passed
+empty,20,0,20,20,Passed
+one_item,5,1,5,0,Passed
+one_item,10,1,10,0,Passed
+one_item,20,1,20,0,Passed
+three_items,5,3,5,0,Passed
+three_items,10,3,10,0,Passed
+three_items,20,3,20,0,Passed
+duplicates,5,1,5,0,Passed
+duplicates,10,1,10,0,Passed
+duplicates,20,1,20,0,Passed
+unknown_item,5,1,0,0,Passed
+invalid_k,0,0,0,0,Passed
