@@ -1,0 +1,5 @@
+scenario,profile_items,returned_items,content_slots,fallback_slots,highest_cosine
+Synthetic empty profile,0,10,0,10,0.0
+Synthetic first popular product,1,10,10,0,0.7036732551676883
+Synthetic first three popular products,3,10,10,0,0.40626594329260507
+Synthetic all historical items selected,4403,0,0,0,

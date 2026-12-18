@@ -1,0 +1,4 @@
+k,catalog_items,unique_recommended_items,catalog_coverage,total_recommendations,list_fill_rate
+5,4403,1290,0.29298205768794006,8120,1.0
+10,4403,1781,0.4044969339086986,16240,1.0
+20,4403,2378,0.5400863047921871,32480,1.0

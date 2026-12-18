@@ -1,0 +1,7 @@
+limitation,mitigation
+Short or missing descriptions,Zero-feature rows and profiles handled by historical popularity
+Lexical similarity,"TF-IDF cannot reliably infer synonyms, semantics or visual similarity"
+Popularity fallback exposure,Measure fallback and catalog coverage separately
+Cold users and new items,Report exclusions; global historical fallback for cold users
+Implicit feedback and historical shift,Unknown purchases are not explicit dislikes; final test independent
+Offline evaluation,No causal or online sales claims

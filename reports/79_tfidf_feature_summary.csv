@@ -1,0 +1,2 @@
+catalog_items,tfidf_features,nonzero_weights,possible_matrix_cells,density_pct,sparsity_pct,products_with_nonzero_features,products_with_zero_features,mean_nonzero_features_per_product,median_nonzero_features_per_product
+4403,9688,31890,42656264,0.07476041502368796,99.92523958497631,4403,0,7.24278900749489,7.0

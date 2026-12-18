@@ -27,3 +27,10 @@
 - Generated 18 aggregate reports and 7 charts; kept customer-level predictions private.
 - Test holdout remains reserved for Day 8.
 <!-- /project6-day4 -->
+
+<!-- project6-day5 -->
+## Day 5 – Content-based filtering (v0.5.0)
+- Added historical sparse TF-IDF features, normalized profiles, cosine ranking and popularity fallback.
+- Reproduced Day 4 cohort and baseline; reported paired comparison.
+- Added 20 aggregate reports and 8 charts; individual artifacts private.
+<!-- /project6-day5 -->

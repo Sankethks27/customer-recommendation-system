@@ -1,0 +1,195 @@
+check,status
+Day 1 completed and checks passed,Passed
+Day 2 completed and checks passed,Passed
+Day 3 completed and checks passed,Passed
+Day 4 completed and checks passed,Passed
+Frozen modeling plan unchanged,Passed
+Day 2 and 3 hashes match Day 4,Passed
+Day 1 hash unchanged,Passed
+Day 4 fit/validation only,Passed
+Same temporal cutoffs and metric contract,Passed
+Interpreter unchanged,Passed
+numpy unchanged,Passed
+pandas unchanged,Passed
+scipy unchanged,Passed
+matplotlib unchanged,Passed
+seaborn unchanged,Passed
+plotly unchanged,Passed
+scikit-learn unchanged,Passed
+joblib unchanged,Passed
+pyarrow unchanged,Passed
+openpyxl unchanged,Passed
+threadpoolctl unchanged,Passed
+ipython unchanged,Passed
+ipykernel unchanged,Passed
+Original shared evaluator fingerprint,Passed
+Input exists: train_interactions,Passed
+Frozen input hash: train_interactions,Passed
+Input ignored: train_interactions,Passed
+Day 4 source hash and rows: train_interactions,Passed
+Input rows: train_interactions,Passed
+Input exists: catalog,Passed
+Frozen input hash: catalog,Passed
+Input ignored: catalog,Passed
+Day 4 source hash and rows: catalog,Passed
+Input rows: catalog,Passed
+Input exists: baseline_ranking,Passed
+Frozen input hash: baseline_ranking,Passed
+Input ignored: baseline_ranking,Passed
+Input rows: baseline_ranking,Passed
+Training schema matches,Passed
+Binary unique training pairs,Passed
+Training pair chronology,Passed
+Historical catalog chronology,Passed
+Descriptions have historical observation timestamps,Passed
+Historical totals unchanged,Passed
+Canonical catalog unique and matches observed items,Passed
+Frozen popularity rank exactly reconstructed,Passed
+Popularity artifact hash matches Day 4 model,Passed
+Only historical inputs loaded before TF-IDF fit,Passed
+"Content module exposes fit, profile, score and rank",Passed
+Toy sparse product features,Passed
+Toy stop-word-only row zero,Passed
+Repeated profile selections counted once,Passed
+Identical description cosine 1 and unrelated/blank 0,Passed
+Sparse dot product equals sklearn cosine,Passed
+Positive score tie-break followed by fallback,Passed
+Fallback is zero-score fill,Passed
+Empty profile uses popularity,Passed
+Unknown profile uses popularity,Passed
+Zero-feature profile uses filtered popularity,Passed
+Fully consumed catalog returns nothing,Passed
+Short list contains only available items,Passed
+Sparse aligned item matrix,Passed
+TF-IDF weights nonnegative and finite,Passed
+"Normalized nonzero rows, zero rows remain zero",Passed
+Vocabulary and IDF lengths match,Passed
+IDF finite,Passed
+Feature fit used train inputs only,Passed
+Private model destination ignored: tfidf_vectorizer.joblib,Passed
+Private model destination ignored: item_tfidf_matrix.npz,Passed
+Private model destination ignored: content_catalog_index.parquet,Passed
+Private artifact ignored: models/content/tfidf_vectorizer.joblib,Passed
+Private artifact nonempty: tfidf_vectorizer.joblib,Passed
+Private artifact ignored: models/content/item_tfidf_matrix.npz,Passed
+Private artifact nonempty: item_tfidf_matrix.npz,Passed
+Ignored private path: models/content/content_catalog_index.parquet,Passed
+Local artifact round trip: content_catalog_index.parquet,Passed
+Vectorizer vocabulary/IDF round trip,Passed
+Matrix round trip exact,Passed
+Reloaded vectorizer reproduces sparse features,Passed
+Public report 78 excludes direct identifier columns,Passed
+Public report 79 excludes direct identifier columns,Passed
+Public report 80 excludes direct identifier columns,Passed
+Input exists: validation_interactions,Passed
+Frozen input hash: validation_interactions,Passed
+Input ignored: validation_interactions,Passed
+Day 4 source hash and rows: validation_interactions,Passed
+Input rows: validation_interactions,Passed
+Input exists: frozen_cohort,Passed
+Frozen input hash: frozen_cohort,Passed
+Input ignored: frozen_cohort,Passed
+Input rows: frozen_cohort,Passed
+Input exists: frozen_relevance,Passed
+Frozen input hash: frozen_relevance,Passed
+Input ignored: frozen_relevance,Passed
+Input rows: frozen_relevance,Passed
+Input exists: baseline_predictions,Passed
+Frozen input hash: baseline_predictions,Passed
+Input ignored: baseline_predictions,Passed
+Input rows: baseline_predictions,Passed
+Input exists: baseline_user_metrics,Passed
+Frozen input hash: baseline_user_metrics,Passed
+Input ignored: baseline_user_metrics,Passed
+Input rows: baseline_user_metrics,Passed
+Public report 77 excludes direct identifier columns,Passed
+Validation schema and binary pairs unchanged,Passed
+Validation within frozen window,Passed
+Identical frozen customer cohort,Passed
+Identical frozen relevant validation pairs,Passed
+Day 4 denominator and relevance counts preserved,Passed
+All eligible profiles historical only,Passed
+Fit artifact hashes unchanged after loading labels,Passed
+No test or combined data loaded,Passed
+Baseline lists exactly reproduced,Passed
+Baseline prediction flags reconstructed,Passed
+Baseline per-user metric values reproduced,Passed
+Day 4 aggregate metrics reproduced,Passed
+Day 4 metric CSV agrees,Passed
+Profile norms zero or one,Passed
+Every eligible user gets full candidate prefix,Passed
+"Recommendations unseen, unique and in catalog",Passed
+Cosine values finite and bounded,Passed
+"Positive content scores, fallback fills zero scores",Passed
+Deterministic recommendations across up to 10 customers,Passed
+Ignored private path: data/evaluation/day5/content_top20_predictions.parquet,Passed
+Local artifact round trip: content_top20_predictions.parquet,Passed
+Public report 81 excludes direct identifier columns,Passed
+Public report 82 excludes direct identifier columns,Passed
+Public report 83 excludes direct identifier columns,Passed
+All ranking metrics finite and bounded,Passed
+Same K and eligible denominator,Passed
+"Recall, hit rate and coverage nondecreasing",Passed
+Hits independently reconcile,Passed
+Public report 84 excludes direct identifier columns,Passed
+Ignored private path: data/evaluation/day5/content_user_metrics.parquet,Passed
+Local artifact round trip: content_user_metrics.parquet,Passed
+Public report 85 excludes direct identifier columns,Passed
+Every comparison uses same denominator,Passed
+Paired comparison reconciles,Passed
+Paired mean delta equals macro change,Passed
+Public report 86 excludes direct identifier columns,Passed
+Public report 87 excludes direct identifier columns,Passed
+History groups reconcile,Passed
+Public report 88 excludes direct identifier columns,Passed
+Public report 89 excludes direct identifier columns,Passed
+Exposure totals reconcile,Passed
+Public report 90 excludes direct identifier columns,Passed
+Rank-position hits reconcile,Passed
+Synthetic example excludes seen products: Synthetic empty profile,Passed
+Synthetic example excludes seen products: Synthetic first popular product,Passed
+Synthetic example excludes seen products: Synthetic first three popular products,Passed
+Synthetic example excludes seen products: Synthetic all historical items selected,Passed
+Public report 91 excludes direct identifier columns,Passed
+Public report 92 excludes direct identifier columns,Passed
+Chart exists: 31_tfidf_feature_distribution.png,Passed
+Chart exists: 32_content_profile_coverage.png,Passed
+Chart exists: 33_content_similarity_distribution.png,Passed
+Chart exists: 34_popularity_content_metrics_at_10.png,Passed
+Chart exists: 35_popularity_content_ndcg.png,Passed
+Chart exists: 36_popularity_content_coverage.png,Passed
+Chart exists: 37_content_fallback_usage.png,Passed
+Chart exists: 38_popularity_content_hit_positions.png,Passed
+Fit artifacts unchanged since before validation,Passed
+Five local-only artifacts,Passed
+All private outputs ignored,Passed
+No private output tracked by Git,Passed
+All input paths explicitly allowed,Passed
+Public report 93 excludes direct identifier columns,Passed
+Public report 94 excludes direct identifier columns,Passed
+Documentation or module written: docs/day5_content_based_filtering.md,Passed
+Documentation or module written: README.md,Passed
+Documentation or module written: CHANGELOG.md,Passed
+Documentation or module written: src/content_recommender.py,Passed
+Day 5 report 77 exists,Passed
+Day 5 report 78 exists,Passed
+Day 5 report 79 exists,Passed
+Day 5 report 80 exists,Passed
+Day 5 report 81 exists,Passed
+Day 5 report 82 exists,Passed
+Day 5 report 83 exists,Passed
+Day 5 report 84 exists,Passed
+Day 5 report 85 exists,Passed
+Day 5 report 86 exists,Passed
+Day 5 report 87 exists,Passed
+Day 5 report 88 exists,Passed
+Day 5 report 89 exists,Passed
+Day 5 report 90 exists,Passed
+Day 5 report 91 exists,Passed
+Day 5 report 92 exists,Passed
+Day 5 report 93 exists,Passed
+Day 5 report 94 exists,Passed
+Eighteen distinct aggregate CSVs before final reports,Passed
+Eight distinct charts,Passed
+Every fit artifact unchanged,Passed
+All checks passed before summary,Passed

@@ -52,3 +52,19 @@ No customer identifiers or purchase histories are published.
 
 - [Evaluation protocol and findings](docs/day4_popularity_recommendation.md) | [Notebook](notebooks/04_popularity_based_recommendation.ipynb). Test remains untouched.
 <!-- /project6-day4 -->
+
+<!-- project6-day5 -->
+## Day 5 – Content-Based Filtering
+- Historical TF-IDF: 4,403 products, 9,688 features; normalized profiles and cosine ranking, with popularity fallback.
+- Same 1,624 validation users. NDCG@10: popularity 0.037090, content 0.065271, delta +0.028180.
+| K | Model | Precision | Recall | Hit rate | MAP | NDCG | Coverage |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 5 | Popularity | 0.038793 | 0.011427 | 0.168719 | 0.018933 | 0.038096 | 0.010220 |
+| 5 | Content | 0.059113 | 0.027453 | 0.213054 | 0.040258 | 0.066566 | 0.292982 |
+| 10 | Popularity | 0.034606 | 0.018864 | 0.255542 | 0.013918 | 0.037090 | 0.017488 |
+| 10 | Content | 0.051786 | 0.043242 | 0.320197 | 0.031129 | 0.065271 | 0.404497 |
+| 20 | Popularity | 0.029803 | 0.030836 | 0.359606 | 0.011163 | 0.037651 | 0.033159 |
+| 20 | Content | 0.041564 | 0.065418 | 0.431650 | 0.026688 | 0.066430 | 0.540086 |
+
+- [Content findings](docs/day5_content_based_filtering.md) | [Notebook](notebooks/05_content_based_filtering.ipynb). Test remains reserved.
+<!-- /project6-day5 -->

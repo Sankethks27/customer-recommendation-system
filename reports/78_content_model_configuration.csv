@@ -1,0 +1,9 @@
+parameter,value
+model,Content-based TF-IDF
+fit_partition,train
+config,"{""lowercase"": true, ""strip_accents"": ""unicode"", ""stop_words"": ""english"", ""ngram_range"": [1, 2], ""min_df"": 1, ""max_df"": 1.0, ""max_features"": 15000, ""sublinear_tf"": true, ""norm"": ""l2"", ""smooth_idf"": true}"
+profile,L2-normalized sum of distinct historical product TF-IDF rows
+positive_score,cosine similarity
+tie_break,"similarity descending, stock code ascending"
+zero_score_fallback,"training popularity descending, stock code ascending"
+feature_source,historical catalog description only

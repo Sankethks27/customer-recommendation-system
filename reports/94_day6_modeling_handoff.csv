@@ -1,0 +1,9 @@
+decision,value,artifact
+Shared evaluation,"Reuse same cohort, relevance, binary metrics and K",src/recommendation_evaluation.py
+Historical inputs,Train binary purchases only; no validation fitting,data/processed/train_interactions.parquet
+Frozen cohort,Keep Day 4 cohort and relevance unchanged,data/evaluation/day4/validation_user_cohort.parquet
+Content baseline,Train-only TF-IDF; positive cosine then popularity fallback,src/content_recommender.py
+Content NDCG@10,0.0652706325884902,reports/84_content_metrics_at_k.csv
+Popularity NDCG@10,0.037090386136126204,reports/66_popularity_metrics_at_k.csv
+Next model,Collaborative filtering with sparse implicit histories; same candidate exclusion,docs/recommendation_plan.json
+Test,Selection locked before test on Day 8; no test now,docs/recommendation_plan.json
