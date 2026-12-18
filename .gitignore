@@ -48,3 +48,6 @@ Desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Local deployment bundles and audit records
+/data/deployment_audit/
