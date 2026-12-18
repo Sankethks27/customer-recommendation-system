@@ -1,0 +1,6 @@
+measure,rows
+exact_duplicate_extra_rows,34335
+all_rows_in_exact_duplicate_groups,67242
+within_sheet_duplicate_extra_rows,12133
+additional_cross_sheet_duplicate_rows,22202
+unique_exact_source_rows,1033036

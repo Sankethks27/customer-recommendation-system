@@ -1,0 +1,4 @@
+partition,start_inclusive,end_exclusive,raw_timestamp_rows,purpose
+train,source start,2011-09-01T00:00:00,846166,training only
+validation,2011-09-01T00:00:00,2011-11-01T00:00:00,110968,model selection only
+test,2011-11-01T00:00:00,source end,110237,reserved until final evaluation

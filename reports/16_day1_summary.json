@@ -1,0 +1,215 @@
+{
+    "project": "Customer Recommendation System",
+    "project_version": "0.1.0",
+    "day": 1,
+    "stage": "Project Setup and Data Understanding",
+    "status": "Completed",
+    "generated_at": "2026-12-18T07:06:36.515353+00:00",
+    "python_version": "3.14.3",
+    "package_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "plotly": "7.2.0",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1",
+        "openpyxl": "3.1.5",
+        "threadpoolctl": "3.8.0",
+        "ipython": "9.19.1",
+        "ipykernel": "7.4.0"
+    },
+    "dataset": {
+        "file": "data/raw/online_retail_II.xlsx",
+        "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+        "doi": "https://doi.org/10.24432/C5CG6D",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "size_bytes": 45622278,
+        "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+        "rows": 1067371,
+        "raw_columns": 8,
+        "canonical_columns": [
+            "invoice_no",
+            "stock_code",
+            "description",
+            "quantity",
+            "invoice_date",
+            "unit_price",
+            "customer_id",
+            "country"
+        ],
+        "sheets": [
+            {
+                "sheet": "Year 2009-2010",
+                "rows": 525461,
+                "source_columns": 8
+            },
+            {
+                "sheet": "Year 2010-2011",
+                "rows": 541910,
+                "source_columns": 8
+            }
+        ],
+        "source_date_range": {
+            "min": "2009-12-01T07:45:00",
+            "max": "2011-12-09T12:50:00"
+        },
+        "csv_or_excel_read_options": {
+            "engine": "openpyxl",
+            "dtype": "object",
+            "keep_default_na": false,
+            "na_values": [
+                ""
+            ]
+        },
+        "attribution": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed CC BY 4.0."
+    },
+    "quality": {
+        "missing_or_blank_rows": {
+            "invoice_no": 0,
+            "stock_code": 0,
+            "description": 4382,
+            "quantity": 0,
+            "invoice_date": 0,
+            "unit_price": 0,
+            "customer_id": 243007,
+            "country": 0
+        },
+        "exact_duplicate_extra_rows": 34335,
+        "duplicate_group_rows": 67242,
+        "within_sheet_duplicate_extra_rows": 12133,
+        "additional_cross_sheet_duplicate_rows": 22202,
+        "business_rule_flags": {
+            "exact_duplicate_extra": 34335,
+            "missing_or_invalid_timestamp": 0,
+            "cancelled_invoice": 19494,
+            "nonstandard_or_missing_invoice": 6,
+            "missing_or_invalid_customer_id": 243007,
+            "missing_stock_code": 0,
+            "stock_code_format_requires_review": 6093,
+            "missing_or_nonfinite_quantity": 0,
+            "nonpositive_quantity": 22950,
+            "missing_or_nonfinite_unit_price": 0,
+            "nonpositive_unit_price": 6207,
+            "missing_description": 4382
+        },
+        "entity_cardinality": {
+            "normalized_invoice_codes": 53628,
+            "normalized_stock_codes": 5131,
+            "valid_customer_ids": 5942,
+            "country_names": 43
+        },
+        "provisional_purchase_candidate_rows": 779425,
+        "provisional_excluded_rows": 287946,
+        "service_code_review_pending": true
+    },
+    "modeling_plan": {
+        "task": "top-N implicit-feedback novel-product ranking",
+        "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+        "user_key": "customer_id",
+        "item_key": "stock_code",
+        "timestamp": "invoice_date",
+        "content_features": [
+            "description from permitted historical catalog"
+        ],
+        "target": "distinct future eligible in-catalog unseen purchased items",
+        "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+        "split": {
+            "strategy": "global chronological cutoffs, half-open intervals",
+            "train_end_exclusive": "2011-09-01T00:00:00",
+            "validation_end_exclusive": "2011-11-01T00:00:00",
+            "test_start_inclusive": "2011-11-01T00:00:00",
+            "test_reserved_until_day8": true,
+            "same_timestamp_not_split": true
+        },
+        "validation_protocol": {
+            "fit_and_profiles": "train only",
+            "label_window": "validation",
+            "catalog": "train-known products",
+            "candidate_exclusion": "exclude items purchased before cutoff",
+            "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+        },
+        "final_test_protocol": {
+            "selection_locked_before_test": true,
+            "refit_selected_configuration": "train + validation, strictly before test cutoff",
+            "label_window": "test only",
+            "catalog": "train + validation known products",
+            "candidate_exclusion": "exclude items purchased before test cutoff",
+            "same_metrics_and_eligibility_policy": true,
+            "post_test_refit": false
+        },
+        "primary_metric": "ndcg_at_10",
+        "secondary_metrics": [
+            "recall_at_10",
+            "precision_at_10",
+            "hit_rate_at_10",
+            "map_at_10",
+            "catalog_coverage_at_10"
+        ],
+        "k_values": [
+            5,
+            10,
+            20
+        ],
+        "averaging": "macro across eligible evaluation users; report denominator and coverage",
+        "tie_break": "score descending, canonical stock code ascending",
+        "seed": 42,
+        "cleaning_policy": {
+            "deduplicate_exact_source_fields": true,
+            "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+            "review_nonmerchandise_service_codes_on_day2": true,
+            "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+        },
+        "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+    },
+    "raw_window_inventory": [
+        {
+            "partition": "train",
+            "start_inclusive": "source start",
+            "end_exclusive": "2011-09-01T00:00:00",
+            "raw_timestamp_rows": 846166,
+            "purpose": "training only"
+        },
+        {
+            "partition": "validation",
+            "start_inclusive": "2011-09-01T00:00:00",
+            "end_exclusive": "2011-11-01T00:00:00",
+            "raw_timestamp_rows": 110968,
+            "purpose": "model selection only"
+        },
+        {
+            "partition": "test",
+            "start_inclusive": "2011-11-01T00:00:00",
+            "end_exclusive": "source end",
+            "raw_timestamp_rows": 110237,
+            "purpose": "reserved until final evaluation"
+        }
+    ],
+    "validation": {
+        "total_checks": 90,
+        "passed_checks": 90,
+        "failed_checks": 0
+    },
+    "artifacts": {
+        "reports_generated": 16,
+        "charts_generated": 5,
+        "documentation_files": [
+            "README.md",
+            "CHANGELOG.md",
+            "docs/data_dictionary.md",
+            "docs/dataset_attribution.md",
+            "docs/project_plan.md",
+            "docs/recommendation_plan.json",
+            "requirements.txt",
+            ".gitignore"
+        ]
+    },
+    "raw_data_modified": false,
+    "split_created": false,
+    "features_fitted": false,
+    "model_trained": false,
+    "next_stage": "Day 2 \u2013 Data Cleaning and Preprocessing"
+}

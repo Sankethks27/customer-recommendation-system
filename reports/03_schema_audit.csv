@@ -1,0 +1,17 @@
+sheet,original_column,canonical_column,raw_dtype
+Year 2009-2010,Invoice,invoice_no,object
+Year 2009-2010,StockCode,stock_code,object
+Year 2009-2010,Description,description,object
+Year 2009-2010,Quantity,quantity,object
+Year 2009-2010,InvoiceDate,invoice_date,object
+Year 2009-2010,Price,unit_price,object
+Year 2009-2010,Customer ID,customer_id,object
+Year 2009-2010,Country,country,object
+Year 2010-2011,Invoice,invoice_no,object
+Year 2010-2011,StockCode,stock_code,object
+Year 2010-2011,Description,description,object
+Year 2010-2011,Quantity,quantity,object
+Year 2010-2011,InvoiceDate,invoice_date,object
+Year 2010-2011,Price,unit_price,object
+Year 2010-2011,Customer ID,customer_id,object
+Year 2010-2011,Country,country,object

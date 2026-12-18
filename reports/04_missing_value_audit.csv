@@ -1,0 +1,9 @@
+field,null_rows,blank_rows,missing_or_blank_rows,missing_pct,nonmissing_rows
+customer_id,243007,0,243007,22.766872999172733,824364
+description,4382,0,4382,0.4105414143723223,1062989
+stock_code,0,0,0,0.0,1067371
+invoice_no,0,0,0,0.0,1067371
+quantity,0,0,0,0.0,1067371
+invoice_date,0,0,0,0.0,1067371
+unit_price,0,0,0,0.0,1067371
+country,0,0,0,0.0,1067371

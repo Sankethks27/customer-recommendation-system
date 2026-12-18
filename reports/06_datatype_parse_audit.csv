@@ -1,0 +1,4 @@
+field,parsed_dtype,source_nonmissing_rows,usable_parsed_rows,unusable_nonmissing_rows
+invoice_date,datetime64[us],1067371,1067371,0
+quantity,int64,1067371,1067371,0
+unit_price,float64,1067371,1067371,0

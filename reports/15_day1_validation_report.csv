@@ -1,0 +1,91 @@
+check,status
+Git ignore protects data/raw/online_retail_II.xlsx,Passed
+Git ignore protects data/processed/interactions.parquet,Passed
+Git ignore protects data/evaluation/test_predictions.npz,Passed
+Git ignore protects models/demo.joblib,Passed
+Git ignore protects .streamlit/secrets.toml,Passed
+Git ignore protects .venv/example.py,Passed
+Raw workbook is not tracked,Passed
+All required packages have actual installed versions,Passed
+Pinned requirements contain unique direct packages,Passed
+Original workbook exists,Passed
+Two expected yearly sheets available,Passed
+Expected eight source columns in Year 2009-2010,Passed
+Expected eight source columns in Year 2010-2011,Passed
+Official UCI row count matches both sheets,Passed
+Both sheets accounted for,Passed
+Canonical schema is unique and complete,Passed
+invoice_no missingness reconciles,Passed
+stock_code missingness reconciles,Passed
+description missingness reconciles,Passed
+quantity missingness reconciles,Passed
+invoice_date missingness reconciles,Passed
+unit_price missingness reconciles,Passed
+customer_id missingness reconciles,Passed
+country missingness reconciles,Passed
+Duplicate counts are internally consistent,Passed
+invoice_date parse accounting is bounded,Passed
+quantity parse accounting is bounded,Passed
+unit_price parse accounting is bounded,Passed
+Date range matches official source endpoints,Passed
+Monthly source volume reconciles,Passed
+Business rule count valid: exact_duplicate_extra,Passed
+Business rule count valid: missing_or_invalid_timestamp,Passed
+Business rule count valid: cancelled_invoice,Passed
+Business rule count valid: nonstandard_or_missing_invoice,Passed
+Business rule count valid: missing_or_invalid_customer_id,Passed
+Business rule count valid: missing_stock_code,Passed
+Business rule count valid: stock_code_format_requires_review,Passed
+Business rule count valid: missing_or_nonfinite_quantity,Passed
+Business rule count valid: nonpositive_quantity,Passed
+Business rule count valid: missing_or_nonfinite_unit_price,Passed
+Business rule count valid: nonpositive_unit_price,Passed
+Business rule count valid: missing_description,Passed
+quantity contains finite source observations,Passed
+unit_price contains finite source observations,Passed
+Cardinality bounded: normalized_invoice_codes,Passed
+Cardinality bounded: normalized_stock_codes,Passed
+Cardinality bounded: valid_customer_ids,Passed
+Cardinality bounded: country_names,Passed
+Funnel reconciles: exact_duplicate_extra,Passed
+Funnel reconciles: invalid_timestamp,Passed
+Funnel reconciles: cancelled_invoice,Passed
+Funnel reconciles: invalid_invoice,Passed
+Funnel reconciles: invalid_customer,Passed
+Funnel reconciles: missing_stock_code,Passed
+Funnel reconciles: invalid_or_nonpositive_quantity,Passed
+Funnel reconciles: invalid_or_nonpositive_unit_price,Passed
+Provisional candidates and disjoint exclusions reconcile,Passed
+Temporal cutoffs strictly ordered within source period,Passed
+Every valid timestamp belongs to exactly one planned window,Passed
+Audit chart created: 01_workbook_sheet_rows.png,Passed
+Audit chart created: 02_missing_value_audit.png,Passed
+Audit chart created: 03_business_rule_quality_flags.png,Passed
+Audit chart created: 04_monthly_source_coverage.png,Passed
+Audit chart created: 05_purchase_candidate_funnel.png,Passed
+Project documentation created: README.md,Passed
+Project documentation created: CHANGELOG.md,Passed
+Project documentation created: docs/data_dictionary.md,Passed
+Project documentation created: docs/dataset_attribution.md,Passed
+Project documentation created: docs/project_plan.md,Passed
+Project documentation created: docs/recommendation_plan.json,Passed
+Project documentation created: requirements.txt,Passed
+Project documentation created: .gitignore,Passed
+Original workbook fingerprint unchanged,Passed
+No raw rows were deleted by audit,Passed
+Expected five charts generated,Passed
+Day 1 report 01 exists,Passed
+Day 1 report 02 exists,Passed
+Day 1 report 03 exists,Passed
+Day 1 report 04 exists,Passed
+Day 1 report 05 exists,Passed
+Day 1 report 06 exists,Passed
+Day 1 report 07 exists,Passed
+Day 1 report 08 exists,Passed
+Day 1 report 09 exists,Passed
+Day 1 report 10 exists,Passed
+Day 1 report 11 exists,Passed
+Day 1 report 12 exists,Passed
+Day 1 report 13 exists,Passed
+Day 1 report 14 exists,Passed
+No failed checks,Passed

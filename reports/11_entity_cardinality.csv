@@ -1,0 +1,5 @@
+entity,distinct_nonblank
+normalized_invoice_codes,53628
+normalized_stock_codes,5131
+valid_customer_ids,5942
+country_names,43

@@ -1,0 +1,59 @@
+{
+    "task": "top-N implicit-feedback novel-product ranking",
+    "event_unit": "completed positive customer-product purchase; collapse repeated rows into distinct binary user-item history for ranking",
+    "user_key": "customer_id",
+    "item_key": "stock_code",
+    "timestamp": "invoice_date",
+    "content_features": [
+        "description from permitted historical catalog"
+    ],
+    "target": "distinct future eligible in-catalog unseen purchased items",
+    "feedback": "implicit positive purchases; unknown non-purchases are not negative ratings",
+    "split": {
+        "strategy": "global chronological cutoffs, half-open intervals",
+        "train_end_exclusive": "2011-09-01T00:00:00",
+        "validation_end_exclusive": "2011-11-01T00:00:00",
+        "test_start_inclusive": "2011-11-01T00:00:00",
+        "test_reserved_until_day8": true,
+        "same_timestamp_not_split": true
+    },
+    "validation_protocol": {
+        "fit_and_profiles": "train only",
+        "label_window": "validation",
+        "catalog": "train-known products",
+        "candidate_exclusion": "exclude items purchased before cutoff",
+        "eligibility": "known user with at least one future relevant unseen in-catalog item; record exclusions and coverage"
+    },
+    "final_test_protocol": {
+        "selection_locked_before_test": true,
+        "refit_selected_configuration": "train + validation, strictly before test cutoff",
+        "label_window": "test only",
+        "catalog": "train + validation known products",
+        "candidate_exclusion": "exclude items purchased before test cutoff",
+        "same_metrics_and_eligibility_policy": true,
+        "post_test_refit": false
+    },
+    "primary_metric": "ndcg_at_10",
+    "secondary_metrics": [
+        "recall_at_10",
+        "precision_at_10",
+        "hit_rate_at_10",
+        "map_at_10",
+        "catalog_coverage_at_10"
+    ],
+    "k_values": [
+        5,
+        10,
+        20
+    ],
+    "averaging": "macro across eligible evaluation users; report denominator and coverage",
+    "tie_break": "score descending, canonical stock code ascending",
+    "seed": 42,
+    "cleaning_policy": {
+        "deduplicate_exact_source_fields": true,
+        "exclude_cancelled_bad_invoice_invalid_timestamp_invalid_customer_missing_stock_nonpositive_or_nonfinite_quantity_or_price": true,
+        "review_nonmerchandise_service_codes_on_day2": true,
+        "missing_description": "retain otherwise valid interactions; build training-only content availability and fallback"
+    },
+    "deployment_policy": "Authorized aggregate catalog and item-level models only; synthetic/visitor-selected product profiles, no public real customer IDs, purchase histories, user factors or individual test predictions. Human privacy and license review before publishing."
+}
