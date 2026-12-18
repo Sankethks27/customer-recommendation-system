@@ -48,3 +48,10 @@
 - Locked winning recipe before independent test; retained historical model artifacts privately.
 - Generated 24 aggregate reports and 9 charts.
 <!-- /project6-day7 -->
+
+<!-- project6-day8 -->
+## Day 8 – Independent test and local final model (v0.8.0)
+- Verified Day 7 selection lock; refitted the exact recipe on pre-test history and froze model hashes.
+- Evaluated locked model once on independent test; no post-test model changes.
+- Added final item-only inference module, model card, 24 aggregate reports and 9 charts. Cloud release pending privacy review.
+<!-- /project6-day8 -->

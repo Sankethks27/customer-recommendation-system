@@ -1,0 +1,267 @@
+check,status
+Day 1 completed and all validations passed,Passed
+Day 2 completed and all validations passed,Passed
+Day 3 completed and all validations passed,Passed
+Day 4 completed and all validations passed,Passed
+Day 5 completed and all validations passed,Passed
+Day 6 completed and all validations passed,Passed
+Day 7 completed and all validations passed,Passed
+Same frozen recommendation plan,Passed
+Day 7 lock hash matches summary,Passed
+Locked before test,Passed
+Selected recipe identical to summary,Passed
+Primary score exactly matches Day 7 summary,Passed
+Committed in HEAD: reports/141_day7_selection_lock.json,Passed
+Unchanged from HEAD: reports/141_day7_selection_lock.json,Passed
+Committed in HEAD: reports/142_day7_summary.json,Passed
+Unchanged from HEAD: reports/142_day7_summary.json,Passed
+Committed in HEAD: reports/125_candidate_metrics_at_k.csv,Passed
+Unchanged from HEAD: reports/125_candidate_metrics_at_k.csv,Passed
+Committed in HEAD: reports/126_validation_leaderboard.csv,Passed
+Unchanged from HEAD: reports/126_validation_leaderboard.csv,Passed
+Committed in HEAD: docs/recommendation_plan.json,Passed
+Unchanged from HEAD: docs/recommendation_plan.json,Passed
+Committed in HEAD: src/recommendation_preprocessing.py,Passed
+Unchanged from HEAD: src/recommendation_preprocessing.py,Passed
+Committed in HEAD: src/recommendation_evaluation.py,Passed
+Unchanged from HEAD: src/recommendation_evaluation.py,Passed
+Committed in HEAD: src/content_recommender.py,Passed
+Unchanged from HEAD: src/content_recommender.py,Passed
+Committed in HEAD: src/collaborative_recommender.py,Passed
+Unchanged from HEAD: src/collaborative_recommender.py,Passed
+Committed in HEAD: src/hybrid_recommender.py,Passed
+Unchanged from HEAD: src/hybrid_recommender.py,Passed
+Git commit available,Passed
+Committed JSON equals working lock,Passed
+Day 7 summary confirms 26 candidates,Passed
+Day 4 fingerprint,Passed
+Day 5 fingerprint,Passed
+Day 6 fingerprint,Passed
+Day 1 fingerprint,Passed
+Original Day 2/3 fingerprints,Passed
+Candidate results and leaderboard fingerprints,Passed
+All candidate rows and K values present,Passed
+Selected candidate first in frozen leaderboard,Passed
+Selected NDCG matches leaderboard,Passed
+Valid model family in lock,Passed
+Locked content configuration matches prior model,Passed
+Locked collaborative configuration in original grid,Passed
+Locked hybrid weight in original grid,Passed
+Chronological contract unchanged,Passed
+Interpreter unchanged,Passed
+Pinned numpy unchanged,Passed
+Pinned pandas unchanged,Passed
+Pinned scipy unchanged,Passed
+Pinned matplotlib unchanged,Passed
+Pinned seaborn unchanged,Passed
+Pinned plotly unchanged,Passed
+Pinned scikit-learn unchanged,Passed
+Pinned joblib unchanged,Passed
+Pinned pyarrow unchanged,Passed
+Pinned openpyxl unchanged,Passed
+Pinned threadpoolctl unchanged,Passed
+Pinned ipython unchanged,Passed
+Pinned ipykernel unchanged,Passed
+Module fingerprint recommendation_preprocessing.py,Passed
+Module fingerprint recommendation_evaluation.py,Passed
+Module fingerprint content_recommender.py,Passed
+Module fingerprint collaborative_recommender.py,Passed
+Module fingerprint hybrid_recommender.py,Passed
+Input file exists: train,Passed
+Frozen input hash: train,Passed
+Input ignored: train,Passed
+Input row count: train,Passed
+Input file exists: validation,Passed
+Frozen input hash: validation,Passed
+Input ignored: validation,Passed
+Input row count: validation,Passed
+Input file exists: train_interactions,Passed
+Frozen input hash: train_interactions,Passed
+Input ignored: train_interactions,Passed
+Input row count: train_interactions,Passed
+Input file exists: validation_interactions,Passed
+Frozen input hash: validation_interactions,Passed
+Input ignored: validation_interactions,Passed
+Input row count: validation_interactions,Passed
+Input file exists: old_catalog,Passed
+Frozen input hash: old_catalog,Passed
+Input ignored: old_catalog,Passed
+Input row count: old_catalog,Passed
+train purchase/pair schemas,Passed
+train valid unique purchase rows,Passed
+train binary interactions reconstructed,Passed
+validation purchase/pair schemas,Passed
+validation valid unique purchase rows,Passed
+validation binary interactions reconstructed,Passed
+Train before Day 4 cutoff,Passed
+Validation strictly before test cutoff,Passed
+Train and validation disjoint by row and time,Passed
+Original catalog reconstructed exactly,Passed
+Training interaction and catalog hashes match lock,Passed
+Historical line counts reconcile,Passed
+All historical line dates before test cutoff,Passed
+Distinct binary combined pairs,Passed
+Combined positive pair union exact,Passed
+Unique historical catalog exactly equals observed items,Passed
+Catalog timestamps before cutoff,Passed
+Catalog supports agree with rank,Passed
+Public report 144 excludes direct identifier columns,Passed
+Public report 145 excludes direct identifier columns,Passed
+Only historical datasets opened before fit,Passed
+Final runtime import successful,Passed
+Model path ignored: final_catalog.parquet,Passed
+Model table roundtrip final_catalog.parquet,Passed
+Model file ignored: final_catalog.parquet,Passed
+Model file nonempty: final_catalog.parquet,Passed
+Model path ignored: final_popularity_ranking.parquet,Passed
+Model table roundtrip final_popularity_ranking.parquet,Passed
+Model file ignored: final_popularity_ranking.parquet,Passed
+Model file nonempty: final_popularity_ranking.parquet,Passed
+Refit sparse TF-IDF alignment/weights,Passed
+Refit TF-IDF L2 norms,Passed
+Final vectorizer destination ignored,Passed
+Refit vectorizer roundtrip,Passed
+Model file ignored: final_tfidf_vectorizer.joblib,Passed
+Model file nonempty: final_tfidf_vectorizer.joblib,Passed
+Model matrix destination ignored: final_item_tfidf_matrix.npz,Passed
+Exact matrix roundtrip final_item_tfidf_matrix.npz,Passed
+Model file ignored: final_item_tfidf_matrix.npz,Passed
+Model file nonempty: final_item_tfidf_matrix.npz,Passed
+Final historical sparse matrix matches distinct pairs,Passed
+Refit graph matches historical buyer support,Passed
+Refit graph no self edges and locked neighbor cap,Passed
+Refit neighbor weights reconciled,Passed
+Model matrix destination ignored: final_item_neighbor_graph.npz,Passed
+Exact matrix roundtrip final_item_neighbor_graph.npz,Passed
+Model file ignored: final_item_neighbor_graph.npz,Passed
+Model file nonempty: final_item_neighbor_graph.npz,Passed
+No test opened during final fitting,Passed
+Public report 146 excludes direct identifier columns,Passed
+Public report 147 excludes direct identifier columns,Passed
+Metadata path ignored,Passed
+Trusted runtime loaded exact locked recipe,Passed
+Runtime loads no individual data,Passed
+Serving demo unseen and unique: Empty synthetic profile,Passed
+Serving demo deterministic: Empty synthetic profile,Passed
+Serving demo unseen and unique: Synthetic first popular product,Passed
+Serving demo deterministic: Synthetic first popular product,Passed
+Serving demo unseen and unique: Synthetic first three popular products,Passed
+Serving demo deterministic: Synthetic first three popular products,Passed
+Serving demo unseen and unique: Synthetic entire catalog selected,Passed
+Serving demo deterministic: Synthetic entire catalog selected,Passed
+Empty profile returns historical popularity,Passed
+Unknown visitor product rejected,Passed
+Fit files untracked/ignored,Passed
+Public report 148 excludes direct identifier columns,Passed
+Frozen bundle integrity before test,Passed
+No test opened before refit manifest,Passed
+Lock and historical bundle intact,Passed
+Test-access receipt ignored,Passed
+Input file exists: test,Passed
+Frozen input hash: test,Passed
+Input ignored: test,Passed
+Input row count: test,Passed
+Input file exists: test_interactions,Passed
+Frozen input hash: test_interactions,Passed
+Input ignored: test_interactions,Passed
+Input row count: test_interactions,Passed
+Public report 143 excludes direct identifier columns,Passed
+Test schemas unchanged,Passed
+Every test purchase on or after cutoff,Passed
+Test row IDs unique and disjoint from historical,Passed
+Test timestamps strictly later than actual latest history,Passed
+Frozen binary test interactions reconstructed,Passed
+All test pairs positive unique and within interval,Passed
+Test purchase totals unchanged,Passed
+Exactly five historical and two test artifacts loaded,Passed
+All distinct test users/pairs accounted for,Passed
+Nonempty eligible independent test cohort,Passed
+Eligible users historical with novel in-catalog relevance,Passed
+All relevant pair counts reconcile,Passed
+Pair and user dispositions reconcile,Passed
+Public report 150 excludes direct identifier columns,Passed
+Public report 151 excludes direct identifier columns,Passed
+Public report 152 excludes direct identifier columns,Passed
+Ignored private path: data/evaluation/day8/test_user_cohort.parquet,Passed
+Local artifact round trip: test_user_cohort.parquet,Passed
+Ignored private path: data/evaluation/day8/test_relevant_pairs.parquet,Passed
+Local artifact round trip: test_relevant_pairs.parquet,Passed
+"All independent test lists unseen, in catalog, unique",Passed
+Every list full available prefix,Passed
+Scores bounded and finite,Passed
+All fallback scores zero,Passed
+No training/fitting after test access,Passed
+Ignored private path: data/evaluation/day8/final_test_top20_predictions.parquet,Passed
+Local artifact round trip: final_test_top20_predictions.parquet,Passed
+Independent metrics finite and bounded,Passed
+"Same test denominator at K=5,10,20",Passed
+"Recall, hit rate and coverage nondecreasing",Passed
+Relevant hit counts independently reconcile,Passed
+Public report 153 excludes direct identifier columns,Passed
+Ignored private path: data/evaluation/day8/final_test_user_metrics.parquet,Passed
+Local artifact round trip: final_test_user_metrics.parquet,Passed
+Public report 154 excludes direct identifier columns,Passed
+Public report 155 excludes direct identifier columns,Passed
+Public report 156 excludes direct identifier columns,Passed
+All history groups reconcile to test cohort,Passed
+Public report 157 excludes direct identifier columns,Passed
+Public report 158 excludes direct identifier columns,Passed
+Public report 159 excludes direct identifier columns,Passed
+Exposure totals match all K,Passed
+Public report 160 excludes direct identifier columns,Passed
+Hit-position count reconciles,Passed
+Public report 161 excludes direct identifier columns,Passed
+Public report 162 excludes direct identifier columns,Passed
+Model artifacts identical to pretest manifest,Passed
+Selection lock and pretest manifest unchanged,Passed
+Test receipt confirms original fit/lock hashes,Passed
+All private outputs ignored/untracked,Passed
+No customer or source identifiers in serving catalog,Passed
+Public report 163 excludes direct identifier columns,Passed
+Chart exists: 57_test_user_eligibility.png,Passed
+Chart exists: 58_test_pair_disposition.png,Passed
+Chart exists: 59_final_test_ranking_metrics.png,Passed
+Chart exists: 60_validation_test_ndcg.png,Passed
+Chart exists: 61_test_catalog_coverage.png,Passed
+Chart exists: 62_test_history_segment_ndcg.png,Passed
+Chart exists: 63_test_fallback_usage.png,Passed
+Chart exists: 64_test_exposure_concentration.png,Passed
+Chart exists: 65_test_hit_positions.png,Passed
+Family comes from immutable lock only,Passed
+All artifact hashes intact,Passed
+Expected model plus four private test artifacts,Passed
+No post-test refit occurred,Passed
+Public report 164 excludes direct identifier columns,Passed
+Documentation/module exists: docs/day8_final_model_evaluation.md,Passed
+Documentation/module exists: docs/model_card.md,Passed
+Documentation/module exists: README.md,Passed
+Documentation/module exists: CHANGELOG.md,Passed
+Documentation/module exists: src/final_recommender.py,Passed
+Day 8 report 143 exists,Passed
+Day 8 report 144 exists,Passed
+Day 8 report 145 exists,Passed
+Day 8 report 146 exists,Passed
+Day 8 report 147 exists,Passed
+Day 8 report 148 exists,Passed
+Day 8 report 149 exists,Passed
+Day 8 report 150 exists,Passed
+Day 8 report 151 exists,Passed
+Day 8 report 152 exists,Passed
+Day 8 report 153 exists,Passed
+Day 8 report 154 exists,Passed
+Day 8 report 155 exists,Passed
+Day 8 report 156 exists,Passed
+Day 8 report 157 exists,Passed
+Day 8 report 158 exists,Passed
+Day 8 report 159 exists,Passed
+Day 8 report 160 exists,Passed
+Day 8 report 161 exists,Passed
+Day 8 report 162 exists,Passed
+Day 8 report 163 exists,Passed
+Day 8 report 164 exists,Passed
+Twenty-one distinct public CSVs before final reports,Passed
+Nine distinct aggregate charts,Passed
+All frozen model file fingerprints unchanged after test,Passed
+Selection lock unchanged after test,Passed
+No test tuning or refit,Passed
+All checks passed before summary,Passed

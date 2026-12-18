@@ -1,0 +1,8 @@
+check,status,detail
+Locked recipe verified,Passed,hybrid_n050_s00_a050
+Final package hashes,Passed,Frozen before test; verified after evaluation
+Synthetic cold-start and seen-item filtering,Passed,Item-only serving API; no real customer lookup
+Independent test evaluation,Passed,Same metric contract; selected recipe only
+Dataset attribution,Recorded,UCI Online Retail II; CC BY 4.0
+Public release permission/privacy,Pending human review,No model files published; assess associations and dataset redistribution
+Cloud deployment,Pending Day 9,Local bundle ready for Streamlit development; no deployed app yet

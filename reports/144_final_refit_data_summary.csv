@@ -1,0 +1,2 @@
+train_purchase_lines,validation_purchase_lines,historical_purchase_lines,historical_customers,historical_catalog_items,distinct_historical_pairs,overlapping_train_validation_pairs,historical_first_timestamp,historical_last_timestamp,test_cutoff_exclusive,new_historical_customers_vs_train,new_historical_items_vs_train
+608554,88121,696675,5633,4593,439607,24496,2009-12-01T07:45:00,2011-10-31T17:13:00,2011-11-01T00:00:00,409,190

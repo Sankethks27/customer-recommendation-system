@@ -1,0 +1,5 @@
+profile,selected_count,returned_count,fallback_count
+Empty synthetic profile,0,10,10
+Synthetic first popular product,1,10,0
+Synthetic first three popular products,3,10,0
+Synthetic entire catalog selected,4593,0,0

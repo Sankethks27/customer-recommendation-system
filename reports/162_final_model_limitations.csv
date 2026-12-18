@@ -1,0 +1,8 @@
+limitation,interpretation
+Positive implicit feedback,Unobserved items are not explicit dislike; no click/impression negatives
+Eligible known-user test cohort,"Excluded cold, repeat-only and no novel in-catalog users; metrics do not represent all potential customers"
+Different validation and test windows,Refitted history/catalog and different cohorts; no paired significance claims
+Historical dataset,2009–2011 retail activity; current market availability and performance unknown
+Privacy and data redistribution,Item-level associations may reveal rare combinations; keep model files local pending explicit publication review
+Offline metrics,"No causal sales, online conversion or individual outcome guarantees"
+Independent evaluation,Selected recipe remains locked; no test tuning and no post-test refit

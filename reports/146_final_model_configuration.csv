@@ -1,0 +1,9 @@
+parameter,value
+selected_candidate,hybrid_n050_s00_a050
+family,hybrid
+content_weight,0.5
+content_config,"{""lowercase"": true, ""max_df"": 1.0, ""max_features"": 15000, ""min_df"": 1, ""ngram_range"": [1, 2], ""norm"": ""l2"", ""smooth_idf"": true, ""stop_words"": ""english"", ""strip_accents"": ""unicode"", ""sublinear_tf"": true}"
+collaborative_config,"{""block_size"": 128, ""max_neighbors"": 50, ""min_common_buyers"": 2, ""shrinkage"": 0.0}"
+fit_partition,train + validation
+cutoff_exclusive,2011-11-01T00:00:00
+selection_lock_sha256,28309a1504fa925aa3b4d0ceac57216679800841a42f1333fc5bd947be2db5ea

@@ -103,3 +103,19 @@ No customer identifiers or purchase histories are published.
 
 - [Tuning report](docs/day7_hybrid_tuning.md) | [Selection lock](reports/141_day7_selection_lock.json). Independent test remains reserved.
 <!-- /project6-day7 -->
+
+<!-- project6-day8 -->
+## Day 8 – Final Model Evaluation
+- Locked candidate **hybrid_n050_s00_a050**, refit on 696,675 pre-test lines (4,593 historical products).
+- Independently evaluated 1,556/1,904 test users with 33,894 relevant novel pairs.
+- Primary **test NDCG@10: 0.067740**; validation selection score 0.074618. No post-test refit.
+
+| K | Eligible test users | Precision | Recall | Hit Rate | MAP | NDCG | Coverage |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 1556 | 0.061311 | 0.026808 | 0.223008 | 0.040076 | 0.067641 | 0.205966 |
+| 10 | 1556 | 0.055848 | 0.043833 | 0.345116 | 0.031361 | 0.067740 | 0.306989 |
+| 20 | 1556 | 0.048104 | 0.073743 | 0.484576 | 0.027540 | 0.072306 | 0.436969 |
+
+- [Final evaluation](docs/day8_final_model_evaluation.md) | [Model card](docs/model_card.md) | [Independent test report](reports/153_final_test_metrics_at_k.csv).
+- Local deployment bundle ready for Day 9 review; cloud deployment pending.
+<!-- /project6-day8 -->

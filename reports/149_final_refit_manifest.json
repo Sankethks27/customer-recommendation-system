@@ -1,0 +1,157 @@
+{
+    "project": "Customer Recommendation System",
+    "day": 8,
+    "phase": "fit_complete_before_test",
+    "selected_recipe": {
+        "candidate_id": "hybrid_n050_s00_a050",
+        "family": "hybrid",
+        "cf_config": {
+            "max_neighbors": 50,
+            "min_common_buyers": 2,
+            "shrinkage": 0.0,
+            "block_size": 128
+        },
+        "content_weight": 0.5,
+        "content_config": {
+            "lowercase": true,
+            "strip_accents": "unicode",
+            "stop_words": "english",
+            "ngram_range": [
+                1,
+                2
+            ],
+            "min_df": 1,
+            "max_df": 1.0,
+            "max_features": 15000,
+            "sublinear_tf": true,
+            "norm": "l2",
+            "smooth_idf": true
+        }
+    },
+    "selection_lock_sha256": "28309a1504fa925aa3b4d0ceac57216679800841a42f1333fc5bd947be2db5ea",
+    "selection_commit": "47b746080fd48716ee35df3f82ac1f6d85ea808c",
+    "fit_partition": "train + validation",
+    "history_cutoff_exclusive": "2011-11-01T00:00:00",
+    "historical_summary": {
+        "train_purchase_lines": 608554,
+        "validation_purchase_lines": 88121,
+        "historical_purchase_lines": 696675,
+        "historical_customers": 5633,
+        "historical_catalog_items": 4593,
+        "distinct_historical_pairs": 439607,
+        "overlapping_train_validation_pairs": 24496,
+        "historical_first_timestamp": "2009-12-01T07:45:00",
+        "historical_last_timestamp": "2011-10-31T17:13:00",
+        "test_cutoff_exclusive": "2011-11-01T00:00:00",
+        "new_historical_customers_vs_train": 409,
+        "new_historical_items_vs_train": 190
+    },
+    "component_summary": {
+        "family": "hybrid",
+        "historical_items": 4593,
+        "historical_users": 5633,
+        "historical_pairs": 439607,
+        "tfidf_features": 10035,
+        "tfidf_nonzero_weights": 33272,
+        "graph_directed_edges": 218289,
+        "graph_items_with_neighbors": 4444,
+        "historical_matrix_exported": false,
+        "test_used_for_fit": false
+    },
+    "fit_files": [
+        {
+            "file": "models/final/final_catalog.parquet",
+            "kind": "historical_item_only_catalog",
+            "size_bytes": 141278,
+            "sha256": "f82b7ef0427c96596fbd81f67ae4f76d27677fb63a0c8ace532542faba747218",
+            "scope": "local_only",
+            "rows": 4593,
+            "columns": 5
+        },
+        {
+            "file": "models/final/final_popularity_ranking.parquet",
+            "kind": "historical_popularity_ranking",
+            "size_bytes": 61976,
+            "sha256": "4a9e81ccf8e6e657e11f10a7b7d9db9628cf98e5705b34405a864f0f157262dd",
+            "scope": "local_only",
+            "rows": 4593,
+            "columns": 3
+        },
+        {
+            "file": "models/final/final_tfidf_vectorizer.joblib",
+            "kind": "historical_tfidf_vectorizer",
+            "size_bytes": 96889,
+            "sha256": "801c7ab4fd0a7368912a7a71d86595f8c48cc25fd36439e2290941bdf353a068",
+            "scope": "local_only",
+            "features": 10035
+        },
+        {
+            "file": "models/final/final_item_tfidf_matrix.npz",
+            "kind": "historical_tfidf_matrix",
+            "size_bytes": 266265,
+            "sha256": "eaed4f3d79b71e78204b815a418c20e75f8b5e829378baf5ea31383c2779f209",
+            "scope": "local_only",
+            "rows": 4593,
+            "columns": 10035,
+            "nnz": 33272
+        },
+        {
+            "file": "models/final/final_item_neighbor_graph.npz",
+            "kind": "historical_item_neighbor_graph",
+            "size_bytes": 1444119,
+            "sha256": "fc4c6809246b2e30c465f76d0ef56272d3b846e0a8c706231b6657870168a9d4",
+            "scope": "local_only",
+            "rows": 4593,
+            "columns": 4593,
+            "nnz": 218289
+        },
+        {
+            "file": "models/final/final_model_metadata.json",
+            "kind": "final_deployment_metadata",
+            "size_bytes": 4923,
+            "sha256": "f810f6a5e439c74e3b63cb4fe7b84de7ffe397cbc5e59f50c659167fcc099eeb",
+            "scope": "local_only"
+        }
+    ],
+    "final_runtime_sha256": "6e1385b58f3174024e8c4f128a0816f7668b7096800dc22f18848121c15b3c21",
+    "historical_inputs": [
+        {
+            "role": "train",
+            "file": "data/processed/train.parquet",
+            "sha256": "e54bb1125924d1d9099e7b0cd2866f14b7cf29437bd89afc2fd9d2e45e8ba705",
+            "rows": 608554,
+            "use": "historical fit/reconciliation"
+        },
+        {
+            "role": "validation",
+            "file": "data/processed/validation.parquet",
+            "sha256": "6fa2714e6f642c84b214535f895795f8ad36c0687ae5ef7a0711467dba87012a",
+            "rows": 88121,
+            "use": "historical fit/reconciliation"
+        },
+        {
+            "role": "train_interactions",
+            "file": "data/processed/train_interactions.parquet",
+            "sha256": "33704af9f009e753e8860024d32df3293ce1413374cae4eda47696c8b9d57018",
+            "rows": 387122,
+            "use": "historical fit/reconciliation"
+        },
+        {
+            "role": "validation_interactions",
+            "file": "data/processed/validation_interactions.parquet",
+            "sha256": "021f30a249f02a5ccaecdd0cc6558c28d48d3713d4b6fa2c92fb21be598fd72d",
+            "rows": 76981,
+            "use": "historical fit/reconciliation"
+        },
+        {
+            "role": "old_catalog",
+            "file": "data/processed/train_catalog.parquet",
+            "sha256": "d01a1de83d7a36bc25037ccc4b2e095a6f68da6d8771c53a196957cbfad0e6e7",
+            "rows": 4403,
+            "use": "historical fit/reconciliation"
+        }
+    ],
+    "test_loaded": false,
+    "test_used_for_fit": false,
+    "created_at": "2026-12-18T09:22:30.162359+00:00"
+}

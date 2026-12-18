@@ -1,0 +1,8 @@
+decision,value,artifact
+Final locked model,hybrid_n050_s00_a050,reports/141_day7_selection_lock.json
+Frozen pre-test refit manifest,9c59569df5a68896d60588c5ee7f1bff6ea7214bd371dfcdb9b590608ea842e9,reports/149_final_refit_manifest.json
+Final independent test NDCG@10,0.06774049623494267,reports/153_final_test_metrics_at_k.csv
+Trusted local runtime,"FinalRecommender(model_dir).recommend(selected_items,k); visitor-selected catalog IDs only",src/final_recommender.py
+Deployment metadata,Verify exact model hashes; no post-test refit,models/final/final_model_metadata.json
+Release permission,LOCAL_ONLY_PENDING_REVIEW; do not force-add model files; review authorization and disclosure on Day 9,reports/163_deployment_readiness.csv
+Privacy,No customer IDs or purchase histories required in app; individual test data stays local,docs/recommendation_plan.json
